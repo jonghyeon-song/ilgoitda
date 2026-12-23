@@ -17,6 +17,7 @@
 ## 기획 문서
 
 - [Product Vision](docs/product/vision.md) — 서비스 목적, 타깃 사용자, 핵심 가치, 기능 방향, 확장 계획
+- [Market Research](docs/product/market-research.md) — 소셜 앱 3개와 독서 서비스 9개 비교, 8주 MVP 제안 및 검증 계획
 
 ## 개발 목표
 
@@ -26,7 +27,7 @@
 
 ## 다음 단계
 
-1. 유사 서비스 및 사용자 요구 조사
+1. 사용자 인터뷰 및 소셜 기능 가설 검증
 2. 상세 요구사항과 MVP 범위 정의
 3. UX/UI 및 기술 아키텍처 설계
 4. 기능별 개발, 테스트 및 배포
