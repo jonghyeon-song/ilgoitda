@@ -12,22 +12,19 @@
 
 ## 프로젝트 상태
 
-현재 기획 단계입니다. 기능 구현, 기술 스택, 서비스 배포 방식은 아직 확정되지 않았습니다.
+9차 기획 인터뷰까지 마쳤습니다. 겨울방학에는 지인 초대 테스트용 v0.5를 목표로 합니다. 다음 단계는 PC·모바일 화면 설계와 기술 선정입니다.
 
 ## 기획 문서
 
 - [Product Vision](docs/product/vision.md) — 서비스 목적, 타깃 사용자, 핵심 가치, 기능 방향, 확장 계획
 - [Market Research](docs/product/market-research.md) — 소셜 앱 3개와 독서 서비스 9개 비교, 8주 MVP 제안 및 검증 계획
+- [제품 요구사항](docs/product/requirements.md) — 1~8차 결정, 사용자 흐름과 공개 범위
+- [MVP 범위](docs/product/mvp-scope.md) — 9차 결정, 출시 단계와 인수 시나리오
+- [8주 개발 계획](docs/development/roadmap.md) — 주차별 완료 기준과 사용자 검증
+- [AI 협업 절차](docs/development/ai-workflow.md) — 역할, Issue·PR, 검증 기록
 
 ## 개발 목표
 
 - 실제 사용자가 사용할 수 있는 PC·모바일 반응형 웹 서비스 개발 및 공개
 - AI를 활용한 기획, 설계, 구현, 테스트, 리뷰 과정의 기록
 - Full Stack 개발, 서비스 보안 및 운영 경험 축적
-
-## 다음 단계
-
-1. 사용자 인터뷰 및 소셜 기능 가설 검증
-2. 상세 요구사항과 MVP 범위 정의
-3. UX/UI 및 기술 아키텍처 설계
-4. 기능별 개발, 테스트 및 배포
