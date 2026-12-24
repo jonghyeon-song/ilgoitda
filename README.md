@@ -14,13 +14,15 @@
 
 9차 기획 인터뷰까지 마쳤습니다. 겨울방학에는 지인 초대 테스트용 v0.5를 목표로 합니다. E4 로고와 PC·모바일 홈 화면을 확정했습니다. UX 1차 인터뷰에서 내 서재·책 상세·도서 등록 흐름을 확정했습니다. 현재 예시 데이터로 시안을 검토하고 있으며, 2차에서는 독서 시작부터 기록 저장과 완독까지 다룹니다.
 
-**[UX 1차 결정 사항과 PC·모바일 화면 보기](docs/design/ux01/README.md)**
+[화면 설계 전체 보기](docs/design/README.md)
+
+**[UX 1차 결정 사항과 PC·모바일 화면 보기](docs/design/ux01-shelf/README.md)**
 
 ## 디자인 시안
 
-![읽고잇다 E4 로고](docs/design/logo.svg)
+![읽고잇다 E4 로고](docs/design/assets/logo.svg)
 
-[홈 화면 v1.0과 사용 방법](docs/design/README.md) · [독립 실행 HTML](docs/design/home.html) · [E4 심벌](docs/design/symbol.svg)
+[홈 화면 v1.0과 사용 방법](docs/design/ux00-home/README.md) · [독립 실행 HTML](docs/design/ux00-home/prototype.html) · [E4 심벌](docs/design/assets/symbol.svg)
 
 
 ## 기획 문서
