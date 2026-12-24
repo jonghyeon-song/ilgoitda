@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>읽고잇다 · UX02 독서 기록</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e5ded3;color:#403328;font:14px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.3px;--serif:"Iowan Old Style",AppleMyungjo,Batang,Georgia,serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:hover{opacity:.78}
+button:focus-visible{outline:2px solid #a27b56;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-size:27px;letter-spacing:-1px;line-height:1.5}
+h2{font-size:19px}
+h3{font-size:18px}
+.row,header,.toolbar,.heading,.welcome,.weekfoot,.labels,.days{display:flex;justify-content:space-between;align-items:center}
+.toolbar{padding:13px 22px;background:#382c23;color:#f4eadc;font-size:11px;letter-spacing:1.7px}
+.toolbar div{padding:3px;background:#514338;border-radius:8px}
+.toolbar button{font-size:12px;padding:7px 16px;border-radius:6px}
+.toolbar .selected{background:#f7efe1;color:#533c2c;font-weight:700}
+#shell{max-width:1440px;margin:auto;container-type:inline-size;min-height:900px;background:#f8f4eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.042' filter='url(%23n)'/%3E%3C/svg%3E")}
+#shell.mobile{max-width:390px;box-shadow:0 8px 30px #3c29151c}
+header{height:80px;padding:0 6%;border-bottom:1px solid #eae1d5;background:#fffdf8e6}
+nav{height:100%;display:flex;gap:35px}
+nav button{padding:0 3px;color:#988774}
+.active{color:#64432d;font-weight:700}
+nav .active{border-bottom:2px solid #8c6447}
+.avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#e8d8c2;color:#765137;font-size:13px;font-weight:600}
+.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.bell{position:relative;color:#785f4d;margin-right:20px}
+.bell:after{content:"";position:absolute;right:4px;top:0;width:6px;height:6px;border-radius:50%;background:#b87d4c;border:2px solid white}
+main{max-width:1150px;margin:auto;padding:43px 5% 65px}
+.welcome{margin-bottom:35px}
+.welcome p{color:#988673;margin-top:8px}
+.date{color:#a28c76;text-align:right;font:italic 14px/1.7 Georgia,serif}
+.date small{font-size:11px;letter-spacing:2px}
+.layout{display:grid;grid-template-columns:minmax(285px,.9fr) minmax(340px,1.2fr);gap:35px}
+section{min-width:0}
+.heading{margin-bottom:17px}
+.heading button{font-size:12px;color:#9a8775;padding:4px 0}
+.card{background:#fffdf9;border-radius:15px;border:1px solid #e9dfd0;box-shadow:0 2px 5px #6e4e2805}
+#reading{background:linear-gradient(130deg,#f1e5d2,#f2e8d9);padding:25px 25px 19px;border-color:#e8d9c4;touch-action:pan-y;user-select:none}
+.slider{overflow:hidden}
+#track{display:flex;transition:transform .4s cubic-bezier(.22,.7,.26,1)}
+.slide{min-width:100%;padding:5px 2px 0}
+.book,.person,.carousel,#dots,.primary,.manual,.clap,.progressrow{display:flex;align-items:center}
+.book{gap:23px}
+.cover{flex:none;width:105px;aspect-ratio:.695;border-radius:2px 5px 5px 2px;position:relative;overflow:hidden;box-shadow:2px 5px 10px #4f30172b,1px 2px 2px #35241424}
+.cover svg{width:100%;height:100%}
+.cover:after{content:"";position:absolute;inset:0;box-shadow:inset 3px 0 3px #0002,inset 5px 0 0 #fff2,inset -1px 0 #0001}
+.info{flex:1;min-width:0}
+.slide h3{font-size:21px;line-height:1.4}
+.author{font-size:13px;color:#99816b;margin-top:6px}
+.labels{margin-top:24px;color:#967d65;font-size:12px}
+.labels strong{color:#765036}
+.progress{height:5px;background:#ded0ba;border-radius:6px;overflow:hidden;margin-top:9px}
+.progress div{height:100%;background:#916c4b}
+.note{display:block;text-align:left;width:100%;margin-top:23px;padding:14px 15px;background:#fffaf1a8;border:1px solid #e4d6c080;border-radius:9px;color:#927356;font-size:11px}
+.note .icon,.manual .icon{width:15px;height:15px;margin-right:6px}
+.note span{float:right;font-size:15px}
+.note p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:14px/1.7 var(--serif);color:#6c5039;margin-top:8px}
+.primary{width:100%;border-radius:10px;background:#785238;color:#fffaf1;justify-content:center;gap:10px;font-size:15px;font-weight:600;padding:15px;margin-top:21px}
+.primary .icon,.clap .icon{width:18px;height:18px}
+.manual{margin:14px auto 0;color:#85664b;font-size:13px}
+.carousel{justify-content:center;gap:17px;margin-top:15px}
+.carousel>button{width:27px;height:26px;border:1px solid #d5c1a6;border-radius:50%;color:#987654;background:#fff9eb50}
+#dots{gap:7px}
+#dots button{width:6px;height:6px;padding:0;background:#cfbda4;border-radius:5px}
+#dots .active{width:17px;background:#8e6745}
+.week{margin-top:20px;padding:23px}
+.week h3{font-size:16px}
+.week strong{font-size:12px;color:#946a45}
+.day{display:grid;justify-items:center;gap:10px;font-size:12px;color:#aa9b89}
+.day span{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#f5f0e8}
+.today span{border:1.5px solid #a67e57;color:#80583a;font-weight:700}
+.done span{background:#977252;color:white}
+.weekfoot{border-top:1px solid #eae1d5;margin-top:21px;padding-top:18px;color:#a08d7b;font-size:12px}
+.weekfoot b{color:#67513e;margin-left:3px;font-size:13px}
+.quote{margin-top:30px;text-align:center;color:#a18c74;font:14px/2 var(--serif)}
+.quote b{font-size:23px;color:#bea78b}
+article{padding:21px 24px 17px;margin-bottom:16px}
+.person{gap:11px}
+.person small{color:#aa9b89;font-size:12px}
+.person button{margin-left:auto;color:#ad9c87;font-size:18px;letter-spacing:2px}
+article .book{gap:19px;margin:20px 0 17px}
+article .cover{width:75px}
+.metric{font-size:13px;color:#805937;font-weight:600;margin-top:12px}
+.metric i{margin:0 8px;color:#cfbda6}
+.progressrow{gap:10px;margin-top:10px;color:#977451;font-size:12px}
+.progressrow .progress{flex:1;margin:0;height:4px;background:#eee6d9}
+.progressrow .progress div{background:#b1906a}
+.thought{font:14px/1.9 var(--serif);color:#77614c;margin:16px 0 18px;padding-left:13px;border-left:2px solid #d8c6ae}
+footer{border-top:1px solid #eee7dc;padding-top:12px}
+.clap{gap:6px;color:#9d8a76;font-size:13px;padding:2px 0}
+.clap[aria-pressed=true]{color:#895433;font-weight:700}
+.bottom{display:none}
+#toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#513927;color:white;border-radius:12px;padding:13px 20px;font-size:13px;z-index:15;white-space:nowrap}
+dialog{padding:27px;border:1px solid #e5d9c7;background:#fffdf9;border-radius:18px;width:390px;max-width:90%;color:#403328}
+dialog::backdrop{background:#37281960;backdrop-filter:blur(3px)}
+input,select{display:block;width:100%;font:inherit;padding:13px;border:1px solid #ded0be;background:#fcfaf5;border-radius:9px;margin:10px 0 16px}
+dialog p{color:#988673;margin:12px 0;font-size:13px}
+#bodyText{font:16px/2.1 var(--serif);white-space:pre-line;margin:22px 0}
+@container(max-width:750px){
+header{height:65px;padding:0 20px}
+header>svg{width:138px}
+nav,header .avatar,.date,.quote,.weekfoot{display:none}
+.bell{margin:0}
+main{padding:26px 18px 50px}
+h1{font-size:23px}
+h2{font-size:18px}
+.welcome{margin-bottom:26px}
+.welcome p{font-size:13px;margin-top:5px}
+.layout{display:block}
+#reading{padding:18px 19px 17px}
+.slide .cover{width:88px}
+.book{gap:20px}
+.slide h3{font-size:20px}
+.note{margin-top:19px;padding:13px 14px}
+.note p{font-size:13px}
+.week{padding:18px;margin:14px 0 30px}
+.day span{width:28px;height:28px}
+article{padding:18px}
+article .book{gap:16px}
+article .cover{width:69px}
+article h3{font-size:17px}
+.heading{margin-bottom:15px}
+.carousel>button{border:0;background:none}
+.bottom{display:flex;position:sticky;bottom:0;background:#fffdf9f5;border-top:1px solid #e9dfd0;justify-content:space-around;padding:11px 4px 13px;color:#a18e79}
+.bottom button{display:grid;justify-items:center;gap:6px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#track{transition:none}}
+
+.tools select{width:auto;margin:0}input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0}#shell{min-height:100vh}main{min-height:77vh}section.card{padding:28px;margin-bottom:18px}section.warm{background:linear-gradient(135deg,#f1e5d2,#f7ede0)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:26px}.solo{max-width:590px;margin:auto}.solo~*{display:none}main:has(.solo){max-width:720px}
+small{display:block;color:#897561;font-size:13px;line-height:1.65;margin:6px 0}section p,blockquote{font:17px/1.85 var(--serif);margin:22px 0}blockquote{border-left:3px solid #ba9671;padding:10px 20px;background:#f8f3ea}
+main button{padding:11px;color:#805b40}button.cta,.chosen{background:#704b32;color:#fffdf9;border-radius:10px;padding:13px 21px;font-weight:600}section .cta{margin:20px 0 5px;width:100%}
+label{display:block;margin:16px 0;color:#72543e;font-size:13px}main input:not([type=checkbox]),main select,textarea{display:block;border:1px solid #e6d9c8;padding:13px;border-radius:9px;background:#fcfaf5;color:#403328;width:100%;font:15px sans-serif;margin-top:8px}input{accent-color:#704b32}textarea{font:17px/1.8 var(--serif);height:185px}
+.ln{display:block;width:100%;border-bottom:1px solid #eee4d7;text-align:left;padding:18px 0;font-size:16px;line-height:1.6;color:#473729}.ln i{font:24px Georgia;color:#ac896a}.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:18px}.chips button{border-radius:30px;padding:9px 14px}
+.bk,.personX,.fan{display:flex;align-items:center;gap:20px}.personX{padding:0;gap:10px;font-weight:bold}.bk>div:last-child{flex:1}.bk{margin:12px 0 18px}.meter{height:5px;background:#eaddca;border-radius:9px;margin:16px 0 10px}.meter div{height:100%;background:#a37850;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px}.grid button{text-align:left;padding:0;max-width:195px}.grid strong{font:700 17px var(--serif);display:block;margin-top:19px}.grid .cover{width:100%}.center{text-align:center;padding:50px 25px!important}.center>.cover{margin:0 auto 25px}.fan{justify-content:center;gap:0;margin:30px auto 50px}.fan .cover{width:26%;transform:rotate(-13deg)}.fan .cover:nth-child(2){transform:translateY(-18px) scale(1.2);z-index:2}.fan .cover:last-child{transform:rotate(13deg)}
+.clock{font:clamp(32px,12cqw,65px) Georgia;margin:30px auto;color:#704b32}.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:2px;margin:22px 0 10px}.heat button{padding:0;aspect-ratio:1;border-radius:2px;background:#efe9de}.heat .lv1{background:#e2cba9}.heat .lv2{background:#c29c72}.heat .lv3{background:#986a46}.heat .lv4{background:#65432e}
+.bars{display:flex;align-items:end;justify-content:space-around;margin-top:32px;text-align:center}.bars em{display:block;width:20px;background:#b48e63;border-radius:6px;margin:9px auto}
+.tools{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;background:#382c23;color:#fff8e9;padding:10px;position:sticky;top:0;z-index:20}.tools button,.tools select{padding:9px;border-radius:7px;background:#57463a;color:inherit;font-size:13px;border:0;max-width:55vw}.tools button.on{background:#f8f4eb;color:#704b32}.tools span{font-size:12px;letter-spacing:1px}.bottom{z-index:5}
+@container(max-width:750px){.duo{display:block}section.card{padding:18px}.grid{grid-template-columns:repeat(2,1fr)}.heat .old{display:none}.bk .cover{width:78px}.welcome{gap:10px}.welcome button{white-space:nowrap;padding:11px}.bottom button{min-width:47px}.heat{gap:4px}.warm .cover{max-width:100px}}
+@media(max-width:680px){.tools span{display:none}.tools{gap:4px}.tools select{width:42vw}.tools button{padding:8px}}
+
+#review{background:#fffaf2;padding:14px max(16px,5vw);border-bottom:1px solid #decdb8}
+#review button{padding:9px 13px;font-size:13px;white-space:nowrap;border-radius:20px;color:#705138}
+#review button.sel{background:#704b32;color:white}
+#review h2{margin:14px 0 8px;line-height:1.5}
+#qs,#refs{display:flex;gap:5px;overflow:auto;align-items:center}
+#refs button{border:1px solid #decdb8}#refs button.sel{background:#ecdeca;color:#543921}
+#qs strong{flex:none;font-size:12px;margin-right:12px}
+.tools{padding:6px}.tools button,.tools select{padding:6px 10px}
+#shell{min-height:70vh}main{padding-top:26px}
+@media(max-width:650px){#review{padding:10px}#qs strong{display:none}#review h2{font-size:16px}#review button{padding:7px 10px}#qs button{font-size:0}#qs button:before{content:attr(data-no);font-size:13px}}
+#books{grid-template-columns:repeat(4,minmax(0,1fr));min-height:260px}#books [hidden]{display:none}#noBooks{grid-column:1/-1;align-self:center;text-align:center;color:#897561}#filters button{font-weight:600}@container(max-width:750px){#books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#books .history{border-top:1px solid #eee4d7;padding-top:10px;margin:12px 0 0;font-size:12px;color:#806c59;line-height:1.8}
+.history span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.history b,.history time{font-weight:500;color:#503d2e;font-variant-numeric:tabular-nums}
+@container(max-width:480px){#books .history{font-size:11px}}
+.shelfbar,.order{display:flex;align-items:center;gap:8px}.shelfbar{flex-wrap:wrap;margin-bottom:16px}.order{margin-left:auto}.order select#sortBooks{width:auto;margin:0;padding:9px;font-size:14px}.order button{padding:8px}#filters{margin:0}#shelfQuery[hidden]{display:none}main #shelfQuery{margin:0 0 16px}
+@container(max-width:600px){#filters{gap:4px}#filters button{font-size:13px;padding:8px 10px}}
+
+.detail{max-width:850px;margin:auto}.trail button{padding:6px 0 15px}.hero{display:flex;align-items:center;gap:10%}.hero .bk{flex:1;margin:0}.hero .actions{width:24%;text-align:center}.hero .cta{margin:0 0 6px}
+.detail [role=tablist]{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px;border-bottom:1px solid #dfd1be}
+.detail [role=tab]{padding:14px 0;color:#846c57;border-bottom:3px solid transparent;font-weight:600}
+.detail [aria-selected=true]{color:#704b32;border-color:#704b32}
+.detail [role=tabpanel]{min-height:400px;margin:0}.figures{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 26px;background:#f8f3ea;border-radius:10px;text-align:center;font-weight:bold;padding:14px 0}.figures small{font-weight:400}.entry{padding:16px 0;border-bottom:1px solid #eee4d7}.detail h3{margin-top:20px}.thought{font:17px/1.8 var(--serif)}
+@container(max-width:750px){.hero{display:block}.hero .actions{width:100%;display:flex;align-items:center;margin-top:20px}.hero .actions button{flex:1;margin:0;padding:12px 0}.detail [role=tab],.figures{font-size:13px}.figures small{font-size:12px}.detail .entry{font-size:13px}}
+
+.hero .quick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#76563d;font-size:13px}
+.hero .quick select{width:auto;display:inline-block;margin:0;padding:6px 10px;border:1px solid #d6bf9f;background:#fffbf3;color:#704b32;border-radius:20px;font-size:13px;font-weight:600}
+.hero .quick label{margin:0}.hero .quick button{padding:6px 0;text-decoration:underline;text-underline-offset:4px}.hero .meter{margin:10px 0}.hero h1{margin-top:8px}.hero .quick:last-child{margin-top:12px}
+.removeBook{color:#a04434;width:100%;margin-top:12px}.shelfDialog{border:1px solid #dbcbb6;color:#403328;border-radius:16px;background:#fffdf9;padding:24px;width:min(380px,90%)}.shelfDialog::backdrop{background:#382c2355}.shelfDialog p{line-height:1.7;margin:16px 0}.shelfDialog button{padding:10px 16px}
+@container(max-width:480px){.hero .quick{gap:5px;font-size:12px}.hero .quick select{padding:5px 6px;font-size:12px}.hero .bk{gap:12px}.hero .quick label{font-size:12px}}
+#refs{flex-wrap:wrap}#refs button.sel{background:#704b32;color:white}
+.watch{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;padding:18px 22px;margin-bottom:20px;background:#fffdf9;border:1px solid #e6d9c8;color:#704b32}
+.watch strong,.clock{font-variant-numeric:tabular-nums;font-family:Georgia,serif}
+.watch strong{font-size:30px;display:block;letter-spacing:1px}
+.watch button,.timerKeys button{padding:12px 18px;border:1px solid #cbb39a;border-radius:9px;color:#704b32;background:#fffaf3;white-space:nowrap}
+.watch .end,.timerKeys .end{background:#704b32;color:white;border-color:#704b32}
+.watch.float{background:#483326;color:#fff8ee;position:sticky;bottom:16px;max-width:680px;margin:0 auto;z-index:4;box-shadow:0 6px 22px #38281a33}
+.float small{color:#f0dcca}.float .end{background:#e9d5b8;color:#483326}.float button:not(.end){background:none;color:#fff8ee}
+.timerKeys{display:flex;justify-content:center;gap:12px}.watch div:first-child{flex:1}.clock{letter-spacing:1px;margin:18px auto 24px}
+#shell:has(.clock) main{padding-top:18px}.center:has(.clock){padding:26px 20px!important}.center:has(.clock) .cover{width:78px;margin-bottom:12px}
+@container(max-width:750px){.watch{padding:12px;gap:6px}.watch button{font-size:12px;padding:11px 9px}.watch strong{font-size:22px}.watch small{font-size:11px}.watch.float{bottom:78px}.timerKeys button{padding:12px}.watch.float{max-width:100%}}
+</style><style>
+#review,.tools{display:none!important}body{padding:0!important;margin:0!important}#shell{margin:auto!important;min-height:100vh}main{padding-bottom:180px!important}
+.shrink,.focus span{color:#704b32;background:#efe5d6;border-radius:22px;padding:10px 16px;font-size:14px}
+.focus{text-align:center;padding:36px 0;background:#fffaf3;border:1px solid #eadbc8;border-radius:22px}
+.focus .cover{width:112px;height:163px;margin:34px auto 18px}.focus h2{font-size:25px}.focus p{color:#866b57;margin:8px}.focus strong{display:block;font: bold 48px Georgia;color:#704b32;margin:30px auto;font-variant-numeric:tabular-nums}
+#mini{position:fixed;left:12px;right:12px;bottom:78px;z-index:50;padding:12px;gap:6px}
+#mini button{padding:12px 9px;font-size:13px}#mini .open{background:none;color:white;border:none;text-align:left;padding:0;flex:1}#mini strong{display:block;font-size:22px}#mini small{font-size:11px}
+</style><style>.focus .rest:not(:empty){margin:-17px auto 26px;color:#896344;font-size:15px}#mini .rest{color:#ffdbaf;font-size:12px}</style><style>
+#entry{max-width:440px;margin:24px auto;padding:0 18px;color:#493224;font:15px/1.5 system-ui}
+#entry h1{font: bold 25px Georgia,serif;margin:0 0 8px}
+#entry article{background:#fffdf9;border:1px solid #eadac7;padding:19px;border-radius:18px;margin:18px 0}
+#entry label,#entry summary{display:block;font-size:14px;font-weight:600;margin-top:14px}
+#entry summary{cursor:pointer;color:#805737;border-top:1px solid #ebdfd1;padding-top:15px}
+#entry summary:before{content:'＋  '}#entry details[open] summary:before{content:'−  '}
+#entry input{box-sizing:border-box;width:100%;background:#fcf9f4;border:1px solid #deccb8;border-radius:10px;padding:12px;font:16px system-ui;margin:6px 0;color:inherit}
+#entry .time{font-size:26px;font-weight:700;color:#76492d}
+#entry small{display:block;color:#805f47;font-size:13px}
+#entry progress{accent-color:#966442;width:100%;height:12px}
+#entry button{background:#704b32;color:white;border-radius:12px;width:100%;padding:15px;font-weight:bold}
+#entry button:disabled{opacity:.45}
+#entry .pair{display:flex;gap:12px}#entry .pair label{flex:1}
+</style><style>
+#entry .choices{display:flex;gap:6px;margin:6px 0}
+#entry .choices button{background:#f3ebdf;color:#624936;padding:10px 2px;font-size:13px}
+#entry .choices button.on{background:#704b32;color:white}
+#entry input[type=checkbox]{width:auto;accent-color:#704b32}
+#entry .share{padding:15px;margin:12px 0}
+#entry .share label:first-child{margin:0}
+#entry [hidden]{display:none}
+</style><style>
+#entry .share{margin:12px 0}#entry .share label{margin:6px 0}
+#entry .share button{cursor:pointer}
+#entry .share input:disabled{opacity:.45}
+</style><style>
+#hist{max-width:480px;margin:auto;padding:18px;color:#503524;font:15px system-ui}
+#hist h2,#hist h3{margin:8px 0}#hist section,dialog{border:1px solid #e6d7c6;border-radius:17px;background:#fffdf9;padding:14px;margin:12px 0;color:#503524}
+dialog{margin:auto}dialog::backdrop{background:#30211577}
+#hist button,dialog button{color:#704b32;padding:7px;font-weight:bold;cursor:pointer}dialog button{margin:12px;background:#eee1d2}
+#hist .grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}
+#hist .grid button{border-radius:12px;height:40px;position:relative}
+#hist .chosen{background:#744f36;color:white}
+#hist .dot:after{content:"";background:#ce985f;width:5px;height:5px;border-radius:50%;position:absolute;bottom:3px;left:45%}
+#hist .line{display:flex;align-items:center;justify-content:space-between}
+#hist .title{font-size:18px;padding-left:0}
+#hist .fold{width:100%;font-size:12px}#hist p,#hist small{color:#88654b;margin:6px 0}#hist .note:empty{display:none}#hist .note{font-size:14px;margin-bottom:8px;overflow-wrap:anywhere}
+#entry{margin-top:10px}#entry article{margin:8px 0}#entry label{margin-top:6px}
+</style><style>body{font-size:16px;background:#f8f4eb}#shell{max-width:1000px;padding-bottom:200px}header{padding:0 5%;height:78px}.landing{display:flex;align-items:center;justify-content:center;gap:9%;margin:7vh 5% 24px;padding:7%;border-radius:24px;background:linear-gradient(125deg,#eddbc2,#fffaf1);border:1px solid #e7d6bf}.landing .cover{width:220px;height:318px;box-shadow:3px 12px 20px #43251130}.landing section{width:340px}.landing h1{font: bold 38px var(--serif);margin:14px 0}.landing progress{accent-color:#84512e;width:100%;margin-top:20px}.landing button,.primary{display:block;padding:14px;border-radius:12px;margin:10px auto;color:#704b32;background:#fffcf6;width:100%;font-weight:bold}.landing button:first-of-type,.primary{background:#704b32;color:white}.primary{max-width:220px}.help{text-align:center;padding:12px 22px;color:#70543f;font-size:14px;line-height:1.8}.focus{max-width:520px;margin:20px auto}.focus .cover{display:block}.rest{margin-bottom:10px}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);z-index:30}#dock nav,.mini{display:flex;background:#fffdf9;justify-content:space-around;align-items:center;border:1px solid #eadcca;border-radius:18px 18px 0 0;padding:12px 0 max(12px,env(safe-area-inset-bottom))}#dock nav button{font-weight:bold;color:#704b32;padding:10px}.mini{background:#503626;color:white;border-radius:15px}.mini b,.mini small{display:block}.mini button{color:white}.mini .timerKeys button{padding:10px;color:#503626;background:#fff4e4}#hist .note:empty{display:none}#hist .note{font-size:15px}#entry small,#hist small{font-size:14px}
+@media(max-width:640px){.landing{flex-direction:column;margin-top:16px;text-align:center}.landing .cover{width:114px;height:165px}.landing section{width:100%;margin-top:18px}.landing h1{font-size:26px;margin:6px}.landing progress{margin-top:8px}header{height:62px}}
+html,body,#shell{width:100%!important;min-width:0!important}#shell{max-width:1000px!important}#entry{padding-bottom:60px}#dock{font-size:15px}
+</style><body><div id="shell"></div><div id="dock"></div><script>
+const logo="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"159\" height=\"37\" viewBox=\"0 0 159 37\" role=\"img\" aria-label=\"\uc77d\uace0\uc787\ub2e4\">\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"37\" height=\"37\" viewBox=\"0 0 64 64\">\n<path d=\"M5 15Q21 13 32 27Q43 13 59 15V44Q43 43 32 53Q21 43 5 44Z\" fill=\"#704b32\"/>\n<path d=\"M32 53C32 39 32 20 19 8C39 8 48 23 45 38Q37 43 32 53Z\" fill=\"#b48e63\"/>\n<path d=\"M32 53C32 39 32 20 19 8\" fill=\"none\" stroke=\"#fffdf8\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n</svg>\n<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"45\" y=\"1\" width=\"114\" height=\"36\" viewBox=\"0 0 153 48\" fill=\"none\" stroke=\"#704b32\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path transform=\"rotate(-3 18 24)\" d=\"M12 6C1 5 1 19 11 19C22 19 21 5 12 6ZM27 3Q26 13 27 21M5 26Q11 25 16 26L16 32Q10 32 5 32L5 39Q11 40 17 39M22 26Q27 25 32 26Q32 32 31 39\"/>\n<path transform=\"translate(39 1) rotate(2 16 20)\" d=\"M3 8Q14 6 27 7Q28 15 26 23M15 20Q14 26 15 33M1 34Q15 35 31 33\"/>\n<path transform=\"translate(78 0) rotate(-3 15 24)\" d=\"M10 6C0 6 0 20 10 20C21 20 21 6 10 6ZM26 3Q25 13 26 22M16 26Q14 34 3 40M15 30Q20 37 29 40\"/>\n<path transform=\"translate(116 1)\" d=\"M18 8Q10 7 3 9Q2 21 3 32Q12 34 20 30M26 4Q25 20 26 39M26 20Q30 19 35 19\"/>\n</svg>\n</svg>\n", cover="<div class=\"cover\"><svg viewBox=\"0 0 100 144\" text-anchor=\"middle\" font-family=\"Batang,AppleMyungjo,serif\"><rect width=\"100\" height=\"144\" fill=\"#324d49\"/><circle cx=\"52\" cy=\"73\" r=\"28\" fill=\"#d8aa70\"/><path d=\"M0 85L24 66 44 85 62 68 100 95V144H0Z\" fill=\"#547366\"/><path d=\"M0 102Q25 85 50 100T100 98V144H0Z\" fill=\"#1e403e\"/><path d=\"M0 109Q25 93 50 108T100 106M0 115Q25 99 50 114T100 112M0 121Q25 105 50 120T100 118\" stroke=\"#bba475\" fill=\"none\" stroke-width=\".6\"/><path d=\"M8 99Q18 65 40 48M20 74L12 58M24 68L41 62\" stroke=\"#e6cda4\" fill=\"none\"/><g fill=\"#e2bdab\"><circle cx=\"12\" cy=\"58\" r=\"3\"/><circle cx=\"41\" cy=\"62\" r=\"3\"/><circle cx=\"40\" cy=\"48\" r=\"3\"/></g><text x=\"50\" y=\"27\" fill=\"#f3e6c4\" font-size=\"17\" letter-spacing=\"4\">\ud30c\uce5c\ucf54</text><text x=\"50\" y=\"38\" font-size=\"5\" letter-spacing=\"2\" fill=\"#e8cf9f\">PACHINKO</text><text x=\"50\" y=\"137\" font-size=\"6\" fill=\"#f3e6c4\">\uc774\ubbfc\uc9c4</text></svg></div>";
+let elapsed=0,started=null,mode=13,ended=null
+function seconds(){return elapsed+(started===null?0:Math.floor((Date.now()-started)/1000))}
+function tick(){
+ const time=seconds()
+ const val=[Math.floor(time/3600),Math.floor(time/60)%60,time%60].map(x=>String(x).padStart(2,'0')).join(':')
+ document.querySelectorAll('[data-watch]').forEach(x=>x.textContent=val)
+}
+setInterval(tick,500)
+function halt(){elapsed=seconds();started=null}
+function sharePanel(){return `<article class="share"><small>공개 범위</small><div class="choices"><button type="button">전체 공개</button><button type="button">친구만</button><button type="button">나만 보기</button></div>
+ <label><input type="checkbox" name="feed" checked> 피드에 게시하기</label><small id="notice"></small></article>`}
+function bindShare(f){
+ const {day,feed}=f.elements,scopes=f.querySelectorAll('.share button')
+ let scope=0,prev=''
+ function update(){
+ const past=day.value<day.max
+ if(prev!==day.value){feed.checked=!past;prev=day.value}
+ feed.disabled=scope===2;if(feed.disabled)feed.checked=false
+ scopes.forEach((b,i)=>b.classList.toggle('on',i===scope))
+ const audience=['전체','친구','나'][scope]
+ f.querySelector('#notice').textContent=scope===2?'기록과 감상은 나만 볼 수 있어요.':feed.checked?'기록과 감상이 '+audience+' 피드에 함께 표시돼요.':'피드에 올리지 않아도 기록과 감상은 '+audience+'에게 공개돼요.'
+ return {scope:scopes[scope].textContent,feed:feed.checked}
+ }
+ scopes.forEach((b,i)=>b.onclick=()=>{scope=i;update()})
+ update()
+ return update
+}
+function entry(manual,example=false){
+ const date=new Date(),today=new Date(+date-date.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ const t=manual?0:ended||0
+ shell.innerHTML='<header>'+logo+'</header>'+ `<form id="entry">
+ <h1>${manual?'직접 기록하기':'독서를 마쳤어요!'}</h1>파친코 1　·　이민진
+ <article>
+ ${manual?'': '<small>오늘 읽은 시간</small><div class="time"></div>'}
+ <div id="edit"><label>읽은 날<input type="date" name="day" required value="${today}" max="${today}"></label>
+ <div class="pair"><label>독서 시간 (분)<input name="mins" type="number" min="0" placeholder="분" value="${manual?'':Math.floor(t/60)}"></label><label>초<input name="secs" type="number" min="0" max="59" placeholder="초" value="${manual?'':t%60}"></label></div></div>
+ <label>마지막으로 읽은 페이지<input name="pg" type="number" min="${calc()[0]}" max="384" placeholder="이전 ${calc()[0]}쪽 · 전체 384쪽" value="${example?'160':''}"></label>
+ <small id="info"></small><progress max="384"></progress>
+ ${manual?'':'<details><summary>날짜 및 독서 시간 수정</summary></details>'}
+ </article>
+ <label>한 줄 감상 (선택)<input name="memo" placeholder="기억하고 싶은 생각을 남겨보세요"></label>
+ ${sharePanel()}<small>시안에서는 이 브라우저에만 저장돼요.</small><br>
+ <button>기록 저장하기</button></form>`
+ const f=document.querySelector('#entry'),{day,mins,secs,pg,memo}=f.elements
+ const share=bindShare(f)
+ if(!manual)f.querySelector('details').append(f.querySelector('#edit'))
+ function update(){
+ share()
+ const n=+pg.value,seconds=60*+mins.value + +secs.value
+ if(!manual)f.querySelector('.time').textContent=seconds?Math.floor(seconds/60)+'분 '+seconds%60+'초':'시간 미입력'
+ f.querySelector('progress').value=pg.value&&pg.validity.valid?n:calc()[0]
+ f.querySelector('#info').textContent=pg.value?pg.validity.valid?calc()[0]+'쪽 → '+n+'쪽 · '+(n-calc()[0])+'쪽 읽음 · '+Math.round(n/384*100)+'%':calc()[0]+'~384쪽 사이로 입력해 주세요.':seconds?'페이지 없이 시간만 저장할 수 있어요.':'시간이나 현재 쪽 중 하나를 입력해 주세요.'
+ f.querySelector(':scope > button').disabled=!f.checkValidity()||!(seconds||pg.value)
+ return seconds
+ }
+ f.oninput=update;update()
+ f.onsubmit=e=>{e.preventDefault();const record={date:day.value,seconds:update()||null,page:pg.value?+pg.value:null,note:memo.value,manual,...share()}
+ record.original=ended;saveRow(record)}
+}
+const originalEntry=entry
+entry=function(manual,example){
+ if(!manual)return originalEntry(false,example)
+ const iso=d=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ const now=new Date(),today=iso(now),yesterday=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1))
+ const progress=()=>calc()[0]
+ const start=progress()
+ shell.innerHTML='<header>'+logo+'</header>'+ `<form id="entry">
+ <h1>직접 기록하기</h1>파친코 1　·　현재 ${start} / 384쪽
+ <article style="margin:12px 0;padding:14px">
+ <small>읽은 날　<span id="dateText"></span></small>
+ <div class="choices"><button type="button">오늘</button><button type="button">어제</button><button type="button">날짜 선택</button></div>
+ <input type="date" aria-label="읽은 날짜" name="day" value="${today}" max="${today}" required hidden>
+ <div class="pair"><label>독서 시간 · 시<input type="number" name="hr" min="0" placeholder="시간"></label><label>분<input name="mn" type="number" min="0" max="59" placeholder="분"></label></div>
+ <label>마지막으로 읽은 페이지<input name="pg" type="number" min="1" max="384" placeholder="현재 쪽 입력"></label>
+ <small id="hint"></small><progress max="384"></progress></article>
+ <label>한 줄 감상 (선택)<input name="memo" placeholder="기억하고 싶은 생각을 남겨보세요"></label>
+ ${sharePanel()}
+ <button id="save">기록 저장하기</button><small>시안에서는 이 브라우저에만 저장돼요.</small></form>`
+ const f=document.querySelector('#entry'),{hr,mn,pg,day,memo,feed}=f.elements
+ const dates=f.querySelectorAll('article:first-of-type button'),scopes=f.querySelectorAll('.share button')
+ const share=bindShare(f)
+ function update(){
+ const past=day.value<today,n=+pg.value,t=3600*+hr.value+60*+mn.value
+ share()
+ dates.forEach((b,i)=>b.classList.toggle('on',i===(day.hidden?(past?1:0):2)))
+ f.querySelector('#dateText').textContent=day.value
+ pg.min=past?1:start
+ f.querySelector('#hint').textContent=!pg.validity.valid?'입력 범위 '+pg.min+'~384쪽':n?past?'당시 '+n+'쪽 · 저장 후 진도 '+Math.max(n,start)+'쪽':start+'쪽 → '+n+'쪽 · '+(n-start)+'쪽 읽음 · '+Math.round(n/384*100)+'%':t?'시간만 저장할 수 있어요.':'시간 또는 현재 쪽을 입력해 주세요.'
+ f.querySelector('progress').value=n&&pg.validity.valid?Math.max(start,n):start
+ f.querySelector('#save').disabled=!f.checkValidity()||!(t||n)
+ return {date:day.value,seconds:t||null,page:n||null,manual:true,note:memo.value,...share()}
+ }
+ dates.forEach((b,i)=>b.onclick=()=>{day.hidden=i!==2;if(i<2)day.value=i?yesterday:today;update();if(i===2)day.focus()})
+ f.oninput=update
+ f.onsubmit=e=>{e.preventDefault();saveRow(update())}
+ if(demo==='#today'){hr.value=1;mn.value=30;pg.value=180}
+ if(demo==='#past'){day.value=yesterday;pg.value=120}
+ update();scrollTo(0,0)
+}
+
+const stateKey='ux02-history-v1',preview=false
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const today=iso(new Date()),date=s=>new Date(s+'T12:00:00'),shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)}
+let day=today,month=false,book=null,open=null
+const books=['파친코 1','데미안'],base=[140,52],max=[384,240]
+let rows=[[0,-3,144,900],[0,-1,148,600],[0,0,160,1458],[1,0,82,3000]].map(([b,n,page,seconds],id)=>({id,b,date:shift(today,n),page,seconds,manual:!!b,original:b?null:seconds,note:id===2?'오늘은 유독 몰입해서 읽었다.':'',scope:b?'친구만':'전체 공개',feed:true}))
+if(!preview){
+ rows=JSON.parse(localStorage.getItem(stateKey))||rows
+ for(const k of Object.keys(localStorage).filter(k=>k.startsWith('ux02-record-')).sort()){
+ const r=JSON.parse(localStorage[k]);if(!rows.some(x=>x.key===k))rows.push({...r,b:0,id:Number(k.slice(12)),key:k,original:r.manual?null:r.seconds})
+ }}
+const save=()=>{if(!preview)localStorage.setItem(stateKey,JSON.stringify(rows))}
+function calc(){
+ const pos=[...base]
+ for(const r of rows.sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id)){
+ r.start=pos[r.b];r.count=r.fix||!r.page?0:Math.max(0,r.page-r.start)
+ if(r.page)pos[r.b]=r.fix?r.page:Math.max(r.start,r.page)
+ }return pos
+}
+const duration=t=>[t>=3600?Math.floor(t/3600)+'시간':'',Math.floor(t%3600/60)?Math.floor(t%3600/60)+'분':'',t%60?t%60+'초':''].filter(Boolean).join(' ')
+const root=document.querySelector('#shell')
+function view(){route="history";
+const pos=calc(),d=date(day),first=new Date(d.getFullYear(),d.getMonth(),1),start=month?shift(iso(first),-first.getDay()):shift(day,-d.getDay())
+const list=rows.filter(r=>book===null?r.date===day:r.b===book)
+const total=duration(list.reduce((s,r)=>s+(r.seconds||0),0))
+root.innerHTML='<header>'+logo+'</header><div id="hist">'+(book===null?`<h2>독서 이력</h2><section><div class="line"><button onclick="moveDay(-1)">〈</button><b>${d.getFullYear()}년 ${d.getMonth()+1}월</b><button onclick="moveDay(1)">〉</button></div><div class="grid">${[...'일월화수목금토'].map(x=>'<small>'+x+'</small>').join('')}${Array.from({length:month?Math.ceil((first.getDay()+new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/7)*7:7},(_,i)=>{let s=shift(start,i);return '<button class="'+(s===day?'chosen ':'')+(rows.some(r=>r.date===s)?'dot':'')+'" onclick="selectDay(\''+s+'\')">'+date(s).getDate()+'</button>'}).join('')}</div><button class="fold" onclick="fold()">${month?'주간으로 접기 ⌃':'월간 달력 펼치기 ⌄'}</button></section><h3>${d.getMonth()+1}월 ${d.getDate()}일 · ${day===today?'오늘':'일월화수목금토'[d.getDay()]+'요일'} </h3>`:`<button onclick="bookView(null)">‹ 독서 이력</button><h2>${books[book]}</h2><p>${pos[book]} / ${max[book]}쪽 · ${Math.round(pos[book]/max[book]*100)}%</p><h3>내 독서</h3>`)+
+'<p>'+[total,list.reduce((s,r)=>s+r.count,0)+'쪽',book===null?new Set(list.map(r=>r.b)).size+'권':''].filter(Boolean).join(' · ')+'</p><div id="cards"></div></div>'
+const cards=root.querySelector('#cards')
+if(!list.length)cards.textContent='이날은 독서 기록이 없어요.'
+for(const r of book===null?list:[...list].reverse()){
+const el=document.createElement('section')
+el.innerHTML=`<div class="line"><button class="title" onclick="bookView(${r.b})">${book===null?books[r.b]+' ›':r.date}</button><button aria-label="기록 메뉴" onclick="menuRow(${r.id})">•••</button></div>${open===r.id?'<div class="line"><button onclick="editRow('+r.id+')">수정하기</button><button onclick="removeRow('+r.id+')">삭제하기</button></div>':''}<b>${[duration(r.seconds||0),r.page?(r.fix?'위치 정정':r.count+'쪽'):null].filter(Boolean).join(' · ')}</b><p>${r.page?r.start+' → '+r.page+'쪽':''}</p><div class="note"></div><small>${r.manual?'직접 입력':'타이머'} · ${r.scope} · ${r.feed?'피드 게시':'피드 제외'}</small>`
+el.querySelector('.note').textContent=r.note;cards.append(el)
+}}
+Object.assign(window,{selectDay:s=>{day=s;view()},moveDay:n=>{let d=date(day);if(month){d.setDate(1);d.setMonth(d.getMonth()+n);day=iso(d)}else day=shift(day,n*7);view()},fold:()=>{month=!month;view()},bookView:b=>{book=b;open=null;view()},menuRow:id=>{open=open===id?null:id;view()},removeRow:id=>{
+const dialog=document.createElement('dialog');dialog.innerHTML='<h3>이 기록을 삭제할까요?</h3><p>삭제하면 되돌릴 수 없어요.<br>진도와 통계를 다시 계산해요.</p><button>취소</button><button>기록 삭제</button>';document.body.append(dialog);dialog.firstElementChild.nextElementSibling.nextElementSibling.onclick=()=>dialog.remove();dialog.lastElementChild.onclick=()=>{let r=rows.find(x=>x.id===id);if(!preview&&r.key)localStorage.removeItem(r.key);rows=rows.filter(x=>x!==r);save();dialog.remove();view()};dialog.showModal()
+}})
+window.editRow=id=>{
+const r=rows.find(x=>x.id===id);entry(true);route='edit'
+const f=document.querySelector('#entry'),{day:dt,hr,mn,pg,memo,feed}=f.elements
+f.querySelector('h1').nextSibling.textContent=books[r.b]+' · '+(r.manual?'직접 입력':'원래 측정 '+duration(r.original))
+f.querySelector('h1').textContent='기록 수정'
+f.querySelector('article').firstElementChild.remove()
+f.querySelector('.choices').remove();dt.hidden=false;dt.value=r.date
+hr.value=r.seconds?Math.floor(r.seconds/3600):'';mn.value=r.seconds?Math.floor(r.seconds%3600/60):''
+hr.parentElement.parentElement.insertAdjacentHTML('beforeend','<label>초<input name="sec" type="number" min="0" max="59"></label>')
+f.elements.sec.value=r.seconds%60||''
+pg.min=1;pg.max=max[r.b];pg.value=r.page||'';memo.value=r.note
+f.querySelector('progress').outerHTML='<label><input type="checkbox" name="fix"> 읽은 양에 더하지 않고 위치만 정정</label>'
+const fix=f.elements.fix;fix.checked=!!r.fix
+f.querySelectorAll('.share button')[Math.max(0,['전체 공개','친구만','나만 보기'].indexOf(r.scope))].click()
+feed.checked=r.feed&&!feed.disabled
+const submit=f.querySelector('#save');submit.textContent='수정 완료'
+submit.insertAdjacentHTML('afterend','<button type="button" style="color:#704b32;background:none">취소</button>');submit.nextSibling.onclick=view
+const time=()=>+hr.value*3600+ +mn.value*60+ +f.elements.sec.value
+f.oninput=()=>{submit.disabled=!f.checkValidity()||!(time()||pg.value);f.querySelector('#hint').textContent=pg.value?(fix.checked?'추가 분량 없음':'이전 '+r.start+'쪽 · '+Math.max(0,pg.value-r.start)+'쪽 읽음'):''}
+f.oninput()
+f.onsubmit=e=>{e.preventDefault();Object.assign(r,{date:dt.value,seconds:time()||null,page:+pg.value||null,note:memo.value,scope:f.querySelector('.share .on').textContent,feed:feed.checked,fix:fix.checked});if(!preview&&r.key)localStorage.setItem(r.key,JSON.stringify(r));day=r.date;open=null;save();if(r.page===max[r.b])complete(r.b);else view();scrollTo(0,0)}
+scrollTo(0,0)
+}
+</script><script>
+const shell=root,demo=false,dock=document.querySelector('#dock'),key='reading-session'
+let route='home',paused=null
+const session=JSON.parse(localStorage.getItem(key))
+if(session)({elapsed,started,paused,ended}=session)
+function keep(){localStorage.setItem(key,JSON.stringify({elapsed,started,paused,ended}))}
+function home(){
+ route='home';const n=calc()[0]
+ root.innerHTML='<header>'+logo+'<small>UX02 · 검토용</small></header>'+ `<div class="landing"><div>${cover}</div><section><small>${n===384?'완독':'읽는 중'}　·　종이책</small><h1>파친코 1</h1><p>이민진</p><progress value="${n}" max="384"></progress><p>${n} / 384쪽　·　${Math.round(n/3.84)}%</p><button onclick="timer()">${started||paused?'타이머 열기':ended!==null?'기록 이어 쓰기':'독서 시작'}</button><button onclick="writeEntry(true)">직접 기록하기</button><button onclick="bookView(0)">내 독서</button></section></div><div class="help">이 브라우저에만 저장되는 시안이에요. 실제 피드에는 게시되지 않아요.<br>마지막 쪽인 384쪽을 저장하면 바로 완독돼요.</div>`
+}
+function timer(){
+ if(ended!==null)return writeEntry(false)
+ if(!started&&!paused){started=Date.now();elapsed=0;keep()}
+ route='timer'
+ root.innerHTML='<header>'+logo+'<button class="shrink" onclick="home()">최소화</button></header><section class="focus"><span>'+(paused?'일시정지 중':'읽는 중')+'</span>'+cover+'<h2>파친코 1</h2><p>'+calc()[0]+'쪽에서 시작</p><strong data-watch></strong><div class="rest"></div>'+keys()+'</section>'
+ tick();rest()
+}
+function keys(){return '<div class="timerKeys"><button onclick="toggle()">'+(paused?'재개':'일시정지')+'</button><button class="end" onclick="finish()">독서 종료</button></div>'}
+function toggle(){if(paused){started=Date.now();paused=null}else{halt();paused=Date.now()}keep();if(route==='timer')timer();else nav()}
+function rest(){if(paused){const n=Math.floor((Date.now()-paused)/1000);document.querySelectorAll('.rest').forEach(x=>x.textContent=Math.floor(n/60)+'분 '+n%60+'초째 쉬는 중')}}
+setInterval(rest,500)
+function finish(){halt();ended=elapsed;paused=null;keep();writeEntry(false)}
+function writeEntry(m){route='entry';entry(m);scrollTo(0,0)}
+function saveRow(r){
+ rows.push({...r,id:Date.now(),b:0});save()
+ if(!r.manual){started=paused=ended=null;elapsed=0;localStorage.removeItem(key)}
+ day=r.date;book=null;open=null
+ if(r.page===384)complete(0);else view()
+ scrollTo(0,0)
+}
+function complete(b){
+ route='done'
+ const a=rows.filter(r=>r.b===b)
+ root.innerHTML='<header>'+logo+'</header><section class="focus"><span>완독 기록 완료</span>'+(b?'':cover)+'<h2>한 권을 다 읽었어요!</h2><p>'+books[b]+' · '+max[b]+'쪽</p><p>'+new Set(a.map(r=>r.date)).size+'일 동안 읽은 시간</p><h2>'+duration(a.reduce((v,r)=>v+r.seconds,0))+'</h2><button class="primary" onclick="bookView('+b+')">내 독서 보기</button></section>'
+}
+function nav(){
+ dock.innerHTML=route==='timer'?'':((started||paused)?'<div class="mini"><button onclick="timer()">파친코 1 · '+(paused?'일시정지':'읽는 중')+'<b data-watch></b><small class="rest"></small></button>'+keys()+'</div>':'')+'<nav><button onclick="home()">책 상세</button><button onclick="writeEntry(true)">직접 기록</button><button onclick="bookView(null)">독서 이력</button></nav>'
+ tick();rest()
+}
+new MutationObserver(nav).observe(root,{childList:true})
+home()
+
+</script>
