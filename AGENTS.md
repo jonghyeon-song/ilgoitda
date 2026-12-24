@@ -21,3 +21,12 @@
 - 커밋 작성자 이름은 GitHub 계정명과 동일한 `jonghyeon-song`으로 설정한다.
 - 커밋 이메일은 개인 이메일 대신 `64883882+jonghyeon-song@users.noreply.github.com`을 사용한다.
 - 커밋 및 푸시 전 작성자 설정과 대상 저장소(`jonghyeon-song/ilgoitda`)를 확인한다.
+
+## UX 화면 설계
+
+- UX02부터 인터뷰 한 회차의 관련 화면을 하나의 Issue, 작업 브랜치, PR으로 관리하고 Squash Merge로 main에 한 커밋을 남긴다.
+- Issue와 PR 제목은 한국어로 작성한다(예: `[UX02] 독서 시작 및 기록 화면 설계`). 브랜치는 `design/ux02-reading`, 최종 커밋은 `design(ux02): define reading session and logging flow`처럼 영어로 작성한다. PR에 Issue를 연결한다.
+- `docs/design/uxNN-topic/`에 한국어 README.md, 예시 데이터로 독립 실행 가능한 prototype.html, screenshots/를 함께 둔다. 공통 자산은 docs/design/assets/에 둔다.
+- README는 개요(날짜·버전·상태), 설계 목적, 화면 미리보기, 인터뷰 결과(질문·결정·근거), 화면 동작(전환·예외), 프로토타입 실행법, 검증 결과, AI 활용 기록, 한계 및 후속 작업 순으로 작성한다.
+- 확정 화면별로 PC와 모바일 이미지를 `<screen>-desktop.png`, `<screen>-mobile.png`로 저장한다. 검증 환경·시나리오·기대값·실제 결과와 미검증 항목을 구분한다.
+- docs/design/README.md의 진행 현황과 관련 요구사항 링크를 갱신한다. 제안과 확정 사항을 구분하고 PR에서 시안, 이미지, 링크와 검증 기록을 검토한다.
