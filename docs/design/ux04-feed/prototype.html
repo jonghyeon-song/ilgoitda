@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>읽고잇다 · UX04 소셜 피드와 교류</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f4eb;margin:0;color:#473328;font:16px/1.6 system-ui;word-break:keep-all}main{max-width:660px;margin:auto;padding:16px}header,.row,footer{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding:6px 0 16px}header img{width:136px}small{color:#785c48;font-size:14px}h2{margin:18px 0 10px;font: bold 23px serif}article,.resume{border:1px solid #e8d8c7;background:#fffdf9;border-radius:17px;padding:16px;margin-bottom:14px}button{cursor:pointer;font:inherit;color:#704b32;background:none;border:0;padding:0}.resume{background:#eee0cb;position:sticky;top:6px;z-index:1}.resume button{margin-left:auto;color:white;background:#704b32;border-radius:10px;padding:9px 14px;font-size:14px}.avatar{border-radius:50%;background:#d9e5db;display:grid;place-items:center;width:38px;height:38px;color:#284c3e}article:nth-of-type(2) .avatar{background:#efe1d2;color:#834f37}.book{margin-top:14px}.book img,.resume img{width:56px;box-shadow:1px 3px 5px #442a171c;border-radius:3px}.resume img{width:38px}p{margin:12px 0}progress{display:block;width:100%;height:9px;accent-color:#98633c;margin-top:6px}footer{border-top:1px solid #efe5d9;padding-top:10px;font-size:14px}footer button[aria-pressed=true]{color:#955414;font-weight:bold;background:#faecd5;border-radius:8px;padding:3px 8px}details{margin:8px 0}summary{cursor:pointer;color:#754526;font-size:14px}dialog{border:1px solid #dcc9b3;background:#fffaf3;color:#473328;border-radius:14px;max-width:330px}
+.resume{top:0;box-shadow:0 4px 10px #47332812}.group{margin:12px 0}.group div{font-size:14px;padding:7px 12px;background:#f7f0e7}#third{scroll-margin-top:106px}summary{padding:4px 0}.group div p{margin:5px 0;color:#493325;font-size:15px}.group div+div{border-top:1px solid #eadfce}.group summary,.more summary{list-style:none}.group summary:before{content:'▸ '}.group[open] summary:before{content:'▾ '}.group[open] summary:after{content:' · 접기'}.more summary:before{content:'더 읽기'}.more[open] summary:before{content:'접기'}.more{display:flex;flex-direction:column}.more summary{order:2}.shared{scroll-margin-top:105px}.tag{display:inline-block;color:#745134;background:#f3e8d9;border-radius:6px;padding:2px 7px;font-size:13px;margin-bottom:4px}article:has(.group[open])>p{display:none}summary::-webkit-details-marker{display:none}</style>
+<main><header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTkiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxNTkgMzciIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i7J296rOg7J6H64ukIj4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNyIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHBhdGggZD0iTTUgMTVRMjEgMTMgMzIgMjdRNDMgMTMgNTkgMTVWNDRRNDMgNDMgMzIgNTNRMjEgNDMgNSA0NFoiIGZpbGw9IiM3MDRiMzIiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDhDMzkgOCA0OCAyMyA0NSAzOFEzNyA0MyAzMiA1M1oiIGZpbGw9IiNiNDhlNjMiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjQ1IiB5PSIxIiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMTUzIDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MDRiMzIiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtMyAxOCAyNCkiIGQ9Ik0xMiA2QzEgNSAxIDE5IDExIDE5QzIyIDE5IDIxIDUgMTIgNlpNMjcgM1EyNiAxMyAyNyAyMU01IDI2UTExIDI1IDE2IDI2TDE2IDMyUTEwIDMyIDUgMzJMNSAzOVExMSA0MCAxNyAzOU0yMiAyNlEyNyAyNSAzMiAyNlEzMiAzMiAzMSAzOSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOSAxKSByb3RhdGUoMiAxNiAyMCkiIGQ9Ik0zIDhRMTQgNiAyNyA3UTI4IDE1IDI2IDIzTTE1IDIwUTE0IDI2IDE1IDMzTTEgMzRRMTUgMzUgMzEgMzMiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMCkgcm90YXRlKC0zIDE1IDI0KSIgZD0iTTEwIDZDMCA2IDAgMjAgMTAgMjBDMjEgMjAgMjEgNiAxMCA2Wk0yNiAzUTI1IDEzIDI2IDIyTTE2IDI2UTE0IDM0IDMgNDBNMTUgMzBRMjAgMzcgMjkgNDAiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE2IDEpIiBkPSJNMTggOFExMCA3IDMgOVEyIDIxIDMgMzJRMTIgMzQgMjAgMzBNMjYgNFEyNSAyMCAyNiAzOU0yNiAyMFEzMCAxOSAzNSAxOSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="읽고잇다"><div class="row"><button onclick="network(true)">탐색</button><button onclick="network()">내 관계</button></div></header>
+<div class="resume row"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiMzMjRkNDkiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjczIiByPSIyOCIgZmlsbD0iI2Q4YWE3MCIvPjxwYXRoIGQ9Ik0wIDg1TDI0IDY2IDQ0IDg1IDYyIDY4IDEwMCA5NVYxNDRIMFoiIGZpbGw9IiM1NDczNjYiLz48cGF0aCBkPSJNMCAxMDJRMjUgODUgNTAgMTAwVDEwMCA5OFYxNDRIMFoiIGZpbGw9IiMxZTQwM2UiLz48cGF0aCBkPSJNMCAxMDlRMjUgOTMgNTAgMTA4VDEwMCAxMDZNMCAxMTVRMjUgOTkgNTAgMTE0VDEwMCAxMTJNMCAxMjFRMjUgMTA1IDUwIDEyMFQxMDAgMTE4IiBzdHJva2U9IiNiYmE0NzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iLjYiLz48cGF0aCBkPSJNOCA5OVExOCA2NSA0MCA0OE0yMCA3NEwxMiA1OE0yNCA2OEw0MSA2MiIgc3Ryb2tlPSIjZTZjZGE0IiBmaWxsPSJub25lIi8+PGcgZmlsbD0iI2UyYmRhYiI+PGNpcmNsZSBjeD0iMTIiIGN5PSI1OCIgcj0iMyIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNjIiIHI9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjQ4IiByPSIzIi8+PC9nPjx0ZXh0IHg9IjUwIiB5PSIyNyIgZmlsbD0iI2YzZTZjNCIgZm9udC1zaXplPSIxNyIgbGV0dGVyLXNwYWNpbmc9IjQiPu2MjOy5nOy9lDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMzgiIGZvbnQtc2l6ZT0iNSIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNlOGNmOWYiPlBBQ0hJTktPPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIxMzciIGZvbnQtc2l6ZT0iNiIgZmlsbD0iI2YzZTZjNCI+7J2066+87KeEPC90ZXh0Pjwvc3ZnPg=="><div><b>파친코 1</b><br><small>내 책 · 160쪽</small></div><button onclick="document.querySelector('dialog').showModal()">이어 읽기</button></div>
+<h2>최근 활동</h2>
+<article><div class="row"><span class="avatar">민</span><div><b>민지</b> 님이 읽었어요<br><small>8분 전 · 친구만</small></div></div>
+<div class="row book"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNlNGQzYWMiLz48cmVjdCB4PSI3IiB5PSI2IiB3aWR0aD0iODYiIGhlaWdodD0iMTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZTc5NTAiIHN0cm9rZS13aWR0aD0iLjciLz48Y2lyY2xlIGN4PSI1MCIgY3k9Ijc4IiByPSIyOSIgZmlsbD0iI2I4NmU0NyIvPjxwYXRoIGQ9Ik0yMiA4NFE0MiA4MCA1MCA1N1E2MCA3OSA3OSA4MlE2MyA4NSA1NiA5OEw1MCA4OSA0NCA5OFEzOCA4NyAyMiA4NFoiIGZpbGw9IiMzNTNlMzYiLz48cGF0aCBkPSJNNTAgNThWOTAiIHN0cm9rZT0iI2U5Y2I5NCIgc3Ryb2tlLXdpZHRoPSIuNiIvPjxwYXRoIGQ9Ik0xNCAxMTNIODYiIHN0cm9rZT0iI2E2OGM2MSIgc3Ryb2tlLXdpZHRoPSIuNiIvPjx0ZXh0IHg9IjUwIiB5PSIzMCIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzUxM2IyYSIgbGV0dGVyLXNwYWNpbmc9IjMiPuuNsOuvuOyViDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iNDEiIGZvbnQtc2l6ZT0iNiIgZmlsbD0iIzhkNjM0NiIgbGV0dGVyLXNwYWNpbmc9IjIiPkRFTUlBTjwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTI2IiBmb250LXNpemU9IjciIGZpbGw9IiM1MTNiMmEiPu2XpOultOunjCDtl6TshLg8L3RleHQ+PC9zdmc+"><div style="flex:1"><b>데미안</b> <small>헤르만 헤세</small><br>42분 · 30쪽　<small>36%</small><progress value="36" max="100"></progress></div></div>
+<p>잠들기 전에 딱 한 장만 더 읽으려 했는데.</p><details class="group"><summary>오늘 읽은 기록 2건</summary><div>아침　24분 · 18쪽<p>출근길에 읽은 장면이 종일 생각났다.</p></div><div>저녁　18분 · 12쪽<p>잠들기 전에 딱 한 장만 더 읽으려 했는데.</p></div></details><footer><button>👏 박수 3</button></footer></article>
+
+
+<article id="third"><div class="row"><span class="avatar">하</span><div><b>하루 (나)</b> · 독서 활동<br><small>1시간 전 · 전체 공개</small></div></div>
+<div class="row book"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiMzMjRkNDkiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjczIiByPSIyOCIgZmlsbD0iI2Q4YWE3MCIvPjxwYXRoIGQ9Ik0wIDg1TDI0IDY2IDQ0IDg1IDYyIDY4IDEwMCA5NVYxNDRIMFoiIGZpbGw9IiM1NDczNjYiLz48cGF0aCBkPSJNMCAxMDJRMjUgODUgNTAgMTAwVDEwMCA5OFYxNDRIMFoiIGZpbGw9IiMxZTQwM2UiLz48cGF0aCBkPSJNMCAxMDlRMjUgOTMgNTAgMTA4VDEwMCAxMDZNMCAxMTVRMjUgOTkgNTAgMTE0VDEwMCAxMTJNMCAxMjFRMjUgMTA1IDUwIDEyMFQxMDAgMTE4IiBzdHJva2U9IiNiYmE0NzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iLjYiLz48cGF0aCBkPSJNOCA5OVExOCA2NSA0MCA0OE0yMCA3NEwxMiA1OE0yNCA2OEw0MSA2MiIgc3Ryb2tlPSIjZTZjZGE0IiBmaWxsPSJub25lIi8+PGcgZmlsbD0iI2UyYmRhYiI+PGNpcmNsZSBjeD0iMTIiIGN5PSI1OCIgcj0iMyIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNjIiIHI9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjQ4IiByPSIzIi8+PC9nPjx0ZXh0IHg9IjUwIiB5PSIyNyIgZmlsbD0iI2YzZTZjNCIgZm9udC1zaXplPSIxNyIgbGV0dGVyLXNwYWNpbmc9IjQiPu2MjOy5nOy9lDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMzgiIGZvbnQtc2l6ZT0iNSIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNlOGNmOWYiPlBBQ0hJTktPPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIxMzciIGZvbnQtc2l6ZT0iNiIgZmlsbD0iI2YzZTZjNCI+7J2066+87KeEPC90ZXh0Pjwvc3ZnPg=="><div style="flex:1"><b>파친코 1</b> <small>이민진</small><br>39분 · 22쪽　<small>42%</small><progress value="42" max="100"></progress></div></div>
+<p>퇴근길에 어제 읽던 장을 마저 읽었다.</p><details class="group"><summary>오늘 읽은 기록 2건</summary><div>아침　15분 · 10쪽<p>오랜만에 아침 독서를 시작했다.</p></div><div>저녁　24분 · 12쪽<p>퇴근길에 어제 읽던 장을 마저 읽었다.</p></div></details><footer><button>👏 박수 2</button></footer></article>
+<article><div class="row"><span class="avatar">준</span><div><b>준호</b> 님이 완독했어요<br><small>2시간 전 · 전체 공개</small></div></div>
+<div class="row book"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNjOWQyY2EiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjU4IiByPSIxNSIgZmlsbD0iI2U3ZDZhNyIvPjxwYXRoIGQ9Ik0wIDg5TDI1IDcwIDUwIDg3IDY4IDczIDEwMCA5MVYxNDRIMFoiIGZpbGw9IiM4NDljOTEiLz48cGF0aCBkPSJNMCAxMDBRMjQgODUgNDUgMTAyVDEwMCA5OFYxNDRIMFoiIGZpbGw9IiM1MDZiNjAiLz48cGF0aCBkPSJNMCAxMTlRMzAgMTAyIDYwIDExOVQxMDAgMTE0VjE0NEgwWiIgZmlsbD0iIzM0NGM0MyIvPjxwYXRoIGQ9Ik0zMyA4M1YxMTFNMjYgOTVMMzMgODAgNDAgOTVNMjUgMTAxTDMzIDg3IDQxIDEwMSIgc3Ryb2tlPSIjMzQ0YzQzIiBmaWxsPSIjMzQ0YzQzIi8+PHRleHQgeD0iNTAiIHk9IjMxIiBmb250LXNpemU9IjIwIiBsZXR0ZXItc3BhY2luZz0iNyIgZmlsbD0iIzJkNDQzYyI+66qo7IicPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSI0NCIgZm9udC1zaXplPSI2IiBmaWxsPSIjNTI2OTVlIj7slpHqt4DsnpAg7J6l7Y647IaM7ISkPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIxMzUiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iI2UyZTdkOSI+7JaR6reA7J6QPC90ZXh0Pjwvc3ZnPg=="><div style="flex:1"><b>모순</b> <small>양귀자</small><br>32분 · 28쪽　<small>완독 · 100%</small><progress value="100" max="100"></progress></div></div>
+<p>마지막 장을 덮고 첫 장을 다시 펼쳤다.</p><footer><button>👏 박수 6</button></footer></article>
+
+</main><dialog>내 책 『파친코 1』의 160쪽에서 이어 읽어요. 실제 타이머는 시작하지 않아요.<p><button onclick="this.closest('dialog').close()">닫기</button></p></dialog>
+
+
+<style>
+footer button{padding:8px 12px;border-radius:12px;background:#f5ece0}footer button[aria-pressed=true]{padding:8px 12px;background:#f4dfbf}footer button:disabled{background:none;color:#72513b;cursor:default}
+.person{display:flex;align-items:center;gap:12px;text-align:left;color:inherit}
+#profile{padding:0;width:min(100%,660px);max-width:100%;max-height:100dvh;background:#f8f4eb;border:0}#profile::backdrop{background:#39251270}
+#profile header{padding:6px 0 18px}.bio .avatar{width:64px;height:64px;font-size:23px}
+.stats{display:flex;justify-content:space-around;text-align:center;border-top:1px solid #ebdece;padding-top:12px}.stats b{display:block;font-size:18px}.shelf{display:flex;justify-content:space-around;text-align:center;font-size:14px}.shelf img{display:block;width:72px;margin:0 auto 9px;box-shadow:1px 3px 6px #39251230}
+@media(prefers-reduced-motion:no-preference){footer button[aria-pressed=true]{animation:cheer .25s}}@keyframes cheer{50%{transform:scale(1.08)}}
+</style>
+<dialog id="profile"><main><header><button onclick="this.closest('dialog').close()">‹ 피드</button><small>민지의 프로필</small></header><article><div class="row bio"><span class="avatar">민</span><div><b>민지</b>　<small>친구</small><br><small>@minji · 소설, 에세이</small></div></div>
+<p>잠들기 전, 매일 조금씩 읽어요.</p>
+<small>올해 공개 기록</small><div class="stats"><div><b>86시간</b>독서 시간</div><div><b>124일</b>읽은 날</div><div><b>12권</b>완독</div></div></article>
+<h2>대표 도서</h2><article class="shelf"></article><h2>최근 활동</h2><div id="recent"></div></main></dialog>
+<script>
+const cards=[...document.querySelectorAll('body>main article')]
+const profile=document.querySelector('#profile')
+const first=cards[0].firstElementChild
+const person=document.createElement('button');person.className='person'
+first.replaceWith(person);person.append(...first.childNodes)
+person.onclick=()=>profile.showModal()
+for(const [i,t] of ['데미안','파친코 1','모순'].entries()){
+ const item=document.createElement('div');item.append(cards[i].querySelector('.book img').cloneNode(),t);profile.querySelector('.shelf').append(item)
+}
+const copy=cards[0].cloneNode(true)
+copy.querySelector('.person').replaceWith('8분 전 · 친구만')
+document.querySelector('#recent').append(copy)
+cards.forEach((card,i)=>{
+ const buttons=[card.querySelector('footer button')]
+ if(i===0)buttons.push(copy.querySelector('footer button'))
+ const count=Number(buttons[0].textContent.split(' ').pop())
+ let active=false
+ function draw(){for(const b of buttons){
+ b.textContent='👏 박수 '+(count+Number(active))
+ if(card.id==='third'){b.disabled=true;b.setAttribute('aria-label','받은 박수 '+count+'개');continue}
+ b.setAttribute('aria-pressed',active)
+ b.onclick=()=>{active=!active;draw()}
+ }}
+ draw()
+})
+</script>
+<style>
+#profile header{position:sticky;top:0;z-index:3;background:#f8f4eb;padding:10px 0}
+#profile .bio{gap:8px}#profile .bio small{font-size:13px}.bio button,#library button,.follow{background:#f1e6d8;padding:8px 12px;border-radius:10px;font-size:14px;margin-left:auto}
+#profile h2{font-size:20px}#profile .row h2{margin:10px 0}
+#grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:12px 0}
+#grid button,.level{aspect-ratio:1;border-radius:3px;background:var(--c);min-width:0;width:100%}
+#grid button:hover,#grid button:focus{outline:2px solid #503326}
+#heat .row{justify-content:space-between;gap:5px}#heat button{font-size:14px}#heat button:disabled{opacity:.35;cursor:default}
+.level{display:inline-block;width:11px;margin:1px}#legend{display:flex;align-items:center;font-size:12px;gap:2px}
+#library{padding:0 14px 20px}#library nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}#library nav button{margin:0;flex:auto;padding:9px 6px}
+#library nav button[aria-pressed=true],.follow{background:#714a30;color:white}
+#volumes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px}
+#volumes article{text-align:center;margin:0;padding:14px 6px}#volumes img{width:84px;display:block;margin:0 auto 10px;box-shadow:2px 4px 7px #36221230}
+#volumes small{display:block}#volumes progress{width:80%;margin:8px auto}
+#connect{width:min(90vw,370px);box-sizing:border-box}#connect::backdrop{background:#291b1490}
+#connect button{padding:10px}#connect .row{justify-content:end}
+</style>
+<dialog id="connect"><h2>민지 님의 팔로우를 해제할까요?</h2><p>친구 관계가 끝나고 친구에게만 공개된 활동을 볼 수 없게 돼요.</p><div class="row"><button onclick="connect.close()">취소</button><button class="follow" onclick="relation(false);connect.close()">팔로우 해제</button></div></dialog>
+<script>
+const bio=profile.querySelector('.bio'),page=profile.querySelector('main'),connect=document.querySelector('#connect')
+const rel=document.createElement('button');bio.append(rel)
+function relation(friends){
+ rel.textContent=friends?'친구 ✓':'맞팔로우'
+ bio.querySelector('small').textContent=friends?'':'나를 팔로우함'
+ rel.onclick=()=>friends?connect.showModal():relation(true)
+ copy.hidden=cards[0].hidden=!friends
+ document.querySelector('#recent').previousElementSibling.hidden=!friends
+}
+relation(true)
+const heat=document.createElement('article')
+heat.id='heat';heat.innerHTML='<div class="row"><button id="prev" aria-label="이전 기간">〈</button><b></b><button id="next" aria-label="다음 기간">〉</button></div><div id="grid"></div><div class="row"><small id="when"></small><span id="legend">적음</span></div>'
+bio.parentElement.after(heat)
+heat.setAttribute('aria-label','독서 히트맵')
+const grid=heat.querySelector('#grid'),legend=heat.querySelector('#legend'),when=heat.querySelector('#when'),colors=['#eee8dc','#e6caac','#cf996d','#a66c46','#653b24']
+for(const color of colors)legend.insertAdjacentHTML('beforeend','<i class="level" style="--c:'+color+'"></i>')
+legend.append('많음')
+let offset=0
+function draw(){
+ const count=innerWidth<750?3:12,now=new Date(),end=new Date(now.getFullYear(),now.getMonth()-offset*count,1),start=new Date(end.getFullYear(),end.getMonth()-count+1,1)
+ end.setMonth(end.getMonth()+1,0)
+ heat.querySelector('b').textContent=start.getFullYear()+'. '+(start.getMonth()+1)+'월 – '+(end.getMonth()+1)+'월'
+ grid.replaceChildren();let last
+ for(let i=0;i<start.getDay();i++)grid.append(document.createElement('span'))
+ for(let date=new Date(start);date<=end&&date<=now;date.setDate(date.getDate()+1)){
+ const seed=Math.floor(date/86400000),mins=[0,0,12,0,23,38,0,0,63,0,0,0,17,0,0,48,0][Math.floor(Math.abs(Math.sin(seed))*1000)%17]
+ const label=(date.getMonth()+1)+'월 '+date.getDate()+'일 · '+(mins?mins+'분':'공개 기록 없음')
+ const b=document.createElement('button');b.style.setProperty('--c',colors[mins===0?0:mins<15?1:mins<30?2:mins<60?3:4]);b.title=label;b.setAttribute('aria-label',label)
+ b.onclick=()=>when.textContent=label;grid.append(b);last=b
+ }
+ last?.click();heat.querySelector('#next').disabled=!offset
+}
+heat.querySelector('#prev').onclick=()=>{offset++;draw()};heat.querySelector('#next').onclick=()=>{offset--;draw()};draw()
+window.addEventListener('resize',draw)
+const link=profile.querySelector('.shelf').previousElementSibling
+link.outerHTML='<div class="row"><h2>대표 도서</h2><button onclick="libraryView(true)">공개 서재 보기 ›</button></div>'
+const lib=document.createElement('div');lib.id='library';lib.hidden=true;profile.append(lib)
+lib.innerHTML='<header><button onclick="libraryView(false)">‹ 민지의 프로필</button></header><h2>민지의 공개 서재</h2><small>공개한 책 4권</small><nav></nav><div id="volumes"></div>'
+const volumes=[['데미안','헤르만 헤세','읽는 중',36],['파친코 1','이민진','읽는 중',65],['모순','양귀자','완독'],['아몬드','손원평','읽고 싶음']]
+function shelf(filter){
+ const box=lib.querySelector('#volumes');box.replaceChildren()
+ lib.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
+ volumes.forEach(([name,writer,state,pct],i)=>{
+ if(filter!=='전체'&&filter!==state)return
+ const item=document.createElement('article'),img=new Image();img.src=i<3?cards[i].querySelector('.book img').src:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNlYmNmYTkiLz48cGF0aCBkPSJNMCAxMDBRNTAgNzYgMTAwIDEwMFYxNDRIMFoiIGZpbGw9IiNiZDc2NTMiLz48ZWxsaXBzZSBjeD0iNTEiIGN5PSI3NyIgcng9IjI0IiByeT0iMzQiIGZpbGw9IiM5MDU2M2QiIHRyYW5zZm9ybT0icm90YXRlKDI3IDUxIDc3KSIvPjxwYXRoIGQ9Ik02NCA0OFE0NiA3NCAzOSAxMDRNNTEgNTZMNDYgNzBNNTkgODBMNTMgOTIiIHN0cm9rZT0iI2NmOWQ3OSIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik02NSA0OFE2NiAzMSA4MyAzOVE3NSA1MCA2NSA0OCIgZmlsbD0iIzcxODU2YSIvPjx0ZXh0IHg9IjUwIiB5PSIyNiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY3NDMyZCIgbGV0dGVyLXNwYWNpbmc9IjMiPuyVhOuqrOuTnDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTMyIiBmb250LXNpemU9IjciIGZpbGw9IiNmNGRmYzUiPuyGkOybkO2PiTwvdGV4dD48L3N2Zz4=';img.alt=name
+ item.append(img);item.insertAdjacentHTML('beforeend','<b>'+name+'</b><small>'+writer+'</small><small>'+state+(pct?' · '+pct+'%':'')+'</small>'+(pct?'<progress value="'+pct+'" max="100"></progress>':''));box.append(item)
+ })
+}
+for(const f of ['전체','읽는 중','읽고 싶음','완독']){const b=document.createElement('button');b.textContent=f;b.onclick=()=>shelf(f);lib.querySelector('nav').append(b)}
+function libraryView(open){page.hidden=open;lib.hidden=!open;if(open)shelf('전체');profile.scrollTop=0}
+person.onclick=()=>{if(blocked.has("민지"))return;libraryView(false);profile.showModal();profile.scrollTop=0}
+
+</script>
+<script>const almond="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNlYmNmYTkiLz48cGF0aCBkPSJNMCAxMDBRNTAgNzYgMTAwIDEwMFYxNDRIMFoiIGZpbGw9IiNiZDc2NTMiLz48ZWxsaXBzZSBjeD0iNTEiIGN5PSI3NyIgcng9IjI0IiByeT0iMzQiIGZpbGw9IiM5MDU2M2QiIHRyYW5zZm9ybT0icm90YXRlKDI3IDUxIDc3KSIvPjxwYXRoIGQ9Ik02NCA0OFE0NiA3NCAzOSAxMDRNNTEgNTZMNDYgNzBNNTkgODBMNTMgOTIiIHN0cm9rZT0iI2NmOWQ3OSIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik02NSA0OFE2NiAzMSA4MyAzOVE3NSA1MCA2NSA0OCIgZmlsbD0iIzcxODU2YSIvPjx0ZXh0IHg9IjUwIiB5PSIyNiIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzY3NDMyZCIgbGV0dGVyLXNwYWNpbmc9IjMiPuyVhOuqrOuTnDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTMyIiBmb250LXNpemU9IjciIGZpbGw9IiNmNGRmYzUiPuyGkOybkO2PiTwvdGV4dD48L3N2Zz4="</script><style>
+#network{box-sizing:border-box;border:0;border-radius:16px;width:min(100%,660px);max-width:100%;max-height:100dvh;height:100dvh;padding:20px;background:#f8f4eb}
+#network::backdrop{background:#30201255}#network nav{display:flex;gap:6px;margin:16px 0}#network nav button{flex:1;border-radius:10px;background:#eee3d5;padding:10px 0;font-size:15px}#network nav .sel{background:#704b32;color:white}
+#network input{width:100%;box-sizing:border-box;background:#fffdf9;border:1px solid #dbcdbd;border-radius:12px;font:inherit;padding:12px;color:inherit}
+#network .row{margin:12px 0;padding:14px;background:#fffdf9;border:1px solid #e9dbca;border-radius:15px}
+#network .row button:last-child{font-size:14px;background:#eee2d1;border-radius:9px;padding:9px 12px;margin-left:auto}
+#network .row .follow:last-child{background:#704b32}
+#network h2{font-size:24px}
+#network img{width:48px}
+#network .name{text-align:left}
+</style>
+<dialog id="network"><header><button onclick="net.close()">‹ 홈</button><button id="other"></button></header><h2></h2><small id="caption"></small><nav></nav><input type="search"><div id="people"></div></dialog>
+<script>
+const net=document.querySelector('#network'),field=net.querySelector('input'),results=net.querySelector('#people'),other=net.querySelector('#other')
+const users=[['민지','minji',true,true],['윤서','yunseo',true,false],['지우','jiwoo',true,true],['준호','junho',false,true],['서연','seoyeon',false,false],['민서','minseo',false,false]]
+let explore=false,tab=0
+function network(mode=false){
+ explore=mode;tab=0;field.value=''
+ net.querySelector('h2').textContent=mode?'탐색':'내 관계'
+ net.querySelector('#caption').textContent=mode?'책이나 함께 읽을 사람을 찾아보세요.':'하루 · 이 목록은 나만 볼 수 있어요.'
+ other.textContent=mode?'내 관계':'탐색';other.onclick=()=>network(!mode)
+ renderNet();if(!net.open)net.showModal()
+}
+function renderNet(){
+ const nav=net.querySelector('nav');nav.replaceChildren()
+ const entries=explore?['도서','사용자']:['팔로워','팔로잉','친구']
+ entries.forEach((v,i)=>{let btn=document.createElement('button');btn.textContent=v;btn.className=i===tab?'sel':'';btn.onclick=()=>{tab=i;field.value='';renderNet()};nav.append(btn)})
+ const books=explore&&!tab
+ field.placeholder=books?'제목이나 저자 검색':'닉네임이나 ID 검색'
+ results.replaceChildren()
+ const q=field.value.trim().toLowerCase().replace(/^@/,'')
+ if(explore&&!q){recent();return}
+ if(books){
+ volumes.forEach(([name,author],i)=>{if(!(name+author).toLowerCase().includes(q))return
+ const row=document.createElement('div');row.className='row'
+ const img=new Image();img.src=i<3?cards[i].querySelector('.book img').src:almond
+ row.onclick=()=>{remember();field.value=name;renderNet()};row.style.cursor="pointer";row.append(img);row.insertAdjacentHTML('beforeend','<div><b>'+name+'</b><br><small>'+author+'</small></div>');results.append(row)})
+ }else for(const u of users){
+ const [name,id,incoming,outgoing]=u;if(blocked.has(name))continue
+ if(!explore&&![incoming,outgoing,incoming&&outgoing][tab])continue
+ if(!(name+id).includes(q))continue
+ const row=document.createElement('div');row.className='row'
+ row.innerHTML='<span class="avatar">'+name[0]+'</span><div class="name"><b>'+name+'</b><br><small>@'+id+'</small></div>'
+ const nameBtn=row.querySelector('.name');nameBtn.tabIndex=0;nameBtn.role='button';nameBtn.style.cursor='pointer';nameBtn.onclick=()=>{remember();showUser(id)};nameBtn.onkeydown=e=>{if(e.key==='Enter')nameBtn.click()}
+ const action=document.createElement('button')
+ action.textContent=outgoing?(incoming?'친구 ✓':'팔로잉 ✓'):(incoming?'맞팔로우':'팔로우')
+ if(!outgoing)action.className='follow'
+ action.onclick=()=>{remember();
+ if(outgoing&&!confirm(name+' 님의 팔로우를 해제할까요?'+(incoming?' 친구 전용 활동을 더 이상 볼 수 없어요.':'')))return
+ u[3]=!outgoing;if(u[3]&&incoming)notifyFriend(users.indexOf(u))
+ if(u===users[0])relation(u[3])
+ if(name==='준호')sync()
+ renderNet()
+ }
+ row.append(action);results.append(row)
+ }
+ if(!results.children.length)results.textContent=q?'검색 결과가 없어요.':'아직 목록이 비어 있어요.'
+}
+field.oninput=renderNet
+const oldRelation=relation
+relation=function(state){if(state&&users[0][2]&&!users[0][3])notifyFriend(0);oldRelation(state);users[0][3]=state;sync()}
+
+</script>
+<style>
+#people .rec{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e7d8c9}
+#people .rec button{padding:6px}#people .rec button:first-child{text-align:left;flex:1}
+#people header{margin-top:18px;padding:4px 0}
+.pop{width:min(86vw,370px);box-sizing:border-box;padding:22px;color:#493526} .pop h2{margin:6px 0 14px}.pop button{padding:12px 6px;display:block;width:100%;text-align:left;border-bottom:1px solid #eee1d2}
+.pop .primary{margin-top:14px;padding:13px;background:#704b32;color:white;text-align:center;border-radius:10px}
+.pop::backdrop{background:#39251260}.pop input{box-sizing:border-box;width:100%;font:16px system-ui;color:#704b32;background:#f8f4eb;border:1px solid #ddcdb7;padding:12px;border-radius:10px}
+#mineLink{display:block;margin:14px 0 0}.moreBtn{margin-left:auto;padding:10px;letter-spacing:2px}
+</style>
+<dialog id="pop" class="pop"></dialog>
+<script>
+const pop=document.querySelector('#pop')
+let terms=JSON.parse(localStorage.getItem('ux04terms')||'null')||[['데미안','파친코','양귀자'],['민지','@junho','윤서']]
+function persist(){localStorage.setItem('ux04terms',JSON.stringify(terms))}
+function remember(){
+ const q=field.value.trim()
+ if(!explore||!q)return
+ terms[tab]=[q,...terms[tab].filter(t=>t!==q)].slice(0,10);persist()
+}
+field.enterKeyHint='search'
+field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){remember();field.blur()}})
+function btn(parent,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b}
+function recent(){
+ const head=document.createElement('header');head.innerHTML='<b>최근 검색어</b>';results.append(head)
+ if(!terms[tab].length){results.insertAdjacentHTML('beforeend','<small>최근 검색어가 없어요.</small>');return}
+ btn(head,'전체 삭제',()=>{terms[tab]=[];persist();renderNet()})
+ for(const term of terms[tab]){
+ const item=document.createElement('div');item.className='rec'
+ btn(item,term,()=>{field.value=term;remember();renderNet()})
+ btn(item,'×',()=>{terms[tab]=terms[tab].filter(x=>x!==term);persist();renderNet()}).setAttribute('aria-label',term+' 삭제')
+ results.append(item)
+ }
+}
+const mineLink=btn(net,'내 프로필 링크 공유',()=>shareUser('haru'));mineLink.id='mineLink'
+const prevRender=renderNet
+renderNet=()=>{prevRender();mineLink.hidden=explore;mineLink.style.display=explore?'none':'block'}
+function panel(title){pop.innerHTML='<h2></h2>';pop.querySelector('h2').textContent=title;if(!pop.open)pop.showModal()}
+function showUser(id){if(users.some(u=>u[1]===id&&blocked.has(u[0]))){panel('이 프로필을 볼 수 없어요');cancel();return}
+ if(id==='minji'){person.click();return}
+ const u=users.find(x=>x[1]===id)
+ if(!u&&id!=='haru')return
+ panel(u?u[0]:'하루 (나)')
+ const info=document.createElement('p');info.textContent='@'+id;pop.append(info)
+ if(u)btn(pop,u[3]?(u[2]?'친구 ✓':'팔로잉 ✓'):(u[2]?'맞팔로우':'팔로우'),()=>{
+ if(u[3]&&!confirm('팔로우를 해제할까요?'))return
+ u[3]=!u[3];if(u[2]&&u[3])notifyFriend(users.indexOf(u));sync();showUser(id)})
+ btn(pop,'프로필 링크 공유',()=>shareUser(id));btn(pop,'닫기',()=>pop.close())
+}
+function shareUser(id){
+ panel('프로필 링크 공유')
+ const hash='#user/'+id,local=location.protocol==='file:',url=(local?'ux04-feed.html':location.href.split('#')[0])+hash
+ pop.insertAdjacentHTML('beforeend','<p>@'+id+'</p><input readonly aria-label="프로필 링크"><p><small></small></p>')
+ const input=pop.querySelector('input');input.value=url
+ pop.querySelector('small').textContent=local?'로컬 시안용 링크예요. 같은 파일이 있는 환경에서만 열려요.':'팔로워·팔로잉 목록은 공유되지 않아요.'
+ btn(pop,'링크 복사',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(url);b.textContent='복사했어요'}catch{input.select();b.textContent='선택한 링크를 복사해 주세요'}}).className='primary'
+ if(navigator.share&&!local)btn(pop,'기기로 공유',async()=>{try{await navigator.share({url})}catch{}})
+ btn(pop,'프로필 열기',()=>{pop.close();if(!profile.open)showUser(id)})
+ btn(pop,'닫기',()=>pop.close())
+}
+btn(page.querySelector('header'),'링크 공유',()=>shareUser('minji'))
+const owner=cards[1],hidden=new Set(),blocked=new Set(),names=['민지','하루','준호'],books4=['데미안','파친코 1','모순']
+let rows=[['아침',15,148,'오랜만에 아침 독서를 시작했다.'],['저녁',24,160,'퇴근길에 어제 읽던 장을 마저 읽었다.']],visible=true,scope='전체 공개'
+function sync(){
+ const m=users[0],friends=m[2]&&m[3]
+ cards[0].hidden=!friends||hidden.has(0)
+ copy.hidden=!friends
+ document.querySelector('#recent').previousElementSibling.hidden=!friends
+ cards[2].hidden=hidden.has(2)||!users[3][3]
+ rel.textContent=friends?'친구 ✓':m[3]?'팔로잉 ✓':m[2]?'맞팔로우':'팔로우'
+ bio.querySelector('small').textContent=m[2]&&!m[3]?'나를 팔로우함':''
+ rel.onclick=()=>{if(friends)connect.showModal();else if(!m[3]||confirm('팔로우를 해제할까요?'))relation(!m[3])}
+ if(net.open)renderNet();badge()
+}
+function line(s){const p=document.createElement('p');p.textContent=s;pop.append(p)}
+function act(label,fn){return btn(pop,label,fn)}
+function closePanel(){pop.close()}
+function cancel(){act('닫기',closePanel)}
+function ask(title,desc,label,fn){panel(title);line(desc);act(label,fn).className='primary';act('취소',closePanel)}
+function report(i){
+ panel('활동 신고');line(names[i]+' · '+books4[i])
+ const f=document.createElement('form')
+ for(const reason of ['광고 및 스팸','욕설 및 괴롭힘','부적절한 콘텐츠','개인정보 노출','저작권 침해','기타']){
+ f.insertAdjacentHTML('beforeend','<label><input type="radio" required name="reason" value="'+reason+'"> '+reason+'</label>')
+ }
+ f.insertAdjacentHTML('beforeend','<textarea aria-label="추가 설명" placeholder="추가 설명 (선택)"></textarea><small>이 시안에서는 실제 신고가 전송되지 않아요.</small><button class="primary">신고하기</button>')
+ f.onsubmit=e=>{e.preventDefault();panel('신고 절차 미리보기');line('선택한 사유 · '+f.elements.reason.value);line('실제 서비스에서는 운영자가 검토해요. 이 시안에서는 전송하지 않았어요.');cancel()}
+ pop.append(f);act('취소',closePanel)
+}
+function options(name){
+ const i=names.indexOf(name)
+ panel('활동 관리')
+ act('이 활동 숨기기',()=>{hidden.add(i);sync();panel('내 피드에서 숨겼어요');line('설정에서 다시 표시할 수 있어요.');act('실행 취소',()=>{hidden.delete(i);sync();pop.close()});cancel()})
+ act(name+' 님 차단하기',()=>ask(name+' 님을 차단할까요?','서로의 팔로우가 해제되고 프로필과 활동을 볼 수 없어요. 상대에게는 알리지 않아요.','차단하기',()=>{
+ blocked.add(name);const u=users.find(v=>v[0]===name);u[2]=u[3]=false;sync();pop.close();profile.close()
+ }))
+ act('활동 신고하기',()=>report(i));cancel()
+}
+function settings(){
+ panel('설정');act('알림 설정',alertPrefs)
+ line('숨긴 활동 · '+hidden.size)
+ for(const i of hidden)act(names[i]+' · '+books4[i]+'　숨김 해제',()=>{hidden.delete(i);sync();settings()})
+ line('차단한 사용자 · '+blocked.size)
+ for(const name of blocked)act(name+'　차단 해제',()=>ask('차단을 해제할까요?','기존 팔로우 관계는 복구되지 않아요.','차단 해제',()=>{blocked.delete(name);sync();settings()}))
+ line('내 독서 기록')
+ if(rows.length)act('파친코 1 · '+summary(),mine);else line('기록 없음')
+ cancel()
+}
+function summary(){return rows.reduce((t,r)=>t+r[1],0)+'분 · '+((rows.at(-1)?.[2]||138)-138)+'쪽'}
+function redraw(){
+ owner.hidden=!visible||!rows.length;badge()
+ const end=rows.at(-1)?.[2]||138
+ document.querySelector('.resume small').textContent='내 책 · '+end+'쪽'
+ document.querySelector('body>dialog').firstChild.textContent='내 책 『파친코 1』의 '+end+'쪽에서 이어 읽어요. 실제 타이머는 시작하지 않아요.'
+ if(!rows.length)return
+ owner.querySelector('.row small').textContent='1시간 전 · '+scope
+ const block=owner.querySelector('.book div'),pct=Math.round(end/384*100)
+ block.querySelector('br').nextSibling.textContent=summary()+'　'
+ block.querySelectorAll('small')[1].textContent=end===384?'완독':pct+'%'
+ block.querySelector('progress').value=pct
+ owner.querySelector('p').textContent=[...rows].reverse().find(r=>r[3])?.[3]||''
+ const details=owner.querySelector('details');details.hidden=rows.length<2
+ details.innerHTML='<summary>오늘 읽은 기록 '+rows.length+'건</summary>'
+ let start=138
+ for(const r of rows){const div=document.createElement('div');div.textContent=r[0]+'　'+r[1]+'분 · '+(r[2]-start)+'쪽';start=r[2];const p=document.createElement('p');p.textContent=r[3];div.append(p);details.append(div)}
+}
+function choose(remove){
+ panel(remove?'삭제할 기록 선택':'수정할 기록 선택')
+ rows.forEach((r,i)=>act(r[0]+' · '+r[1]+'분 · '+r[2]+'쪽까지',()=>{
+ if(remove)return ask('기록을 삭제할까요?',r[0]+' 기록이 사라지고 진도와 통계가 다시 계산돼요. 복구할 수 없어요.','기록 삭제',()=>{rows.splice(i,1);redraw();pop.close()})
+ panel('기록 수정')
+ const f=document.createElement('form')
+ f.innerHTML='<label>시간(분)<input required type="number" min="1"></label><label>현재 쪽<input required type="number"></label><label>한 줄 감상<input></label><button class="primary">저장</button>'
+ const [m,n,v]=f.elements;m.value=r[1];n.value=r[2];n.min=rows[i-1]?.[2]||138;n.max=rows[i+1]?.[2]||384;v.value=r[3]
+ f.onsubmit=e=>{e.preventDefault();rows[i]=[r[0],+m.value,+n.value,v.value.trim()];redraw();pop.close()};pop.append(f);cancel()
+ }));cancel()
+}
+function mine(){
+ panel('내 활동 관리');line('파친코 1 · '+summary())
+ act('기록 수정',()=>choose(false))
+ act('공개 범위 변경',()=>{panel('공개 범위');for(const label of ['전체 공개','친구만','나만 보기'])act(label+(label===scope?' ✓':''),()=>{scope=label;if(label==='나만 보기')visible=false;redraw();pop.close()});cancel()})
+ if(visible)act('피드에서 내리기',()=>ask('피드에서 내릴까요?','기록과 통계, 공개 범위는 유지돼요. 설정의 내 독서 기록에서 다시 올릴 수 있어요.','내리기',()=>{visible=false;redraw();pop.close()}))
+ else if(scope!=='나만 보기')act('피드에 다시 올리기',()=>{visible=true;redraw();pop.close()})
+ act('기록 삭제',()=>choose(true)).style.color='#a03a30';cancel()
+}
+btn(owner.firstElementChild,'•••',mine).className='moreBtn'
+const toolbar=document.querySelector('body>main header .row')
+const types=['팔로우','친구 성립','박수']
+const prefs=JSON.parse(localStorage.getItem('ux04-alert-prefs')||'[true,true,true]')
+const seen=new Set(JSON.parse(localStorage.getItem('ux04-read')||'[]'))
+const alerts=[
+ {id:'friend0',type:1,user:0,time:'8분 전'},
+ {id:'clap0',type:2,user:2,time:'1시간 전',book:'파친코 1',count:2},
+ {id:'follow0',type:0,user:1,time:'어제'}
+]
+const bell=btn(toolbar,'',inbox)
+bell.id='bell'
+bell.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 6 2 7H3c0-1 2-2 2-7M10 20q2 2 4 0"/></svg>'
+btn(toolbar,'설정',settings)
+const available=()=>alerts.filter(a=>!blocked.has(users[a.user][0])&&prefs[a.type]&&(a.type!==2||visible&&rows.length))
+function badge(){
+ const n=available().filter(a=>!seen.has(a.id)).length
+ bell.classList.toggle('unread',n>0)
+ bell.setAttribute('aria-label',n?'알림 · 읽지 않은 알림 '+n+'개':'알림')
+ localStorage.setItem('ux04-read',JSON.stringify([...seen]))
+}
+function notifyFriend(index){
+ if(!prefs[1])return
+ const id='friend'+index
+ const prev=alerts.findIndex(a=>a.id===id)
+ if(prev>=0)alerts.splice(prev,1)
+ alerts.unshift({id,type:1,user:index,time:'방금'})
+ seen.delete(id);badge()
+}
+function alertPrefs(){
+ panel('알림 설정')
+ line('읽고잇다 안에서 받을 알림을 선택하세요.')
+ for(const [i,t] of types.entries()){
+ const label=document.createElement('label');label.className='switchRow';label.textContent=t
+ const input=document.createElement('input');input.type='checkbox';input.setAttribute('role','switch');input.checked=prefs[i]
+ input.onchange=()=>{prefs[i]=input.checked;localStorage.setItem('ux04-alert-prefs',JSON.stringify(prefs));badge()}
+ label.append(input);pop.append(label)
+ }
+ act('알림으로 돌아가기',inbox).className='primary';cancel()
+}
+function inbox(){
+ panel('알림')
+ const tools=document.createElement('div');tools.className='alertTools';pop.append(tools)
+ btn(tools,'알림 설정',alertPrefs)
+ const list=available()
+ const all=btn(tools,'모두 읽음',()=>{list.forEach(a=>seen.add(a.id));badge();inbox()})
+ all.disabled=list.every(a=>seen.has(a.id))
+ if(!list.length)line('표시할 알림이 없어요.')
+ for(const a of list){
+ const [name,id]=users[a.user]
+ const b=act('',()=>{
+ seen.add(a.id);badge();pop.close()
+ if(!available().includes(a)){panel('지금은 볼 수 없어요');cancel();return}
+ if(a.type!==2)return showUser(id)
+ owner.scrollIntoView({block:'center',behavior:'smooth'})
+ owner.animate([{background:'#f4ddba'},{background:'#fffdf9'}],{duration:1600})
+ })
+ b.className='notice'+(seen.has(a.id)?'':' new')
+ const meta=document.createElement('small');meta.textContent=types[a.type]+' · '+a.time;b.append(meta)
+ const message=[name+' 님이 나를 팔로우했어요.',name+' 님과 친구가 됐어요.',name+' 님 외 '+(a.count-1)+'명이 『'+a.book+'』 기록에 박수를 보냈어요.'][a.type]
+ b.append(document.createTextNode(message))
+ }
+ cancel()
+}
+badge()
+sync()
+for(const [i,name] of [[0,'민지'],[2,'준호']]){
+ const head=cards[i].firstElementChild
+ const line=document.createElement('div');line.className='row';head.replaceWith(line);line.append(head)
+ btn(line,'•••',()=>options(name)).className='moreBtn'
+}
+function route(){if(location.hash==='#profile')person.click();if(location.hash==='#alerts')inbox();if(location.hash==='#preferences')alertPrefs();if(location.hash==='#mine')network();if(location.hash==='#find')network(true);if(location.hash.startsWith('#user/'))showUser(location.hash.slice(6))}
+route();window.addEventListener('hashchange',route)
+</script><style>.pop{max-height:90dvh;overflow:auto}.pop form label{display:block;padding:8px 0}.pop input[type=radio]{width:auto;accent-color:#704b32}.pop textarea{width:100%;box-sizing:border-box;min-height:80px;font:inherit;padding:10px;border-radius:10px;border:1px solid #dbcdb7}body>main>header .row{gap:10px;font-size:14px}body>main>header img{width:min(32vw,125px)}</style>
+<style>
+#bell{display:grid;place-items:center;position:relative;width:30px;height:38px}
+#bell.unread:after{content:'';position:absolute;right:2px;top:4px;background:#ac4f30;width:8px;height:8px;border-radius:50%;border:2px solid #f8f4eb}
+.pop .alertTools,.switchRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pop .alertTools button{width:auto;color:#795432;font-size:14px;border:0}
+.pop .alertTools button:disabled{opacity:.5;cursor:default}
+.pop .notice{padding:16px 8px 16px 20px;line-height:1.55}
+.notice small{display:block;position:relative;margin-bottom:5px}
+.notice.new small:before{content:'';background:#ac4f30;border-radius:100%;width:7px;height:7px;position:absolute;left:-15px;top:7px}
+.switchRow{padding:16px 0;border-bottom:1px solid #ecdecd}
+.pop .switchRow input{appearance:none;width:46px;height:26px;border:0;border-radius:16px;background:#c8bfb3;padding:3px;cursor:pointer}
+.switchRow input:after{content:'';display:block;height:20px;width:20px;border-radius:50%;background:white}
+.pop .switchRow input:checked{background:#73492f}.switchRow input:checked:after{transform:translateX(20px)}
+body>main>header .row{flex-wrap:wrap;justify-content:end}
+@media(max-width:370px){body>main>header img{width:25vw}body>main>header .row{gap:6px}}
+</style>
