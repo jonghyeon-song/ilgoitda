@@ -1,0 +1,258 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>읽고잇다 · 내 독서 통계</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f4eb;color:#493327;font:16px/1.55 system-ui;margin:auto;max-width:740px;padding:20px 16px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}header img{width:130px}h1{font: bold 26px serif;margin:23px 0 15px}small,span{font-size:14px;color:#785942}article{padding:18px;border:1px solid #e6d6c2;background:#fffdf9;border-radius:18px;margin:14px 0}button{font:inherit;font-size:14px;background:none;border:none;color:#704b32;padding:9px;cursor:pointer;border-radius:10px}nav{background:#eee5d7;border-radius:12px;padding:4px}nav button{flex:1}button.on{color:white;background:#704b32}strong{font-size:23px;display:block;margin:5px 0}#days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:17px 0}#days button{padding:8px 0;background:#f4ede3}#days .read{background:#386458;color:white}#days button:focus{outline:2px solid #ac704a}#days i{display:block;font:normal 16px system-ui}#info{font-size:14px;color:#775338}#numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.muted{color:#90745d}#chart{display:flex;align-items:end;gap:4px;height:103px;margin:12px 0}#chart button{flex:1;background:#497868;padding:0;min-height:3px;border-radius:4px}
+#summary{font-size:20px;display:flex;align-items:baseline;gap:6px}#summary em{font: bold 38px system-ui;color:#285a4e;letter-spacing:-2px}#summary span{margin-left:auto}#axis{display:flex;justify-content:space-between;color:#75583f;font-size:12px;margin:-8px 0 12px}#chart button[aria-pressed=true]{background:#9d5d37}#days button[aria-pressed=true]{outline:2px solid #a56542;outline-offset:2px}#info{min-height:22px}#chart button{position:relative}#chart button:before{content:'';position:absolute;bottom:0;left:0;width:100%;height:104px}#days button{font-weight:600}#days i{font-weight:400}#chart{gap:3px}#chart button:disabled{opacity:.25;cursor:default}#numbers strong{font-size:21px}.book{display:flex;width:100%;justify-content:space-between;align-items:center;border-top:1px solid #eee5d9;padding:14px 0;text-align:left;font-size:15px}.book span{color:#386254;font-size:14px}#detail p{color:#356354;font-weight:600;margin:10px 0 14px}#detail small{font-size:13px}#heatbox{margin-bottom:0}#habit section{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 10px}#habit strong{display:block;color:#285a4e;font-size:28px;margin-top:4px}#habit section div+div{border-left:1px solid #eadfcc;padding-left:20px}#habit small{font-size:13px}#detail{min-height:205px}dialog{border:none;border-radius:18px;background:#fffcf6;color:#503727;width:min(320px,80vw);max-height:70vh}dialog::backdrop{background:#32231955}#info:empty{display:none}#weekly{color:#285a4e;font-weight:600}#summary span:empty{display:none}#count{font-size:18px;color:#285a4e}#covers{display:flex;gap:3%;margin-top:12px}.cover{display:block;width:17.6%;aspect-ratio:2/3;box-shadow:1px 3px 5px #49332730;border-radius:2px}#items .cover{width:38px}#items div{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eadfcc}#items small{margin-left:auto}#filter{color:#285a4e;font-size:15px}#shelf{max-height:85vh}#shelf::backdrop{background:#32231960}#joy{padding:28px 20px 20px;text-align:center;box-sizing:border-box;width:min(340px,89vw);border-radius:24px}#joy::backdrop{background:#30261db0}#joy h2{font-size:21px;letter-spacing:-.7px;margin:12px 0 5px}#joy p{font-size:14px;color:#705744;margin:0 0 24px}#joy button{width:100%;background:#315f51;color:white;border-radius:12px;padding:13px;font-weight:600;outline-offset:3px}#joy button:focus:not(:focus-visible){outline:none}#preview{width:min(390px,96vw);box-sizing:border-box;padding:14px 18px;max-height:96dvh}#preview::backdrop{background:#31251eb0}#art{width:min(100%,32vh);display:block;margin:10px auto;box-shadow:0 3px 14px #37261724;border-radius:6px}#preview p{font-size:13px;margin:10px 0}#preview a,#send,#openShare{font:600 14px system-ui;background:#eee4d7;color:#69462e;padding:11px 12px;text-decoration:none;border-radius:12px;text-align:center}#preview a,#send{flex:1}#send{background:#285a4e;color:white}#status{display:block;font-size:12px;margin-top:6px}#preview button:focus-visible{outline-color:#356354}[hidden]{display:none!important}#empty{text-align:center;padding:34px 12px}#empty h2{font-size:19px;margin:16px 0 8px}#empty p{font-size:14px;line-height:1.7;color:#75583f;margin:0 0 22px}#empty a,#empty button{display:inline-block;font:600 15px system-ui;background:#285a4e;color:white;padding:13px 22px;border-radius:12px;text-decoration:none}#empty svg{display:block;margin:auto}</style>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTkiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxNTkgMzciIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i7J296rOg7J6H64ukIj4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNyIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHBhdGggZD0iTTUgMTVRMjEgMTMgMzIgMjdRNDMgMTMgNTkgMTVWNDRRNDMgNDMgMzIgNTNRMjEgNDMgNSA0NFoiIGZpbGw9IiM3MDRiMzIiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDhDMzkgOCA0OCAyMyA0NSAzOFEzNyA0MyAzMiA1M1oiIGZpbGw9IiNiNDhlNjMiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjQ1IiB5PSIxIiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMTUzIDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MDRiMzIiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtMyAxOCAyNCkiIGQ9Ik0xMiA2QzEgNSAxIDE5IDExIDE5QzIyIDE5IDIxIDUgMTIgNlpNMjcgM1EyNiAxMyAyNyAyMU01IDI2UTExIDI1IDE2IDI2TDE2IDMyUTEwIDMyIDUgMzJMNSAzOVExMSA0MCAxNyAzOU0yMiAyNlEyNyAyNSAzMiAyNlEzMiAzMiAzMSAzOSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOSAxKSByb3RhdGUoMiAxNiAyMCkiIGQ9Ik0zIDhRMTQgNiAyNyA3UTI4IDE1IDI2IDIzTTE1IDIwUTE0IDI2IDE1IDMzTTEgMzRRMTUgMzUgMzEgMzMiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMCkgcm90YXRlKC0zIDE1IDI0KSIgZD0iTTEwIDZDMCA2IDAgMjAgMTAgMjBDMjEgMjAgMjEgNiAxMCA2Wk0yNiAzUTI1IDEzIDI2IDIyTTE2IDI2UTE0IDM0IDMgNDBNMTUgMzBRMjAgMzcgMjkgNDAiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE2IDEpIiBkPSJNMTggOFExMCA3IDMgOVEyIDIxIDMgMzJRMTIgMzQgMjAgMzBNMjYgNFEyNSAyMCAyNiAzOU0yNiAyMFEzMCAxOSAzNSAxOSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="읽고잇다"><select id="demo" aria-label="시안 선택"><option value="standard">기본 화면</option><option value="new">첫 방문</option><option value="gap">기록 없는 주</option><option value="partial">쪽수 미입력</option><option value="joy">이정표 축하</option></select></header>
+<dialog id="joy" aria-labelledby="milestone" aria-describedby="note">
+<svg width="124" height="88" viewBox="0 0 124 88" aria-hidden="true">
+<circle cx="62" cy="44" r="42" fill="#f6ebd8"/>
+<path fill="#285a4e" d="M19 30Q42 24 62 38Q82 24 105 30V71Q84 64 62 78Q40 64 19 71Z"/>
+<path fill="#fffdf6" stroke="#b4946c" d="M62 72Q47 59 25 63V21Q45 18 62 32Q79 18 99 21V63Q77 59 62 72V32"/>
+<path fill="#ba663b" d="M78 25L87 23V50L82 46L78 52Z"/>
+<path fill="#cb9344" d="M57 0L60 10L69 13L60 16L57 26L54 16L45 13L54 10ZM12 13L14 19L20 21L14 23L12 29L10 23L4 21L10 19ZM113 50L115 56L121 58L115 60L113 66L111 60L105 58L111 56Z"/>
+</svg><h2 id="milestone"></h2><p id="note"></p><button onclick="$('joy').close()">확인</button></dialog>
+<div class="row"><h1>내 독서 통계</h1><button id="openShare" onclick="previewCard()">공유하기 ↗</button></div>
+<dialog id="preview" aria-label="공유 미리보기"><div class="row"><b>공유 미리보기</b><button onclick="$('preview').close()">닫기</button></div>
+<canvas id="art" width="1080" height="1920"></canvas>
+<p>비공개 기록도 통계에 합산돼요. 이름, 책 제목, 감상과 노트는 이미지에 담기지 않아요.</p>
+<div class="row"><a id="save">이미지 저장</a><button id="send">공유하기</button></div><small id="status" role="status"></small></dialog>
+<style>
+select{font:14px system-ui;color:#704b32;padding:7px;background:#f6eee1;border:0;border-radius:8px}button:disabled{opacity:.3;cursor:default}#numbers small{font-size:13px}#range{display:block;text-align:center}#chart button{min-width:0}#chart button.zero{background:#dfd6c9}#heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:18px 0}#heat button{padding:0;aspect-ratio:1;border-radius:3px;background:var(--tone);min-width:0}#heat button.on{outline:2px solid #704b32;outline-offset:1px}#legend{display:flex;align-items:center;gap:4px;font-size:13px}#legend i{width:12px;height:12px;border-radius:3px}#detail{border-top:1px solid #e2d7c8;margin-top:15px;padding-top:15px}#detail p{margin:7px 0}#detail b{font-size:17px}#heatbox{scroll-margin-top:12px}#summary span{font-size:13px}#compare{font-size:13px}#numbers strong{margin:2px 0}#period{font-weight:bold}#chart button:before{height:103px}#axis{margin-top:0}#numbers{margin-top:9px}#summary{margin:0}#numbers div{line-height:1.35}#range button{padding:6px}article{padding:15px}
+</style>
+<main><div id="left"><style>
+body{max-width:1180px;padding-bottom:42px}#demo{background:#efe6d8;max-width:46vw}header{border-bottom:1px solid #e2d7c8;padding-bottom:15px}#heat{grid-auto-columns:minmax(0,1fr)}#heat button{width:100%;height:auto;min-height:0}#left,#right{min-width:0}#heatbox{margin-top:0}#detail{min-height:0}
+#done{margin-top:0}#covers{justify-content:flex-start}#empty svg{max-width:100%}
+@media(min-width:980px){
+main{display:grid;grid-template-columns:minmax(0, 42fr) minmax(0,58fr);gap:22px}
+main:has(#right #heatbox[hidden]){display:block;max-width:540px;margin:40px auto}
+#heat{gap:2px}#heat button{border-radius:2px}article{padding:20px}#numbers{padding:22px;row-gap:20px}#numbers strong{font-size:24px}#covers{max-width:745px;margin:15px auto 5px;gap:5%}#covers .cover{width:16%}#habit{margin-top:14px}#habit section{margin:10px 0}#habit strong{font-size:24px}#detail{margin-top:12px;padding-top:12px}#detail .book{padding:10px 0}#detail p{margin:5px 0 10px}#heatbox{padding-bottom:16px}
+}
+@media(max-width:979px){body{max-width:745px}}
+@media(max-width:380px){body{padding:12px 10px}article{padding:12px}#days{gap:3px}#numbers strong{font-size:18px}#legend{font-size:11px}#summary{font-size:16px}}
+</style><nav><button>주간</button><button>월간</button><button>연간</button></nav>
+<section id="top">
+<div class="row"><button aria-label="이전 기간" onclick="move(1)">〈</button><button id="period" onclick="move(-offset)"></button><button id="next" aria-label="다음 기간" onclick="move(-1)">〉</button></div>
+<article id="empty" hidden><svg width="124" height="88" viewBox="0 0 124 88" aria-hidden="true">
+<circle cx="62" cy="44" r="42" fill="#f6ebd8"/>
+<path fill="#285a4e" d="M19 30Q42 24 62 38Q82 24 105 30V71Q84 64 62 78Q40 64 19 71Z"/>
+<path fill="#fffdf6" stroke="#b4946c" d="M62 72Q47 59 25 63V21Q45 18 62 32Q79 18 99 21V63Q77 59 62 72V32"/>
+<path fill="#ba663b" d="M78 25L87 23V50L82 46L78 52Z"/>
+<path fill="#cb9344" d="M57 0L60 10L69 13L60 16L57 26L54 16L45 13L54 10ZM12 13L14 19L20 21L14 23L12 29L10 23L4 21L10 19ZM113 50L115 56L121 58L115 60L113 66L111 60L105 58L111 56Z"/>
+</svg><h2 id="message"></h2><p id="hint"></p><a id="first" href="../ux02-reading/prototype.html">독서 기록하기</a><button id="recent">최근 기록으로 이동</button></article><article id="summaryBox" style="margin-top:0"><strong id="summary"></strong><div id="plot"></div><small id="weekly"></small><small id="info"></small></article>
+<small id="compare"></small><article id="numbers" aria-label="독서 시간, 읽은 쪽수, 완독한 책, 기간 내 최장 연속 독서"></article>
+</section></div><div id="right"><article id="heatbox"><div class="row"><b>독서 히트맵</b><span id="legend">적음</span></div>
+<div class="row"><button onclick="heatPage++;heat()">〈</button><small id="heatDate"></small><button id="heatNext" onclick="heatPage--;heat()">〉</button></div>
+<div id="heat"></div><div id="detail" aria-live="polite"></div><dialog id="log"></dialog></article>
+<article id="habit"><div class="row"><b>나의 독서 습관</b><small>전체 기록 기준</small></div>
+<section><div><small>현재 연속 독서</small><strong id="run"></strong></div><div><small>역대 최장 연속 독서</small><strong id="best"></strong></div></section>
+<small id="asof"></small></article>
+</div></main><article id="done" hidden><div class="row"><b>올해 완독한 책　<span id="count"></span></b><button onclick="openShelf()">전체 보기 〉</button></div><div id="covers"></div></article>
+<dialog id="shelf"><div class="row"><b>내 서재</b><button onclick="$('shelf').close()">닫기</button></div><p id="filter"></p><div id="items"></div></dialog>
+<small>UX05 · 2026년 12월 27일 기준 예시 기록</small>
+<script>
+const $=id=>document.getElementById(id),D=(y,m,d)=>new Date(y,m,d,12),today=D(2026,11,27),add=(d,n)=>D(d.getFullYear(),d.getMonth(),d.getDate()+n)
+let k=0,offset=0,metric=0,heatPage=0
+const dec=[0,30,20,0,18,0,0,25,0,37,0,20,0,40,0,15,0,22,15,0,28,0,42,0,37,43,0]
+const exampleMode=location.hash.slice(1)||'standard'
+$('demo').value=exampleMode
+$('demo').onchange=()=>{location.hash=$('demo').value;location.reload()}
+if(exampleMode==='gap')offset=1
+function rec(d){
+ if(exampleMode==='new'||(exampleMode==='gap'&&d>=D(2026,11,14)&&d<D(2026,11,21)))return [0,0,0,0]
+ if(exampleMode==='partial')return +d===+D(2026,11,23)?[42,null,1,0]:[0,0,0,0]
+ if(d<D(2024,0,1))return [0,0,0,0]
+ const i=d.getDate(),seed=Math.floor(Math.abs(Math.sin(+d/86400000))*10000)
+ const m=d.getFullYear()===2026&&d.getMonth()===11?dec[i-1]:seed%3===0?10+seed%58:0
+ return [m,m?Math.round(m*.72):0,+!!m,+(!!m&&i>=21&&i<=31&&i===group(D(d.getFullYear(),d.getMonth(),1),D(d.getFullYear(),d.getMonth()+1,0)).find(x=>{const seed=Math.floor(Math.abs(Math.sin(+x/86400000))*10000);return x.getDate()>=21&&(x.getFullYear()===2026&&x.getMonth()===11?dec[x.getDate()-1]:seed%3===0)})?.getDate())]
+}
+function group(a,b){let list=[];for(let i=a;i<=b;i=add(i,1))list.push(i);return list}
+function totals(ds){
+ let out=[0,0,0,0,0],run=0
+ ds.forEach(d=>{const v=rec(d);v.forEach((x,j)=>out[j]+=x);run=v[2]?run+1:0;out[4]=Math.max(out[4],run)})
+ for(const i of [0,1])if(out[2]&&!ds.some(d=>rec(d)[2]&&rec(d)[i]!=null))out[i]=null
+ return out
+}
+function span(n){
+ if(!k){const start=add(today,-6-n*7);return group(start,add(start,6))}
+ const start=k===1?D(2026,11-n,1):D(2026-n,0,1)
+ return group(start,n?(k===1?D(2026,12-n,0):D(2026-n,12,0)):today)
+}
+function fmt(v,i){if(v==null)return "—";return i===0?(v>=60?Math.floor(v/60)+'시간 ':'')+v%60+'분':v+['','쪽','일','권','일'][i]}
+function md(d){return d.getMonth()+1+'.'+d.getDate()}
+function move(n){offset+=n;draw()}
+function streak(rows){
+ let run=0,best=0
+ rows.forEach(([m,p],i)=>{
+ if(m>0||p>0)run++
+ else if(i<rows.length-1)run=0
+ best=Math.max(best,run)
+ })
+ return [run,best]
+}
+function draw(){
+ const [current,best]=streak(group(D(2024,0,1),today).map(rec))
+ $('run').textContent=current+'일'
+ $('best').textContent=best+'일'
+ $('asof').textContent=rec(today)[2]?'오늘까지의 기록이에요.':current?'어제까지 이어진 기록은 오늘 자정까지 유지돼요.':'다음에 책을 읽으면 1일부터 시작해요.'
+
+ const dates=span(offset),prev=span(offset+1),a=dates[0],z=dates.at(-1),sum=totals(dates),N=Math.min(prev.length,dates.length)
+ const before=totals(prev.slice(0,N)),now=totals(dates.slice(0,N))
+ const label=['전주','전월','전년'][k]
+ document.querySelectorAll('nav button').forEach((b,i)=>b.className=k===i?'on':'')
+ $('period').textContent=a.getFullYear()+'년 '+[md(a)+' – '+md(z),a.getMonth()+1+'월',''][k]+(offset?'　↺':'')
+ $('next').disabled=!offset
+ const last=group(D(2024,0,1),today).reverse().find(d=>rec(d)[2])
+ const empty=!sum[2]
+ for(const id of ['openShare','summaryBox','numbers'])$(id).hidden=empty
+ for(const el of [document.querySelector('nav'),$('period').parentElement,$('heatbox'),$('habit')])el.hidden=!last
+ $('empty').hidden=!empty
+ $('first').hidden=!!last;$('recent').hidden=!last
+ $('message').textContent=last?'이 기간에는 독서 기록이 없어요.':'첫 독서 기록을 남겨보세요.'
+ $('hint').innerHTML=last?'다른 기간의 기록을 확인해 보세요.':'책을 읽고 기록을 남기면<br>나만의 독서 통계가 만들어져요.'
+ $('recent').onclick=()=>{offset=0;while(span(offset)[0]>last)offset++;draw()}
+ $('summary').innerHTML='<em>'+sum[2]+'일</em> 읽었어요<span>'+(!k?'':md(a)+' – '+md(z))+'</span>'
+ $('plot').innerHTML=!k?'<div id="days"></div>':'<div class="row"><small>'+(k===1?'일별':'월별')+' 기록</small><select aria-label="그래프 지표"><option>독서 시간</option><option>읽은 쪽수</option><option>독서일</option><option>완독 권수</option></select></div><div id="chart"></div><div id="axis"></div>'
+ if(k){const sel=document.querySelector('select');sel.selectedIndex=metric;sel.onchange=()=>{metric=sel.selectedIndex;draw()}}
+ const values=k===2?Array.from({length:12},(_,m)=>totals(dates.filter(d=>d.getMonth()===m))[metric]):dates.map(d=>rec(d)[metric])
+ const root=$(k?'chart':'days')
+ values.forEach((v,i)=>{
+ const b=document.createElement('button'),d=dates[i],desc=k===2?i+1+'월 · '+fmt(v,metric):md(d)+' · '+(rec(d)[2]?fmt(rec(d)[0],0)+' · '+fmt(rec(d)[1],1):'기록 없음')
+ b.setAttribute('aria-label',desc);b.title=desc
+ if(!k){b.innerHTML='월화수목금토일'[i]+'<i>'+d.getDate()+'</i>';if(v)b.className='read'}
+ else{b.style.height=v/Math.max(1,...values)*100+'%';if(!v)b.className='zero'}
+ b.onclick=()=>{for(const x of root.children)x.setAttribute('aria-pressed',x===b);$('info').textContent=k===1?md(d)+' · '+fmt(v,metric):desc}
+ root.append(b)
+ })
+ if(k)$('axis').innerHTML=(k===2?['1월','4월','7월','10월','12월']:['1일','7일','14일','21일',dates.length+'일']).map(v=>'<span>'+v+'</span>').join('')
+ const diff=now[2]-before[2]
+ $('weekly').hidden=!!k||!before[2]
+ const prevName=(offset?'직전 주':'지난주')+(N<7?' 같은 기간':'')
+ $('weekly').textContent=diff?prevName+'보다 '+Math.abs(diff)+'일 '+(diff>0?'더':'덜')+' 읽었어요.':prevName+(N<7?'과':'와')+' 독서일이 같아요.'
+ $('info').textContent=k?'막대를 누르면 기록을 볼 수 있어요.':''
+ $('compare').hidden=!k||empty||!before[2]
+ $('compare').textContent=['전주','전월','전년'][k]+' 대비 독서일 '+(now[2]===before[2]?'변화 없음':Math.abs(now[2]-before[2])+'일 '+(now[2]>before[2]?'증가':'감소'))+' · 각 기간 첫 '+N+'일 기준'
+ $('numbers').innerHTML=[0,1,3,4].map(i=>{let diff=now[i]-before[i];return '<div><small>'+['독서 시간','읽은 쪽수','','완독한 책','기간 내 최장 연속 독서'][i]+'</small><strong>'+fmt(sum[i],i)+'</strong><small'+(!before[2]||now[i]==null||before[i]==null?' hidden':'')+'>'+label+(diff?'보다 ':' 대비 ')+(diff?(diff>0?'+':'−')+fmt(Math.abs(diff),i):'변화 없음')+'</small></div>'}).join('')
+ renderBooks(spanYear().filter(d=>rec(d)[3]).reverse())
+}
+const titles=['파친코 1','모순','데미안','아몬드','채식주의자','소년이 온다','작별하지 않는다','밝은 밤','쇼코의 미소','흰','이방인']
+function cover(i){
+ const [bg,ink,accent]=[['#203f50','#fff2da','#dd9862'],['#ecd6ac','#48291e','#98442f'],['#c6d6ca','#123c37','#387066'],['#932f32','#fff8ea','#f5bd74'],['#e9decf','#382826','#76394a']][i%5]
+ const art=['<circle cx="70" cy="99" r="31"/><path fill="#151f32" d="M0 125 Q45 88 100 132V150H0"/>','<path d="M10 150L40 64 60 150M45 150L73 86 90 150"/>','<circle cx="50" cy="100" r="35"/><circle cx="60" cy="92" r="29" fill="'+bg+'"/>','<path d="M50 57Q-6 104 50 136Q106 104 50 57"/>','<ellipse cx="37" cy="90" rx="12" ry="33" transform="rotate(-30 37 90)"/><ellipse cx="68" cy="117" rx="13" ry="34" transform="rotate(30 68 117)"/>'][i%5]
+ return '<svg class="cover" role="img" aria-label="'+titles[i]+'" viewBox="0 0 100 150"><rect width="100" height="150" fill="'+bg+'"/><g fill="'+accent+'">'+art+'</g><rect width="5" height="150" opacity=".1"/><text x="52" y="38" text-anchor="middle" font-family="serif" font-weight="bold" font-size="'+Math.min(22,90/titles[i].length)+'" fill="'+ink+'">'+titles[i]+'</text></svg>'
+}
+function renderBooks(ds){
+ $('done').hidden=!ds.length
+ $('count').textContent=ds.length+'권'
+ $('covers').innerHTML=ds.slice(0,5).map((d,i)=>cover(i)).join('')
+ $('filter').textContent='2026년 · 완독 · '+ds.length+'권'
+ $('items').innerHTML=ds.map((d,i)=>'<div>'+cover(i)+titles[i]+'<small>'+md(d)+' 완독</small></div>').join('')
+}
+function openShelf(){$('shelf').showModal();$('shelf').scrollTop=0}
+function spanYear(){return group(D(2026,0,1),today)}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{k=i;metric=k===2?2:0;offset=0;draw()})
+const tones=['#eee8dd','#cdded1','#93b8a2','#54836f','#265342']
+$('legend').innerHTML+=tones.map(c=>'<i style="background:'+c+'"></i>').join('')+'많음'
+const names=['파친코 1','데미안','모순']
+function entries(d){
+ const [m,p]=rec(d)
+ if(!m)return []
+ return +d===+D(2026,11,26)?[[0,25,18],[2,18,13]]:[[d.getDate()%3,m,p]]
+}
+function historyFor(id,d){
+ const rows=group(D(d.getFullYear(),0,1),d).reverse().flatMap(x=>entries(x).filter(r=>r[0]===id).map(([,m,p])=>'<div class="book">'+md(x)+'<span>'+m+'분 · '+fmt(p,1)+'</span></div>'))
+ $('log').innerHTML='<div class="row"><b>'+names[id]+' · 독서 이력</b><button onclick="this.closest(&quot;dialog&quot;).close()">닫기</button></div><p>'+d.getFullYear()+'년 · 선택일까지</p>'+rows.join('')
+ $('log').showModal();$('log').scrollTop=0
+}
+function heat(){
+ const n=innerWidth<760?3:12,a=D(2026,12-n*(heatPage+1),1),z=heatPage?D(2026,12-n*heatPage,0):today
+ $('heatDate').textContent=a.getFullYear()+'년 '+(a.getMonth()+1)+'월 – '+(z.getMonth()+1)+'월';$('heatNext').disabled=!heatPage
+ const grid=$('heat');grid.replaceChildren()
+ for(let j=0;j<a.getDay();j++)grid.append(document.createElement('i'))
+ let last
+ for(const d of group(a,z)){
+ const [m,p]=rec(d),b=document.createElement('button');b.style.setProperty('--tone',tones[!m?0:m<15?1:m<30?2:m<60?3:4])
+ b.title=md(d)+' · '+m+'분';b.setAttribute('aria-label',b.title)
+ b.onclick=()=>{
+ grid.querySelector('.on')?.classList.remove('on');b.className='on'
+ const list=entries(d),panel=$('detail')
+ panel.innerHTML='<b>'+md(d)+' 독서 기록</b>'+(list.length?'<p>'+m+'분 · '+fmt(p,1)+' · '+list.length+'권</p>':'<p>이날은 독서 기록이 없어요.</p>')
+ for(const [id,time,pages] of list){
+ const row=document.createElement('button');row.className='book'
+ row.innerHTML=names[id]+(id===2?' <small>나만 보기</small>':'')+'<span>'+time+'분 · '+pages+'쪽　〉</span>'
+ row.onclick=()=>historyFor(id,d);panel.append(row)
+ }
+ panel.insertAdjacentHTML('beforeend','<small>내 통계에는 비공개 기록도 포함돼요.</small>')
+ }
+ grid.append(b);if(m)last=b
+ }
+ if(last)last.click();else $('detail').textContent='이 기간에는 독서 기록이 없어요.'
+}
+draw();heat();matchMedia("(max-width:759px)").onchange=()=>{heatPage=0;heat()}
+
+const seen=new Set(),storeKey='ilgoitda-ux05-demo-v1:'
+function celebrate(oldStats,newStats,account='sample'){
+ const events=[]
+ for(const [field,targets] of Object.entries({records:[1],books:[1,10,30,50,100],days:[30,100,365]})){
+ for(const n of targets){
+ const key=storeKey+account+field+n
+ if(!(oldStats[field]<n&&newStats[field]>=n)||seen.has(key))continue
+ try{if(localStorage.getItem(key))continue}catch{}
+ events.push([key,field,n])
+ }}
+ if(!events.length)return false
+ const [,field,n]=events.at(-1)
+ const [heading,body]=field==='records'?['첫 독서 기록을 남겼어요!','오늘 읽은 책이 내 기록에 담겼어요.']:field==='days'?['책을 읽은 날이 '+n+'일이에요!','하루하루 읽어 온 날을 모두 더했어요.']:n===1?['첫 책을 다 읽었어요!','완독한 책이 내 서재에 담겼어요.']:['어느새 '+n+'권을 완독했어요!','한 권씩 읽어 온 시간이 쌓였어요.']
+ $('milestone').textContent=heading
+ $('note').textContent=events.length===1?body:events.slice(0,-1).map(([,f,v])=>f==='records'?'첫 독서 기록':f==='books'?v+'권 완독':'독서 '+v+'일').join(' · ')+'도 함께 달성했어요.'
+ $('joy').showModal()
+ for(const [key] of events){seen.add(key);try{localStorage.setItem(key,'1')}catch{}}
+ return true
+}
+function example(id){
+ const [f,v]=id.split('-'),n=Number(v)
+ if(['records','books','days'].includes(f)&&Number.isInteger(n))celebrate({[f]:n-1},{[f]:n},'preview')
+}
+example(location.hash.slice(1))
+window.addEventListener('hashchange',()=>example(location.hash.slice(1)))
+if(exampleMode==='joy')celebrate({books:9},{books:10},'review'+Date.now())
+let fileURL
+function previewCard(){
+ const ds=span(offset),a=ds[0],z=ds.at(-1),t=totals(ds),c=$('art'),ctx=c.getContext('2d')
+ const ink='#35291f',green='#285a4e',cream='#faf5eb',brown='#805738'
+ const period=a.getFullYear()+'년 '+md(a)+' – '+(a.getFullYear()===z.getFullYear()?'':z.getFullYear()+'년 ')+md(z)
+ const label=k?['독서 시간','읽은 쪽수','독서일','완독 권수'][metric]:'독서한 날'
+ const data=k===2?Array.from({length:z.getMonth()+1},(_,m)=>totals(ds.filter(d=>d.getMonth()===m))[metric]):ds.map(d=>rec(d)[k?metric:2])
+ function box(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+ function txt(str,x,y,size,color=ink,align='left',weight=600){ctx.font=weight+' '+size+'px system-ui';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y)}
+ box(0,0,1080,1920,0,cream)
+ ctx.drawImage(document.querySelector('header img'),80,125,345,80)
+ txt(['주간','월간','연간'][k]+' 독서 기록',995,188,42,brown,'right')
+ txt(period,80,390,52,brown)
+ txt(t[2]+'일',76,590,168,green)
+ txt('책을 읽었어요.',85,713,84)
+ box(68,825,944,440,40,'#ede6d9')
+ txt((k===2?'월별 ':k?'일별 ':'')+label,118,915,44,green)
+ if(k)txt(t[metric]==null?'—':'최대 '+fmt(Math.max(...data),metric),955,915,36,brown,'right')
+ const step=852/data.length,max=Math.max(...data,1)
+ data.forEach((v,i)=>{
+ const x=114+step*(i+.5),h=v?182*v/max:10,w=Math.min(94,step*.72)
+ box(x-w/2,1150-h,w,h,Math.min(12,w/2),v?green:'#d2c5b3')
+ if(!k||i===0||i===data.length-1||(k===2?i%3===0:i%7===0)&&i<data.length-3)txt(!k?'월화수목금토일'[i]:(i+1)+(k===2?'월':'일'),x,1215,34,brown,'center')
+ })
+ ;[0,1,3].forEach((j,i)=>{let y=1420+i*144;txt(['독서 시간','읽은 쪽수','완독한 책'][i],82,y,48,brown);txt(fmt(t[j],j),995,y,59,green,'right');box(82,y+48,913,3,1,'#e5d7c6')})
+ c.setAttribute('aria-label',period+' 독서일 '+t[2]+'일 '+fmt(t[0],0)+' '+fmt(t[1],1)+' '+fmt(t[3],3))
+ const save=$('save'),send=$('send'),status=$('status')
+ save.removeAttribute('href');send.disabled=true;status.textContent=''
+ $('preview').showModal()
+ c.toBlob(blob=>{
+ if(!blob){status.textContent='이미지를 만들지 못했어요. 다시 시도해 주세요.';return}
+ const file=new File([blob],'ilgoitda-'+a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate()+'-'+['week','month','year'][k]+'.png',{type:'image/png'})
+ if(fileURL)URL.revokeObjectURL(fileURL)
+ save.href=fileURL=URL.createObjectURL(blob);save.download=file.name
+ const ok=!!(navigator.share&&navigator.canShare?.({files:[file]}))
+ send.disabled=!ok
+ if(!ok)status.textContent='이 기기에서는 이미지를 저장한 뒤 공유해 주세요.'
+ send.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')status.textContent='이미지를 저장한 뒤 공유해 주세요.'}}
+ },'image/png')
+}
+</script></html>

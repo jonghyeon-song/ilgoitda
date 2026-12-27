@@ -30,7 +30,7 @@ footer button{padding:8px 12px;border-radius:12px;background:#f5ece0}footer butt
 </style>
 <dialog id="profile"><main><header><button onclick="this.closest('dialog').close()">‹ 피드</button><small>민지의 프로필</small></header><article><div class="row bio"><span class="avatar">민</span><div><b>민지</b>　<small>친구</small><br><small>@minji · 소설, 에세이</small></div></div>
 <p>잠들기 전, 매일 조금씩 읽어요.</p>
-<small>올해 공개 기록</small><div class="stats"><div><b>86시간</b>독서 시간</div><div><b>124일</b>읽은 날</div><div><b>12권</b>완독</div></div></article>
+<small>올해 공개 기록</small><div class="stats" role="group" aria-label="올해 공개한 독서 시간, 독서일, 완독 권수"><div><b>86시간</b>독서 시간</div><div><b>124일</b>읽은 날</div><div><b>12권</b>완독</div></div></article>
 <h2>대표 도서</h2><article class="shelf"></article><h2>최근 활동</h2><div id="recent"></div></main></dialog>
 <script>
 const cards=[...document.querySelectorAll('body>main article')]
