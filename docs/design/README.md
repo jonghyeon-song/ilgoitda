@@ -14,6 +14,8 @@
 | UX07 | [내 정보·프로필 편집·환경설정](ux07-profile/README.md) | 인터뷰 확정 | [HTML](ux07-profile/prototype.html) |
 | UX08 | [독서 리마인더·계정 관리·탈퇴](ux08-account/README.md) | 인터뷰 확정 | [HTML](ux08-account/prototype.html) |
 
+[첫 독서 기록 통합 시안](integrated-reading-flow/README.md)에서 가입, 책 담기, 독서 저장, 개인 통계까지 한 번에 확인할 수 있다.
+
 UX05의 [통계와 습관 요구사항](../product/requirements.md#6-통계와-습관)과 [공개 프로필 설계](ux04-feed/README.md)를 함께 참고한다.
 
 공통 자산은 [로고](assets/logo.svg)와 [심벌](assets/symbol.svg)이다. 출시 범위는 [MVP 문서](../product/mvp-scope.md)를 따른다.

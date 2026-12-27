@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f4ea"><title>읽고잇다 · 첫 독서 기록</title><style>
+:root{color-scheme:light;--ink:#382d24;--muted:#6d604f;--green:#2e594a;--dark:#23483b;--wash:#e6eee5;--paper:#fffdf8;--bg:#f8f4ea;--edge:#e2d7c6;--soft:#f0e8da;--danger:#943e32}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}button,input,textarea,select{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}a{color:var(--green);text-decoration:none}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #638f7a;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{line-height:1.24}h1{font-size:clamp(28px,4.1vw,46px);letter-spacing:-.055em;font-weight:730}h2{font-size:22px;letter-spacing:-.035em}h3{font-size:17px}.subtle,.caption,small{color:var(--muted)}.caption,small{font-size:13px}.site-header{border-bottom:1px solid var(--edge);background:var(--bg)}.header-inner{min-height:76px;max-width:1110px;margin:auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:inline-flex;align-items:center}.brand img{width:139px;display:block}.navigation{display:flex;align-items:center;gap:7px}.navigation a{border-radius:10px;padding:8px 13px;color:var(--muted);font-weight:650;font-size:14px}.navigation a[aria-current=page]{background:var(--wash);color:var(--dark)}.identity{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}.mobile-nav{display:none}main{max-width:1110px;margin:auto;padding:44px 22px 30px;min-height:calc(100dvh - 150px)}.site-footer{max-width:1110px;margin:auto;border-top:1px solid var(--edge);padding:13px 22px 21px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.text-button{background:none;border:0;color:var(--green);padding:5px 0;text-decoration:underline}.button{display:inline-flex;justify-content:center;align-items:center;gap:6px;text-align:center;min-height:45px;border:1px solid transparent;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;line-height:1.35}.primary{background:var(--green);color:white}.primary:hover{background:var(--dark)}.secondary{background:var(--paper);border-color:#d4c6b0;color:var(--dark)}.secondary:hover{background:var(--wash)}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px}.actions .button{min-width:104px}.auth{display:grid;grid-template-columns:1.14fr .86fr;border:1px solid var(--edge);border-radius:24px;overflow:hidden;min-height:490px;background:var(--paper)}.auth-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,5vw,67px);align-items:flex-start}.auth-copy h1{font-size:clamp(32px,5vw,54px)}.auth-copy .subtle{margin:18px 0 23px;max-width:320px}.auth-copy .caption{margin-top:13px}.auth-visual{position:relative;overflow:hidden;background:#e8e5d4;display:grid;place-items:center;min-height:300px}.auth-visual:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #d2cdb9;border-radius:50%;left:6%;top:7%}.cover-pair{display:flex;align-items:center;position:relative;padding:26px}.cover-pair img{width:clamp(95px,14vw,175px);border-radius:4px;box-shadow:8px 13px 20px #392f2b36}.cover-pair img:first-child{transform:rotate(-10deg) translate(12px,12px);z-index:1}.cover-pair img:last-child{transform:rotate(9deg) translate(-6px,-12px)}.narrow{max-width:620px;margin:auto}.page-top{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.page-top p{margin-top:6px}.back{display:inline-block;margin-bottom:13px;font-size:14px;font-weight:650}.card{background:var(--paper);border:1px solid var(--edge);border-radius:17px;padding:22px}.card+.card{margin-top:14px}.card p+p{margin-top:7px}.field{display:block;margin:15px 0;font-size:14px;font-weight:650}.field input,.field select,.field textarea,input.search{display:block;width:100%;border:1px solid #d1c3af;border-radius:9px;background:var(--paper);padding:10px 11px;margin-top:5px;color:var(--ink)}.field textarea{min-height:84px;resize:vertical}.field small{display:block;font-weight:400;margin-top:4px}.feedback{font-size:13px;min-height:20px;color:var(--green)}.error{color:var(--danger)}[aria-invalid=true]{border-color:var(--danger)!important}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.check{display:flex;align-items:center;gap:8px;font-size:14px;margin:14px 0}.check input{accent-color:var(--green)}.empty{padding:32px;min-height:195px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.empty p,.book-copy p,.chapter p{margin-top:7px}.dashboard,.stats-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:17px;align-items:start}.dashboard .card+.card,.stats-grid .card+.card{margin-top:0}.book-row{display:flex;align-items:center;gap:17px;min-width:0}.cover{width:82px;aspect-ratio:2/3;object-fit:cover;flex:none;border-radius:4px;box-shadow:3px 4px 7px #392e2121}.cover.large{width:clamp(100px,16vw,160px)}.cover.fallback{display:grid;place-items:center;background:#dfe8dc;color:var(--green);font-weight:800;font-size:32px}.book-copy{min-width:0;overflow-wrap:anywhere}.status-pill{display:inline-block;border-radius:20px;background:var(--wash);color:var(--dark);font-size:12px;font-weight:700;padding:3px 8px;margin-bottom:6px}.progress{width:100%;height:6px;overflow:hidden;border-radius:10px;background:var(--soft);margin:9px 0}.progress span{height:100%;display:block;background:var(--green);border-radius:10px}.shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.shelf-grid .card{margin:0}.search-form{display:flex;gap:8px;align-items:end}.search-form input{flex:1;min-width:0;margin:0}.results{display:grid;gap:10px;margin:15px 0}.result{display:flex;align-items:center;justify-content:space-between;gap:12px}.result.card{margin:0}.notice{background:var(--wash);color:var(--dark);border-radius:10px;padding:10px 13px;margin-bottom:15px;font-size:14px;overflow-wrap:anywhere}.chapter{padding:18px 0;border-bottom:1px solid var(--edge)}.chapter:last-child{border:0}.count{font-size:clamp(32px,6vw,53px);color:var(--green);font-weight:750;letter-spacing:-.045em;line-height:1.1;margin:8px 0 4px}.weekly-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:18px}.day{min-width:0;text-align:center;border-radius:8px;background:var(--soft);padding:7px 2px;color:var(--muted);font-size:12px}.day b{display:block;font-size:15px}.day.read{background:var(--green);color:#fff}.day.future{opacity:.5}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metrics b{display:block;font-size:23px;color:var(--green);margin-top:3px}.periods{display:flex;gap:5px;margin:0 0 12px;background:var(--soft);padding:5px;border-radius:10px}.periods button{flex:1;background:none;color:var(--muted);font-size:14px;border:0;padding:7px;border-radius:7px;font-weight:700}.periods button[aria-pressed=true]{background:var(--green);color:white}.period-row{display:flex;justify-content:space-between;align-items:center;gap:6px}.period-row button{min-width:36px;min-height:35px;padding:4px 7px}.bars{height:106px;display:flex;align-items:end;gap:3px;margin-top:14px}.bars i{width:100%;min-height:3px;display:block;border-radius:3px 3px 0 0;background:#d4c7b1}.bars i.active{background:var(--green)}.axis{display:flex;justify-content:space-between;padding-top:3px}.timer-card{text-align:center}.timer-card .cover{margin:auto}.timer-card .actions{justify-content:center}.clock{font-size:clamp(44px,9vw,72px);font-variant-numeric:tabular-nums;color:var(--green);font-weight:750;letter-spacing:.02em;margin:10px 0}.timer-dock{position:sticky;bottom:10px;margin:0 auto 10px;z-index:2;width:min(650px,calc(100% - 28px));padding:10px 13px;border:1px solid var(--edge);border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 22px #49351d18}.timer-dock a{flex:none}.timer-dock b{min-width:0;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}dialog{width:min(450px,94vw);color:var(--ink);background:var(--paper);padding:24px;border:1px solid var(--edge);border-radius:16px}dialog::backdrop{background:#33271cac}dialog p{margin-top:8px}
+@media(max-width:700px){.header-inner{min-height:62px;padding:10px 15px}.brand img{width:118px}main{padding:25px 14px 22px;min-height:calc(100dvh - 170px)}.site-footer{padding:11px 14px 78px}.header-inner .navigation{display:none!important}.mobile-nav{display:flex;position:fixed;z-index:3;inset:auto 0 0;justify-content:space-around;border-top:1px solid var(--edge);background:var(--paper);padding:8px 5px max(8px,env(safe-area-inset-bottom))}.mobile-nav a{text-align:center;flex:1;padding:8px 4px}.auth{grid-template-columns:1fr;min-height:0}.auth-copy{padding:29px 24px}.auth-visual{min-height:220px}.cover-pair img{width:105px}.auth-visual:before{width:315px;height:315px;top:-25%;left:8%}.dashboard,.stats-grid{grid-template-columns:1fr}.card{padding:16px}.page-top{align-items:flex-start}.actions .button{min-width:auto}.timer-dock{bottom:63px}.form-grid{gap:8px}}
+@media(max-width:365px){.page-top{flex-wrap:wrap}.result .button{padding-inline:7px}.book-row{gap:8px}.result .cover{width:55px}.form-grid{grid-template-columns:1fr}.day{font-size:10px}}
+main h1[tabindex="-1"]:focus{outline:none}.page-top h1{overflow-wrap:anywhere}.notice .button{margin:3px 0 3px 6px}
+</style>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" aria-label="읽고잇다 홈"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTkiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxNTkgMzciIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i7J296rOg7J6H64ukIj4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNyIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHBhdGggZD0iTTUgMTVRMjEgMTMgMzIgMjdRNDMgMTMgNTkgMTVWNDRRNDMgNDMgMzIgNTNRMjEgNDMgNSA0NFoiIGZpbGw9IiM3MDRiMzIiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDhDMzkgOCA0OCAyMyA0NSAzOFEzNyA0MyAzMiA1M1oiIGZpbGw9IiNiNDhlNjMiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjQ1IiB5PSIxIiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMTUzIDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MDRiMzIiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtMyAxOCAyNCkiIGQ9Ik0xMiA2QzEgNSAxIDE5IDExIDE5QzIyIDE5IDIxIDUgMTIgNlpNMjcgM1EyNiAxMyAyNyAyMU01IDI2UTExIDI1IDE2IDI2TDE2IDMyUTEwIDMyIDUgMzJMNSAzOVExMSA0MCAxNyAzOU0yMiAyNlEyNyAyNSAzMiAyNlEzMiAzMiAzMSAzOSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOSAxKSByb3RhdGUoMiAxNiAyMCkiIGQ9Ik0zIDhRMTQgNiAyNyA3UTI4IDE1IDI2IDIzTTE1IDIwUTE0IDI2IDE1IDMzTTEgMzRRMTUgMzUgMzEgMzMiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMCkgcm90YXRlKC0zIDE1IDI0KSIgZD0iTTEwIDZDMCA2IDAgMjAgMTAgMjBDMjEgMjAgMjEgNiAxMCA2Wk0yNiAzUTI1IDEzIDI2IDIyTTE2IDI2UTE0IDM0IDMgNDBNMTUgMzBRMjAgMzcgMjkgNDAiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE2IDEpIiBkPSJNMTggOFExMCA3IDMgOVEyIDIxIDMgMzJRMTIgMzQgMjAgMzBNMjYgNFEyNSAyMCAyNiAzOU0yNiAyMFEzMCAxOSAzNSAxOSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="읽고잇다"></a>
+    <nav id="desktopNav" class="navigation" aria-label="주 메뉴" hidden></nav>
+    <span id="identity" class="identity" hidden></span>
+  </div>
+</header>
+<main id="app"></main>
+<div id="timerDock" class="timer-dock" hidden></div>
+<nav id="mobileNav" class="navigation mobile-nav" aria-label="주 메뉴" hidden></nav>
+<footer class="site-footer"><span>읽고잇다 · 통합 시안</span><button class="text-button" id="reset" hidden>예시 초기화</button></footer>
+<div id="announcement" class="sr-only" role="status"></div>
+<dialog id="resetDialog" aria-labelledby="resetTitle"><h2 id="resetTitle">시안을 처음부터 다시 볼까요?</h2><p>이 브라우저에 저장된 예시 프로필, 서재와 독서 기록을 지워요.</p><div class="actions"><button class="button secondary" id="cancelReset">취소</button><button class="button primary" id="confirmReset">예시 초기화</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id)
+const key = 'ilgoitda-integrated-reading-v1'
+const app = $('app')
+const blank = () => ({profile:null, books:[], logs:[], timer:null})
+let state = blank()
+try { state = {...state,...JSON.parse(localStorage.getItem(key) || '{}')} } catch {}
+const catalogue = [
+  {id:'pachinko', title:'파친코 1', author:'이민진', edition:'종이책 · 한국어판', total:384, image:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiMzMjRkNDkiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjczIiByPSIyOCIgZmlsbD0iI2Q4YWE3MCIvPjxwYXRoIGQ9Ik0wIDg1TDI0IDY2IDQ0IDg1IDYyIDY4IDEwMCA5NVYxNDRIMFoiIGZpbGw9IiM1NDczNjYiLz48cGF0aCBkPSJNMCAxMDJRMjUgODUgNTAgMTAwVDEwMCA5OFYxNDRIMFoiIGZpbGw9IiMxZTQwM2UiLz48cGF0aCBkPSJNMCAxMDlRMjUgOTMgNTAgMTA4VDEwMCAxMDZNMCAxMTVRMjUgOTkgNTAgMTE0VDEwMCAxMTJNMCAxMjFRMjUgMTA1IDUwIDEyMFQxMDAgMTE4IiBzdHJva2U9IiNiYmE0NzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iLjYiLz48cGF0aCBkPSJNOCA5OVExOCA2NSA0MCA0OE0yMCA3NEwxMiA1OE0yNCA2OEw0MSA2MiIgc3Ryb2tlPSIjZTZjZGE0IiBmaWxsPSJub25lIi8+PGcgZmlsbD0iI2UyYmRhYiI+PGNpcmNsZSBjeD0iMTIiIGN5PSI1OCIgcj0iMyIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNjIiIHI9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjQ4IiByPSIzIi8+PC9nPjx0ZXh0IHg9IjUwIiB5PSIyNyIgZmlsbD0iI2YzZTZjNCIgZm9udC1zaXplPSIxNyIgbGV0dGVyLXNwYWNpbmc9IjQiPu2MjOy5nOy9lDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMzgiIGZvbnQtc2l6ZT0iNSIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNlOGNmOWYiPlBBQ0hJTktPPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIxMzciIGZvbnQtc2l6ZT0iNiIgZmlsbD0iI2YzZTZjNCI+7J2066+87KeEPC90ZXh0Pjwvc3ZnPg=='},
+  {id:'demian', title:'데미안', author:'헤르만 헤세', edition:'종이책 · 한국어판', total:240, image:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNlNGQzYWMiLz48cmVjdCB4PSI3IiB5PSI2IiB3aWR0aD0iODYiIGhlaWdodD0iMTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZTc5NTAiIHN0cm9rZS13aWR0aD0iLjciLz48Y2lyY2xlIGN4PSI1MCIgY3k9Ijc4IiByPSIyOSIgZmlsbD0iI2I4NmU0NyIvPjxwYXRoIGQ9Ik0yMiA4NFE0MiA4MCA1MCA1N1E2MCA3OSA3OSA4MlE2MyA4NSA1NiA5OEw1MCA4OSA0NCA5OFEzOCA4NyAyMiA4NFoiIGZpbGw9IiMzNTNlMzYiLz48cGF0aCBkPSJNNTAgNThWOTAiIHN0cm9rZT0iI2U5Y2I5NCIgc3Ryb2tlLXdpZHRoPSIuNiIvPjxwYXRoIGQ9Ik0xNCAxMTNIODYiIHN0cm9rZT0iI2E2OGM2MSIgc3Ryb2tlLXdpZHRoPSIuNiIvPjx0ZXh0IHg9IjUwIiB5PSIzMCIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzUxM2IyYSIgbGV0dGVyLXNwYWNpbmc9IjMiPuuNsOuvuOyViDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iNDEiIGZvbnQtc2l6ZT0iNiIgZmlsbD0iIzhkNjM0NiIgbGV0dGVyLXNwYWNpbmc9IjIiPkRFTUlBTjwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTI2IiBmb250LXNpemU9IjciIGZpbGw9IiM1MTNiMmEiPu2XpOultOunjCDtl6TshLg8L3RleHQ+PC9zdmc+'}
+]
+const nav = [['home','홈'],['shelf','내 서재'],['stats','독서 통계']]
+const weekdays = [...'월화수목금토일']
+let verified = false, searched = false, term = ''
+let notice = '', noticeAction = false, period = 'week', offset = 0, entryKind = 'manual', entryDraft = null
+let route = 'welcome', bookId = ''
+const escapeText = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
+const lookup = id => state.books.find(book=>book.id===id)
+const clean = value => value.trim().toLowerCase().replace(/\s+/g,'')
+function persist(){ try {localStorage.setItem(key,JSON.stringify(state))} catch {} }
+function dateKey(date=new Date()){
+  return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')
+}
+function addDays(date,n){return new Date(date.getFullYear(),date.getMonth(),date.getDate()+n,12)}
+function shortDate(date){return (date.getMonth()+1)+'.'+date.getDate()}
+function minutes(seconds){if(!seconds)return '0분';if(seconds<60)return seconds+'초';const m=Math.floor(seconds/60);return (m>=60?Math.floor(m/60)+'시간 ':'')+(m%60||m<60?m%60+'분':'').trimEnd()}
+function timerSeconds(){
+  const t=state.timer
+  return t? t.elapsed+(t.started===null?0:Math.max(0,Math.floor((Date.now()-t.started)/1000))):0
+}
+function formatClock(sec){
+  return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+function go(path,message=''){
+  notice=message
+  if(location.hash==='#'+path)render()
+  else location.hash=path
+}
+function cover(book,large=false){
+  const cls='cover'+(large?' large':'')
+  return book.image?'<img class="'+cls+'" src="'+book.image+'" alt="'+escapeText(book.title)+' 표지">':'<span class="'+cls+' fallback" aria-hidden="true">'+escapeText(Array.from(book.title)[0])+'</span>'
+}
+function progress(book){
+  const n=Math.min(100,Math.floor(book.page/book.total*100))
+  return '<div class="progress" aria-hidden="true"><span style="width:'+n+'%"></span></div><small>'+book.page+' / '+book.total+'쪽 · '+n+'%</small>'
+}
+function title(name,sub='',action=''){
+  return '<header class="page-top"><div><h1>'+name+'</h1>'+(sub?'<p class="subtle">'+sub+'</p>':'')+'</div>'+action+'</header>'
+}
+function action(href,label,secondary=false){
+  return '<a class="button '+(secondary?'secondary':'primary')+'" href="#'+href+'">'+label+'</a>'
+}
+function renderFrame(){
+  const active=state.profile&&(route!=='welcome'&&route!=='signup')
+  const section=route==='stats'?'stats':(['shelf','search','edition','manualBook','book','timer','record'].includes(route)?'shelf':'home')
+  for(const id of ['desktopNav','mobileNav']){
+    const el=$(id)
+    el.hidden=!active
+    el.innerHTML=active?nav.map(([path,label])=>'<a href="#'+path+'"'+(path===section?' aria-current="page"':'')+'>'+label+'</a>').join(''):''
+  }
+  $('identity').hidden=!active
+  $('identity').textContent=active?state.profile.nickname+' · @'+state.profile.id:''
+  $('reset').hidden=!active&&!verified
+  const dock=$('timerDock'),book=lookup(state.timer?.bookId)
+  dock.hidden=!active||!book||route==='timer'||(route==='record'&&entryKind==='timer')
+  if(!dock.hidden)dock.innerHTML='<b>'+escapeText(book.title)+' <small>'+(state.timer.started===null?'일시정지':'읽는 중')+' · <span data-clock>'+formatClock(timerSeconds())+'</span></small></b>'+action('timer/'+book.id,'타이머로 돌아가기',true)
+}
+function render(){
+  const path=location.hash.slice(1).split('/')
+  route=path[0]|| (state.profile?'home':'welcome')
+  bookId=path[1]||''
+  if(route==='record')entryKind=path[2]==='timer'&&state.timer?.bookId===bookId?'timer':'manual'
+  if(!state.profile)route=verified&&route==='signup'?'signup':'welcome'
+  else if(!['home','shelf','search','edition','manualBook','book','timer','record','stats'].includes(route))route='home'
+  if(['book','timer','record'].includes(route)&&!lookup(bookId))route='shelf'
+  if(route==='edition'&&!catalogue.some(book=>book.id===bookId))route='search'
+  if(route==='timer'&&state.timer?.bookId!==bookId)route='book'
+  if(route==='record'&&entryKind==='timer'&&state.timer?.bookId!==bookId){entryKind='manual';entryDraft=null}
+  renderFrame()
+  const routes={welcome,signup,home,shelf,search,edition,manualBook,book:bookView,timer:timerView,record:recordView,stats}
+  const flash=notice?'<div class="notice" role="status">'+escapeText(notice)+(noticeAction?' <a class="button secondary" href="#stats">내 독서 통계 보기</a>':'')+'</div>':''
+  app.innerHTML=flash+routes[route]()
+  notice='';noticeAction=false
+  bind()
+  scrollTo(0,0)
+  const heading=app.querySelector('h1')
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+function welcome(){
+  return '<section class="auth"><div class="auth-copy"><h1>읽고잇다 시작하기</h1><p class="subtle">읽은 책과 독서 기록을 한곳에.</p><button class="button primary" id="google">Google로 시작하기</button><small class="caption">예시 계정으로 가입 흐름을 체험할 수 있어요.</small></div><div class="auth-visual" aria-hidden="true"><div class="cover-pair"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiMzMjRkNDkiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjczIiByPSIyOCIgZmlsbD0iI2Q4YWE3MCIvPjxwYXRoIGQ9Ik0wIDg1TDI0IDY2IDQ0IDg1IDYyIDY4IDEwMCA5NVYxNDRIMFoiIGZpbGw9IiM1NDczNjYiLz48cGF0aCBkPSJNMCAxMDJRMjUgODUgNTAgMTAwVDEwMCA5OFYxNDRIMFoiIGZpbGw9IiMxZTQwM2UiLz48cGF0aCBkPSJNMCAxMDlRMjUgOTMgNTAgMTA4VDEwMCAxMDZNMCAxMTVRMjUgOTkgNTAgMTE0VDEwMCAxMTJNMCAxMjFRMjUgMTA1IDUwIDEyMFQxMDAgMTE4IiBzdHJva2U9IiNiYmE0NzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iLjYiLz48cGF0aCBkPSJNOCA5OVExOCA2NSA0MCA0OE0yMCA3NEwxMiA1OE0yNCA2OEw0MSA2MiIgc3Ryb2tlPSIjZTZjZGE0IiBmaWxsPSJub25lIi8+PGcgZmlsbD0iI2UyYmRhYiI+PGNpcmNsZSBjeD0iMTIiIGN5PSI1OCIgcj0iMyIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNjIiIHI9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjQ4IiByPSIzIi8+PC9nPjx0ZXh0IHg9IjUwIiB5PSIyNyIgZmlsbD0iI2YzZTZjNCIgZm9udC1zaXplPSIxNyIgbGV0dGVyLXNwYWNpbmc9IjQiPu2MjOy5nOy9lDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMzgiIGZvbnQtc2l6ZT0iNSIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiNlOGNmOWYiPlBBQ0hJTktPPC90ZXh0Pjx0ZXh0IHg9IjUwIiB5PSIxMzciIGZvbnQtc2l6ZT0iNiIgZmlsbD0iI2YzZTZjNCI+7J2066+87KeEPC90ZXh0Pjwvc3ZnPg==" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQmF0YW5nLEFwcGxlTXl1bmdqbyxzZXJpZiI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNlNGQzYWMiLz48cmVjdCB4PSI3IiB5PSI2IiB3aWR0aD0iODYiIGhlaWdodD0iMTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZTc5NTAiIHN0cm9rZS13aWR0aD0iLjciLz48Y2lyY2xlIGN4PSI1MCIgY3k9Ijc4IiByPSIyOSIgZmlsbD0iI2I4NmU0NyIvPjxwYXRoIGQ9Ik0yMiA4NFE0MiA4MCA1MCA1N1E2MCA3OSA3OSA4MlE2MyA4NSA1NiA5OEw1MCA4OSA0NCA5OFEzOCA4NyAyMiA4NFoiIGZpbGw9IiMzNTNlMzYiLz48cGF0aCBkPSJNNTAgNThWOTAiIHN0cm9rZT0iI2U5Y2I5NCIgc3Ryb2tlLXdpZHRoPSIuNiIvPjxwYXRoIGQ9Ik0xNCAxMTNIODYiIHN0cm9rZT0iI2E2OGM2MSIgc3Ryb2tlLXdpZHRoPSIuNiIvPjx0ZXh0IHg9IjUwIiB5PSIzMCIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzUxM2IyYSIgbGV0dGVyLXNwYWNpbmc9IjMiPuuNsOuvuOyViDwvdGV4dD48dGV4dCB4PSI1MCIgeT0iNDEiIGZvbnQtc2l6ZT0iNiIgZmlsbD0iIzhkNjM0NiIgbGV0dGVyLXNwYWNpbmc9IjIiPkRFTUlBTjwvdGV4dD48dGV4dCB4PSI1MCIgeT0iMTI2IiBmb250LXNpemU9IjciIGZpbGw9IiM1MTNiMmEiPu2XpOultOunjCDtl6TshLg8L3RleHQ+PC9zdmc+" alt=""></div></div></section>'
+}
+function signup(){
+  return '<div class="narrow">'+title('프로필 만들기')+'<form id="signupForm" class="card"><label class="field">사용자 ID<input name="id" autocomplete="off" placeholder="예. haru" required aria-describedby="idHelp idFeedback"><small id="idHelp">공개 프로필 링크에 쓰이는 고유 ID예요.</small></label><p id="idFeedback" class="feedback" aria-live="polite"></p><label class="field">닉네임<input name="nick" placeholder="예. 하루" required><small>서비스에 표시되는 이름이에요.</small></label><div class="actions"><button class="button primary">계속하기</button></div></form></div>'
+}
+function home(){
+  const reading=state.books.filter(b=>b.page<b.total).at(-1)
+  const left=reading?'<article class="card"><h2>이어 읽기</h2><div class="chapter book-row">'+cover(reading)+'<div class="book-copy"><h3>'+escapeText(reading.title)+'</h3><p class="subtle">'+escapeText(reading.author)+'</p>'+progress(reading)+'</div></div><div class="actions">'+action('book/'+reading.id,'책 상세 보기')+'</div></article>':'<article class="card empty"><h2>'+(state.books.length?'다음에 읽을 책을 골라보세요.':'내 서재에 첫 책을 담아보세요.')+'</h2><p class="subtle">책을 담으면 독서 기록을 시작할 수 있어요.</p><div class="actions">'+action('search','책 담기')+'</div></article>'
+  const right='<article class="card"><h2>나의 최근 독서</h2>'+(state.logs.length?logRow(state.logs.at(-1))+'<div class="actions">'+action('stats','내 독서 통계',true)+'</div>':'<p class="subtle">독서 기록이 생기면 여기에 표시해요.</p>')+'</article>'
+  return title(escapeText(state.profile.nickname)+'님, 오늘도 읽어볼까요?')+'<div class="dashboard">'+left+right+'</div>'
+}
+function shelf(){
+  const cards=state.books.map(book=>'<article class="card"><div class="book-row">'+cover(book)+'<div class="book-copy"><span class="status-pill">'+(book.page>=book.total?'완독':'읽는 중')+'</span><h2>'+escapeText(book.title)+'</h2><p class="subtle">'+escapeText(book.author)+'</p>'+progress(book)+'</div></div><div class="actions">'+action('book/'+book.id,'책 상세 보기',true)+'</div></article>').join('')
+  return title('내 서재',state.books.length+'권',action('search','책 담기'))+(cards?'<div class="shelf-grid">'+cards+'</div>':'<article class="card empty"><h2>서재에 담은 책이 없어요.</h2><p class="subtle">책 담기를 눌러 읽을 책을 찾아보세요.</p></article>')
+}
+function resultList(){
+  if(!searched)return '<p class="caption">예시 도서로 파친코 1, 데미안을 검색할 수 있어요.</p>'
+  const q=clean(term)
+  const results=catalogue.filter(book=>clean(book.title).includes(q)||clean(book.author).includes(q))
+  return results.length?results.map(book=>'<article class="card result"><div class="book-row">'+cover(book)+'<div class="book-copy"><h3>'+escapeText(book.title)+'</h3><p class="subtle">'+escapeText(book.author)+'</p></div></div>'+action('edition/'+book.id,'판본 확인',true)+'</article>').join(''):'<article class="card"><h2>검색 결과가 없어요.</h2><p class="subtle">다른 제목이나 저자로 검색하거나 책을 직접 등록해 보세요.</p><div class="actions">'+action('manualBook','직접 등록',true)+'</div></article>'
+}
+function search(){
+  return '<div class="narrow"><a class="back" href="#shelf">‹ 내 서재</a>'+title('도서 검색')+'<form id="searchForm" class="search-form"><input class="search" name="query" aria-label="책 제목이나 저자" placeholder="책 제목이나 저자" value="'+escapeText(term)+'" required><button class="button primary">검색</button></form><div class="results" id="results" aria-live="polite">'+resultList()+'</div></div>'
+}
+function edition(){
+  const b=catalogue.find(book=>book.id===bookId)
+  const existing=lookup(b.id)
+  return '<div class="narrow"><a class="back" href="#search">‹ 도서 검색</a>'+title('판본 확인')+'<article class="card"><div class="book-row">'+cover(b,true)+'<div class="book-copy"><h2>'+escapeText(b.title)+'</h2><p class="subtle">'+escapeText(b.author)+'</p><p>'+escapeText(b.edition)+' · '+b.total+'쪽</p></div></div><div class="actions">'+(existing?action('book/'+b.id,'서재에서 보기'):'<button class="button primary" id="addBook">서재에 담기</button>')+'</div></article></div>'
+}
+function manualBook(){
+  return '<div class="narrow"><a class="back" href="#search">‹ 도서 검색</a>'+title('책 직접 등록')+'<form class="card" id="manualBookForm"><label class="field">책 제목<input name="title" required maxlength="100"></label><label class="field">저자<input name="author" required maxlength="100"></label><label class="field">전체 쪽수<input name="total" type="number" min="1" max="10000" required></label><div class="actions"><button class="button primary">서재에 담기</button></div></form></div>'
+}
+function logRow(log){
+  const b=lookup(log.bookId)
+  const values=[log.seconds?minutes(log.seconds):'',log.pages?log.pages+'쪽 읽음':''].filter(Boolean).join(' · ')
+  return '<div class="chapter"><h3>'+escapeText(b?.title||'독서 기록')+'</h3><p class="subtle">'+log.date+' · '+values+(log.scope==='private'?' · 나만 보기':'')+'</p>'+(log.note?'<p>'+escapeText(log.note)+'</p>':'')+'</div>'
+}
+function bookView(){
+  const b=lookup(bookId),logs=state.logs.filter(log=>log.bookId===bookId).slice().reverse()
+  const isActive=state.timer?.bookId===bookId
+  return '<div class="narrow"><a class="back" href="#shelf">‹ 내 서재</a>'+title(escapeText(b.title),escapeText(b.author))+'<article class="card"><div class="book-row">'+cover(b,true)+'<div class="book-copy"><span class="status-pill">'+(b.page>=b.total?'완독':'읽는 중')+'</span><p class="subtle">'+escapeText(b.edition)+'</p>'+progress(b)+'</div></div><div class="actions"><button id="startReading" class="button primary">'+(isActive?'타이머로 돌아가기':'독서 시작')+'</button><button class="button secondary" id="manualEntry">직접 기록</button></div><p class="feedback" id="bookFeedback" role="status"></p></article><article class="card"><h2>독서 이력</h2>'+(logs.length?logs.map(logRow).join(''):'<p class="subtle">아직 이 책의 독서 기록이 없어요.</p>')+'</article></div>'
+}
+function timerView(){
+  const b=lookup(bookId),paused=state.timer.started===null
+  return '<div class="narrow"><a class="back" href="#book/'+bookId+'">‹ 최소화</a><article class="card timer-card"><span class="status-pill" id="timerState">'+(paused?'일시정지 중':'읽는 중')+'</span>'+cover(b)+'<h1>'+escapeText(b.title)+'</h1><p class="subtle">'+b.page+'쪽에서 시작</p><div data-clock class="clock" role="timer">'+formatClock(timerSeconds())+'</div><div class="actions"><button class="button secondary" id="pause">'+(paused?'다시 시작':'일시정지')+'</button><button class="button primary" id="finish">독서 종료</button></div></article></div>'
+}
+function recordView(){
+  const b=lookup(bookId),draft=entryDraft||{},timed=entryKind==='timer'
+  return '<div class="narrow"><a class="back" href="#'+(timed?'timer':'book')+'/'+bookId+'">‹ '+(timed?'타이머':'책 상세')+'</a>'+title(timed?'독서 기록 저장':'직접 기록',escapeText(b.title)+' · 현재 '+b.page+'쪽')+'<form id="recordForm" class="card"><div class="form-grid"><label class="field">독서 시간 (분)<input type="number" name="minutes" min="0" max="720" inputmode="numeric" placeholder="'+(timed&&timerSeconds()?minutes(timerSeconds()):'예. 20')+'" value="'+escapeText(draft.minutes)+'"><small>'+(timed?'비워 두면 타이머 시간을 저장해요.':'시간 또는 읽은 쪽을 입력해요.')+'</small></label><label class="field">읽은 쪽<input type="number" name="page" min="'+b.page+'" max="'+b.total+'" inputmode="numeric" placeholder="'+b.page+' ~ '+b.total+'" value="'+escapeText(draft.page)+'"><small>읽고 멈춘 마지막 쪽을 입력해요.</small></label></div><label class="field">한 줄 감상 <small>선택</small><textarea name="note" maxlength="150" placeholder="오늘 읽은 부분에서 기억하고 싶은 것">'+escapeText(draft.note)+'</textarea></label><label class="field">공개 범위<select name="scope"><option value="public"'+(draft.scope==='public'?' selected':'')+'>전체 공개</option><option value="friends"'+(draft.scope==='friends'?' selected':'')+'>친구 공개</option><option value="private"'+(draft.scope==='private'?' selected':'')+'>나만 보기</option></select></label><label class="check"><input type="checkbox" name="feed"'+(draft.feed===false?'':' checked')+'> 내 독서 활동을 피드에 표시</label><p class="feedback" id="recordFeedback" role="alert"></p><div class="actions"><button class="button primary">기록 저장</button></div></form></div>'
+}
+function dateRange(kind,n){
+  const today=addDays(new Date(),0)
+  let begin,end
+  if(kind==='week'){begin=addDays(today,-((today.getDay()+6)%7)-n*7);end=addDays(begin,6)}
+  else if(kind==='month'){begin=new Date(today.getFullYear(),today.getMonth()-n,1,12);end=new Date(begin.getFullYear(),begin.getMonth()+1,0,12)}
+  else{begin=new Date(today.getFullYear()-n,0,1,12);end=new Date(begin.getFullYear(),11,31,12)}
+  return {begin,end,today}
+}
+function stats(){
+  const {begin,end,today}=dateRange(period,offset)
+  const logs=state.logs.filter(log=>log.date>=dateKey(begin)&&log.date<=dateKey(end))
+  const readDays=new Set(logs.map(log=>log.date))
+  const total=logs.reduce((sum,log)=>sum+log.seconds,0)
+  const pages=logs.reduce((sum,log)=>sum+log.pages,0)
+  const completed=new Set(logs.filter(log=>log.completed).map(log=>log.bookId)).size
+  let streak=0,longest=0
+  for(let cursor=begin;cursor<=end&&cursor<=today;cursor=addDays(cursor,1)){streak=readDays.has(dateKey(cursor))?streak+1:0;longest=Math.max(longest,streak)}
+  const selectedLabel=period==='week'?begin.getFullYear()+'년 '+shortDate(begin)+' – '+shortDate(end):begin.getFullYear()+'년'+(period==='month'?' '+(begin.getMonth()+1)+'월':'')
+  let chart
+  if(period==='week'){
+    chart='<div class="weekly-grid">'+weekdays.map((label,i)=>{
+      const day=addDays(begin,i), read=readDays.has(dateKey(day))
+      return '<div class="day'+(read?' read':'')+(day>today?' future':'')+'" aria-label="'+label+'요일 '+day.getDate()+'일, '+(read?'독서 기록 있음':'독서 기록 없음')+'">'+label+'<b>'+day.getDate()+'</b></div>'
+    }).join('')+'</div>'
+  }else{
+    const count=period==='month'?end.getDate():12
+    const values=Array.from({length:count},(_,i)=>period==='month'?logs.filter(log=>log.date===dateKey(addDays(begin,i))).reduce((sum,log)=>sum+log.seconds,0):[...readDays].filter(day=>Number(day.slice(5,7))===i+1).length)
+    const max=Math.max(1,...values)
+    chart='<p class="caption">'+(period==='month'?'일별 독서 시간':'월별 독서일')+'</p><div class="bars">'+values.map((value,i)=>'<i role="img" aria-label="'+(i+1)+(period==='month'?'일 '+minutes(value):'월 '+value+'일')+'" class="'+(value?'active':'')+'" style="height:'+Math.max(3,value/max*100)+'%"></i>').join('')+'</div><div class="axis caption"><span>'+(period==='month'?'1일':'1월')+'</span><span>'+count+(period==='month'?'일':'월')+'</span></div>'
+  }
+  return title('내 독서 통계')+'<div class="stats-grid"><article class="card"><div class="periods">'+[['week','주간'],['month','월간'],['year','연간']].map(([kind,label])=>'<button data-period="'+kind+'" aria-pressed="'+(period===kind)+'">'+label+'</button>').join('')+'</div><div class="period-row"><button class="button secondary" id="previous" aria-label="이전 기간">‹</button><b>'+selectedLabel+'</b><button class="button secondary" id="next" aria-label="다음 기간" '+(!offset?'disabled':'')+'>›</button></div><p> <strong class="count">'+readDays.size+'일</strong> 읽었어요</p>'+chart+'</article><article class="card"><h2>기간별 기록</h2><div class="chapter metrics"><div><small>독서 시간</small><b>'+minutes(total)+'</b></div><div><small>읽은 쪽수</small><b>'+pages+'쪽</b></div><div><small>완독한 책</small><b>'+completed+'권</b></div><div><small>기간 내 최장 연속 독서</small><b>'+longest+'일</b></div></div><h2>이 기간의 독서 기록</h2>'+(logs.length?logs.slice().reverse().map(logRow).join(''):'<p class="subtle">이 기간에는 독서 기록이 없어요.</p>')+'</article></div>'
+}
+function addBook(book){
+  if(!lookup(book.id)){
+    state.books.push({...book,page:0})
+    persist()
+  }
+  go('book/'+book.id,'내 서재에 ‘'+book.title+'’을 담았어요.')
+}
+function validateId(input,feedback){
+  const value=input.value.trim().toLowerCase()
+  const invalid=value&&!/^[a-z0-9][a-z0-9-]{1,23}$/.test(value)
+  let message=''
+  if(!value)message='사용자 ID를 입력해 주세요.'
+  else if(invalid)message='영문, 숫자, 하이픈으로 2~24자를 입력해 주세요.'
+  else if(value==='reader')message='이미 사용 중인 ID예요. 다른 ID를 입력해 주세요.'
+  else message='사용 가능한 ID예요.'
+  const ok=!!value&&!invalid&&value!=='reader'
+  input.setAttribute('aria-invalid',String(!ok))
+  feedback.classList.toggle('error',!ok)
+  feedback.textContent=message
+  return ok
+}
+function pauseActive(){
+  if(state.timer?.started!==null&&state.timer){
+    const elapsed=timerSeconds()
+    state.timer.elapsed=elapsed
+    state.timer.started=null
+    persist()
+  }
+}
+function bind(){
+  if(route==='welcome')$('google').onclick=()=>{verified=true;go('signup')}
+  if(route==='signup'){
+    const form=$('signupForm'),field=form.elements.id,feedback=$('idFeedback')
+    let debounce
+    field.oninput=()=>{
+      clearTimeout(debounce);field.removeAttribute('aria-invalid');feedback.textContent=''
+      if(field.value.trim())debounce=setTimeout(()=>validateId(field,feedback),320)
+    }
+    form.onsubmit=e=>{
+      e.preventDefault();clearTimeout(debounce)
+      if(!validateId(field,feedback)){field.focus();return}
+      const nickname=form.elements.nick.value.trim()
+      if(!nickname){form.elements.nick.focus();return}
+      state.profile={id:field.value.trim().toLowerCase(),nickname}
+      persist();go('home')
+    }
+  }
+  if(route==='search')$('searchForm').onsubmit=e=>{
+    e.preventDefault()
+    term=e.currentTarget.elements.query.value.trim()
+    if(!term)return
+    searched=true
+    $('results').innerHTML=resultList()
+  }
+  if(route==='edition'&&$('addBook'))$('addBook').onclick=()=>addBook(catalogue.find(b=>b.id===bookId))
+  if(route==='manualBook')$('manualBookForm').onsubmit=e=>{
+    e.preventDefault()
+    const f=e.currentTarget.elements,title=f.title.value.trim(),author=f.author.value.trim()
+    if(!title||!author){(title?f.author:f.title).focus();return}
+    addBook({id:'book-'+Date.now().toString(36),title,author,total:Number(f.total.value),edition:'직접 등록'})
+  }
+  if(route==='book'){
+    $('startReading').onclick=()=>{
+      if(state.timer&&state.timer.bookId!==bookId){
+        $('bookFeedback').textContent='이미 진행 중인 독서가 있어요. 아래에서 기존 타이머를 열 수 있어요.'
+        return
+      }
+      if(!state.timer){
+        state.timer={bookId,elapsed:0,started:Date.now()}
+        persist()
+      }
+      go('timer/'+bookId)
+    }
+    $('manualEntry').onclick=()=>{entryKind='manual';entryDraft=null;go('record/'+bookId)}
+  }
+  if(route==='timer'){
+    $('pause').onclick=()=>{
+      if(state.timer.started===null){state.timer.started=Date.now();persist()}
+      else pauseActive()
+      render()
+      $('pause').focus()
+    }
+    $('finish').onclick=()=>{
+      pauseActive()
+      entryKind='timer';entryDraft=null
+      go('record/'+bookId+'/timer')
+    }
+  }
+  if(route==='record'){
+    const form=$('recordForm'),f=form.elements
+    const updateFeed=()=>{
+      f.feed.disabled=f.scope.value==='private'
+      if(f.feed.disabled)f.feed.checked=false
+    }
+    updateFeed()
+    form.oninput=()=>{
+      updateFeed()
+      entryDraft={minutes:f.minutes.value,page:f.page.value,note:f.note.value,scope:f.scope.value,feed:f.feed.checked}
+      $('recordFeedback').textContent=''
+    }
+    form.onsubmit=e=>{
+      e.preventDefault()
+      const book=lookup(bookId)
+      const page=f.page.value===''?book.page:Number(f.page.value)
+      const pages=page-book.page
+      const seconds=f.minutes.value===''?(entryKind==='timer'?timerSeconds():0):Number(f.minutes.value)*60
+      if(!seconds&&!pages){$('recordFeedback').textContent='독서 시간이나 현재 쪽을 입력해 주세요.';f.minutes.focus();return}
+      if(!Number.isInteger(page)||page<book.page||page>book.total)return
+      const completed=book.page<book.total&&page===book.total
+      book.page=page
+      state.logs.push({id:'log-'+Date.now(),bookId,date:dateKey(),seconds,pages,completed,note:f.note.value.trim(),scope:f.scope.value,feed:f.scope.value!=='private'&&f.feed.checked})
+      if(entryKind==='timer')state.timer=null
+      entryDraft=null;entryKind='manual'
+      persist()
+      period='week';offset=0;noticeAction=true
+      go('book/'+bookId,'독서 기록을 저장했어요.')
+    }
+  }
+  if(route==='stats'){
+    for(const button of app.querySelectorAll('[data-period]'))button.onclick=()=>{
+      period=button.dataset.period;offset=0;render()
+      app.querySelector('[data-period="'+period+'"]').focus()
+    }
+    $('previous').onclick=()=>{offset++;render();$('previous').focus()}
+    $('next').onclick=()=>{offset=Math.max(0,offset-1);render();($('next').disabled?$('previous'):$('next')).focus()}
+  }
+}
+$('reset').onclick=()=>$('resetDialog').showModal()
+$('cancelReset').onclick=()=>$('resetDialog').close()
+$('confirmReset').onclick=()=>{
+  $('resetDialog').close()
+  state=blank();verified=false;searched=false;term='';offset=0;period='week';entryDraft=null;entryKind='manual'
+  persist();go('welcome')
+}
+window.addEventListener('hashchange',render)
+setInterval(()=>{
+  if(state.timer)for(const clock of document.querySelectorAll('[data-clock]'))clock.textContent=formatClock(timerSeconds())
+},250)
+render()
+</script>
+</body></html>
