@@ -1,0 +1,211 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>읽고잇다 · 독서 리마인더와 계정 관리</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f7f2e8;color:#473328;font:16px/1.55 system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1040px;margin:auto;padding:18px 23px;border-bottom:1px solid #e2d3bf}header img{width:132px}header small,.hint,small{font-size:13px;color:#745a43}main{max-width:730px;margin:32px auto;padding:0 16px 28px}h1{font:700 30px/1.3 Batang,'AppleMyungjo',serif;margin:0 0 18px}h2{font-size:16px;margin:0 0 6px}p{margin:5px 0;color:#70583e}.card{padding:19px;background:#fffdf9;border:1px solid #e4d5c0;border-radius:17px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stack{display:grid;gap:8px}.group{margin:18px 0 4px;font-size:14px;color:#6c5139}.action,button{font:600 14px/1.45 system-ui;color:#5e432f;background:#f0e6d7;border:1px solid #dfcdb5;border-radius:10px;padding:9px 12px;text-decoration:none;cursor:pointer}.action{display:inline-block}.primary{background:#315e50;color:#fff;border-color:#315e50}.danger{color:#8e3f32;background:#f7e9e2;border-color:#e4c6bc}.back{border:0;background:none;padding:4px 0;margin-bottom:12px}.link{border:0;background:none;padding:6px 0;color:#315e50}.rows button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;border-radius:0;border-bottom:1px solid #ecdfcf;padding:12px 0}.rows button:last-child{border-bottom:0}.badge{background:#e5eee4;color:#315e50;border-radius:20px;padding:2px 7px;font-size:12px;white-space:nowrap}.tag{background:#e8eee4;color:#315e50;border-radius:20px;padding:3px 8px;font-size:12px}.session+.session{border-top:1px solid #ebdecf;margin-top:12px;padding-top:12px}.session p{font-size:13px}.notice{background:#e6efe5;color:#315e50;border-radius:10px;padding:10px 12px;margin:9px 0}.alert{display:flex;justify-content:space-between;align-items:center;padding:10px 0}.alert input{appearance:none;width:39px;height:22px;border-radius:20px;background:#a99882;cursor:pointer;position:relative;margin:0}.alert input::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:white}.alert input:checked{background:#315e50}.alert input:checked::before{left:20px}.alert+.alert{border-top:1px solid #ede3d6}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}.day{border-radius:9px;text-align:center;background:#efe5d5;padding:7px 2px;font-size:13px}.day.active{background:#315e50;color:white}.meta{font-size:13px;margin:10px 0 0}.rule{padding-left:20px;color:#70583e;font-size:14px}.rule li{margin:5px 0}.end{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:15px}.field{display:block;margin:10px 0;font-size:14px}.field select,.field input{font:inherit;display:block;width:100%;padding:8px;margin-top:4px;border-radius:8px;border:1px solid #d2c0a6;background:#fffdf9;color:#473328}.time{font-size:24px;color:#315e50;font-weight:700}.choice{display:flex;align-items:center;gap:8px;padding:6px 0}.choice input{accent-color:#315e50}.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.timer{font-size:34px;font-weight:700;letter-spacing:.06em;color:#315e50}.review{background:#f4ead9}.center{text-align:center;padding:32px 20px}.center p{margin-bottom:16px}.warning{color:#923e2b}dialog{width:min(440px,94vw);border:1px solid #d8c6ad;border-radius:18px;padding:22px;background:#fffdf9;color:#473328}dialog::backdrop{background:#31251b88}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5d876f;outline-offset:2px}button:disabled{opacity:.55;cursor:default}.foot{font-size:12px;margin-top:20px}@media(max-width:520px){header{padding:14px}header img{width:104px}main{margin:22px auto;padding-inline:13px}h1{font-size:25px}.card{padding:14px}.row{gap:7px}.session .row{flex-wrap:wrap}}@media(max-width:350px){.row{flex-wrap:wrap}}
+</style><header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTkiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxNTkgMzciIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i7J296rOg7J6H64ukIj4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNyIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHBhdGggZD0iTTUgMTVRMjEgMTMgMzIgMjdRNDMgMTMgNTkgMTVWNDRRNDMgNDMgMzIgNTNRMjEgNDMgNSA0NFoiIGZpbGw9IiM3MDRiMzIiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDhDMzkgOCA0OCAyMyA0NSAzOFEzNyA0MyAzMiA1M1oiIGZpbGw9IiNiNDhlNjMiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjQ1IiB5PSIxIiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMTUzIDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MDRiMzIiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtMyAxOCAyNCkiIGQ9Ik0xMiA2QzEgNSAxIDE5IDExIDE5QzIyIDE5IDIxIDUgMTIgNlpNMjcgM1EyNiAxMyAyNyAyMU01IDI2UTExIDI1IDE2IDI2TDE2IDMyUTEwIDMyIDUgMzJMNSAzOVExMSA0MCAxNyAzOU0yMiAyNlEyNyAyNSAzMiAyNlEzMiAzMiAzMSAzOSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOSAxKSByb3RhdGUoMiAxNiAyMCkiIGQ9Ik0zIDhRMTQgNiAyNyA3UTI4IDE1IDI2IDIzTTE1IDIwUTE0IDI2IDE1IDMzTTEgMzRRMTUgMzUgMzEgMzMiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMCkgcm90YXRlKC0zIDE1IDI0KSIgZD0iTTEwIDZDMCA2IDAgMjAgMTAgMjBDMjEgMjAgMjEgNiAxMCA2Wk0yNiAzUTI1IDEzIDI2IDIyTTE2IDI2UTE0IDM0IDMgNDBNMTUgMzBRMjAgMzcgMjkgNDAiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE2IDEpIiBkPSJNMTggOFExMCA3IDMgOVEyIDIxIDMgMzJRMTIgMzQgMjAgMzBNMjYgNFEyNSAyMCAyNiAzOU0yNiAyMFEzMCAxOSAzNSAxOSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="읽고잇다"><small>UX08 검토용 시안</small></header><main>
+<section id="settings"><h1>환경설정</h1><h2 class="group">알림</h2><div class="card rows"><button data-view="notifications">알림 설정 <span aria-hidden="true">〉</span></button></div><h2 class="group">계정</h2><div class="card rows"><button data-view="account">계정 관리 <span aria-hidden="true">〉</span></button></div><div class="card review"><h2>시안 확인</h2><p>리마인더가 도착하는 상황을 만들어 알림을 열어볼 수 있어요.</p><button class="link" data-view="simulation">알림 시뮬레이션 〉</button></div></section>
+<section id="notifications" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>알림 설정</h1><h2 class="group">소셜 알림</h2><div class="card" id="social"></div><h2 class="group">독서 습관</h2><div class="card rows"><button data-view="reminder">독서 리마인더 <span id="reminderSummary"></span></button></div></section>
+<section id="reminder" hidden><button class="back" data-view="notifications">‹ 알림 설정</button><h1>독서 리마인더</h1><div class="card"><label class="alert">리마인더 받기<input id="enabled" type="checkbox" role="switch" checked></label><div class="row"><b id="dayLabel">매일</b><span class="time" id="clock">오후 9:00</span></div><div class="days" id="dayGrid"></div><button id="editSchedule">요일과 시각 변경</button></div>
+<div class="card"><h2>알림이 오는 조건</h2><ul class="rule"><li>선택한 요일과 시각에 서비스 내 알림함으로 안내해요.</li><li>오늘 이미 독서를 기록했거나 타이머가 작동 중이면 건너뛰어요.</li><li>하루에 최대 한 번만 안내해요.</li></ul></div><button class="link" data-view="simulation">알림 시뮬레이션 〉</button></section>
+<section id="simulation" hidden><button class="back" data-view="reminder">‹ 독서 리마인더</button><h1>알림 시뮬레이션</h1><div class="card review"><p class="hint">시안에서만 쓰는 날짜와 조건이에요. 실제 알림은 전송하지 않아요.</p><form id="simulate"><label class="field">날짜<input type="date" id="date" value="2026-12-27" required></label><label class="field">시각<input type="time" id="moment" value="21:00" required></label><label class="field">독서 상태<select id="readingState"><option value="ready">오늘 아직 기록하지 않았어요</option><option value="recorded">오늘 이미 기록했어요</option><option value="timer">독서 타이머가 작동 중이에요</option></select></label><button class="primary">알림 조건 확인</button></form><p id="result" class="notice" role="status" hidden></p><button class="link" data-view="inbox">알림함 보기 〉</button></div></section>
+<section id="inbox" hidden><button class="back" data-view="simulation">‹ 알림 시뮬레이션</button><h1>알림함</h1><div class="card" id="reminderNotice" hidden><div class="row"><h2>독서 리마인더</h2><span class="tag" id="inboxTime"></span></div><p>오늘도 이어 읽을까요?</p><label class="field">시안용 서재 상태<select id="shelfState"><option value="reading">읽는 중인 책이 있어요</option><option value="empty">읽는 중인 책이 없어요</option></select></label><button class="primary" id="openReminder">알림 열기</button></div><div class="card" id="inboxEmpty"><p>아직 독서 리마인더가 없어요.</p></div></section>
+<section id="book" hidden><button class="back" data-view="inbox">‹ 알림함</button><h1>파친코 1</h1><div class="card"><h2>책 상세</h2><p>이민진 · 86쪽까지 읽었어요.</p><button class="primary" id="startTimer">독서 시작</button><p class="timer" id="timerText" role="timer" hidden>00:00</p><button id="stopTimer" hidden>타이머 종료</button></div></section>
+<section id="shelf" hidden><button class="back" data-view="inbox">‹ 알림함</button><h1>내 서재</h1><div class="card"><p>읽는 중인 책이 없어요. 다음에 읽을 책을 골라보세요.</p><a class="action primary" href="../ux01-shelf/prototype.html">내 서재 시안 열기</a></div></section>
+<section id="account" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>계정 관리</h1><div class="card rows"><button data-view="devices">로그인 기기 <span id="deviceCount"></span></button><button id="logout">로그아웃 <span aria-hidden="true">〉</span></button><button id="logoutAll">모든 기기에서 로그아웃 <span aria-hidden="true">〉</span></button></div><div class="card rows"><button data-view="withdrawal">회원 탈퇴 <span aria-hidden="true">〉</span></button></div></section>
+<section id="devices" hidden><button class="back" data-view="account">‹ 계정 관리</button><h1>로그인 기기</h1><p id="deviceStatus" class="notice" role="status" hidden></p><div class="card" id="deviceList"></div></section>
+<section id="withdrawal" hidden><button class="back" data-view="account">‹ 계정 관리</button><h1>회원 탈퇴</h1><div class="card"><h2>탈퇴하면 삭제되는 정보</h2><ul class="rule"><li>계정과 프로필</li><li>서재와 독서 기록</li><li>노트와 독후감</li></ul><p>탈퇴하면 연결된 기록을 읽고잇다에서 복구할 수 없어요.</p><div class="end"><button class="danger" id="withdrawNext">계속하기</button></div></div></section>
+<section id="withdrawDone" hidden><div class="card center"><h1>회원 탈퇴가 완료됐어요</h1><p>읽고잇다 계정에서 로그아웃됐어요.</p><button class="primary" data-view="login">첫 화면으로</button></div></section>
+<section id="login" hidden><div class="card center"><h1>읽고잇다 시작하기</h1><p>읽은 책과 독서 기록을 한곳에.</p><p class="notice" id="loginNotice" role="status" hidden></p><button class="primary" id="loginAgain">Google로 시작하기</button></div></section>
+<p class="foot">예시 데이터로 동작해요. 실제 로그인 세션과 계정에는 영향이 없어요.</p></main>
+<dialog id="scheduleDialog" aria-labelledby="scheduleTitle"><h2 id="scheduleTitle">요일과 시각 변경</h2><form id="schedule"><div id="choices" class="check-grid"></div><label class="field">시각<input id="scheduleTime" type="time" required></label><p id="scheduleError" class="hint warning" role="status"></p><div class="end"><button type="button" data-close="scheduleDialog">취소</button><button class="primary">저장</button></div></form></dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p id="confirmBody"></p><div class="end"><button data-close="confirmDialog">취소</button><button class="danger" id="confirmNext"></button></div></dialog>
+<script>
+const get = id => document.getElementById(id)
+const days = [...'월화수목금토일']
+const defaultSettings = () => ({enabled:true, days:days.map(()=>true), time:'21:00', social:{팔로우:true,'친구 성립':true,박수:true}})
+const defaultDevices = () => [
+  {id:'current', label:'Mac · Chrome', last:'지금'},
+  {id:'phone', label:'iPhone · Safari', last:'어제 오후 9:18'},
+  {id:'desktop', label:'Windows PC · Edge', last:'12월 20일 오후 7:35'}
+]
+let settings = defaultSettings(), devices = defaultDevices()
+let sentDays = new Set(), latestReminder = null
+let withdrawn = false, isSignedIn = true
+let timerStart = null, timerTicker
+function show(id) {
+  for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== id
+  const heading = get(id).querySelector('h1')
+  heading.tabIndex = -1
+  heading.focus({preventScroll:true})
+  scrollTo(0,0)
+}
+function banner(id,text){
+  const el=get(id)
+  el.textContent=text
+  el.hidden=!text
+}
+function localTime(value){
+  const [hours,minutes]=value.split(':')
+  return (Number(hours)<12?'오전 ':'오후 ')+(Number(hours)%12||12)+':'+minutes
+}
+function renderSettings(){
+  get('enabled').checked=settings.enabled
+  get('reminderSummary').textContent=(settings.enabled?'켜짐':'꺼짐')+' 〉'
+  get('dayLabel').textContent=settings.days.every(Boolean)?'매일':days.filter((_,i)=>settings.days[i]).join('·')
+  get('clock').textContent=localTime(settings.time)
+  get('editSchedule').disabled=!settings.enabled
+  get('dayGrid').replaceChildren(...days.map((day,i)=>{
+    const cell=document.createElement('span')
+    cell.className='day'+(settings.days[i]?' active':'')
+    cell.textContent=day
+    return cell
+  }))
+  get('social').replaceChildren(...Object.entries(settings.social).map(([type,on])=>{
+    const label=document.createElement('label'), input=document.createElement('input')
+    label.className='alert'
+    input.type='checkbox';input.checked=on;input.setAttribute('role','switch')
+    input.onchange=()=>{settings.social[type]=input.checked}
+    label.append(type,input)
+    return label
+  }))
+}
+get('enabled').onchange=e=>{settings.enabled=e.target.checked;renderSettings()}
+get('editSchedule').onclick=()=>{
+  get('choices').replaceChildren(...days.map((day,i)=>{
+    const label=document.createElement('label'), input=document.createElement('input')
+    label.className='choice';input.type='checkbox';input.checked=settings.days[i]
+    label.append(input,day+'요일')
+    return label
+  }))
+  get('scheduleTime').value=settings.time
+  get('scheduleError').textContent=''
+  get('scheduleDialog').showModal()
+}
+get('schedule').onsubmit=e=>{
+  e.preventDefault()
+  const selected=Array.from(get('choices').querySelectorAll('input'),input=>input.checked)
+  if(!selected.some(Boolean)){get('scheduleError').textContent='요일을 하나 이상 선택해 주세요.';return}
+  settings.days=selected
+  settings.time=get('scheduleTime').value
+  get('moment').value=settings.time
+  renderSettings()
+  get('scheduleDialog').close()
+}
+function renderInbox(){
+  get('reminderNotice').hidden=!latestReminder
+  get('inboxEmpty').hidden=!!latestReminder
+  if(latestReminder)get('inboxTime').textContent=latestReminder.date+' · '+localTime(latestReminder.time)
+}
+get('simulate').onsubmit=e=>{
+  e.preventDefault()
+  const date=get('date').value,time=get('moment').value,state=get('readingState').value
+  const weekday=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7
+  let result
+  if(!settings.enabled)result='리마인더가 꺼져 있어요.'
+  else if(!settings.days[weekday]||time!==settings.time)result='설정한 요일과 시각이 아니에요.'
+  else if(state==='recorded')result='오늘 이미 독서를 기록해서 건너뛰어요.'
+  else if(state==='timer'||timerStart!==null)result='독서 타이머가 작동 중이라 건너뛰어요.'
+  else if(sentDays.has(date))result='오늘 이미 한 번 안내했어요.'
+  else{
+    sentDays.add(date)
+    latestReminder={date,time}
+    renderInbox()
+    result='알림함에 독서 리마인더를 한 번 추가했어요.'
+  }
+  banner('result',result)
+}
+get('openReminder').onclick=()=>show(get('shelfState').value==='reading'?'book':'shelf')
+function renderTimer(){
+  get('startTimer').hidden=timerStart!==null
+  get('timerText').hidden=timerStart===null
+  get('stopTimer').hidden=timerStart===null
+  if(timerStart===null)return
+  const elapsed=Math.floor((Date.now()-timerStart)/1000)
+  get('timerText').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0')
+}
+get('startTimer').onclick=()=>{
+  if(timerStart!==null)return
+  timerStart=Date.now()
+  renderTimer()
+  timerTicker=setInterval(renderTimer,250)
+}
+function stopTimer(){
+  clearInterval(timerTicker)
+  timerStart=null
+  renderTimer()
+}
+get('stopTimer').onclick=stopTimer
+function renderDevices() {
+  get('deviceCount').textContent=devices.length+'개 〉'
+  get('deviceList').replaceChildren(...devices.map(device=>{
+    const group=document.createElement('div'), row=document.createElement('div')
+    const title=document.createElement('b'), last=document.createElement('p')
+    group.className='session';row.className='row';title.textContent=device.label
+    last.textContent='마지막 사용 · '+device.last
+    row.append(title)
+    if(device.id==='current'){
+      const badge=document.createElement('span');badge.className='badge';badge.textContent='현재 기기';row.append(badge)
+    }else{
+      const button=document.createElement('button');button.textContent='이 기기에서 로그아웃'
+      button.onclick=()=>{
+        devices=devices.filter(entry=>entry.id!==device.id)
+        renderDevices()
+        banner('deviceStatus',device.label+'에서 로그아웃했어요.')
+      }
+      row.append(button)
+    }
+    group.append(row,last)
+    return group
+  }))
+}
+function leaveSession(all){
+  devices=all?[]:devices.filter(entry=>entry.id!=='current')
+  isSignedIn=false
+  stopTimer()
+  renderDevices()
+  banner('loginNotice',all?'현재 기기를 포함한 모든 기기에서 로그아웃했어요.':'현재 기기에서 로그아웃했어요.')
+  show('login')
+}
+function confirm(title,body,label,action){
+  get('confirmTitle').textContent=title
+  get('confirmBody').textContent=body
+  get('confirmNext').textContent=label
+  get('confirmNext').onclick=action
+  if(!get('confirmDialog').open)get('confirmDialog').showModal()
+}
+get('logout').onclick=()=>leaveSession(false)
+get('logoutAll').onclick=()=>confirm('모든 기기에서 로그아웃할까요?','현재 기기를 포함한 모든 접속을 종료해요. 계속 사용하려면 다시 로그인해야 해요.','모든 기기에서 로그아웃',()=>{
+  get('confirmDialog').close()
+  leaveSession(true)
+})
+get('withdrawNext').onclick=()=>confirm('Google 계정으로 본인 확인','회원 탈퇴 전에 본인 확인이 필요해요. 시안에서는 예시 재인증을 진행해요.','Google 재인증 체험',()=>{
+  confirm('회원 탈퇴를 진행할까요?','최종 확인 후에는 계정과 연결된 데이터를 읽고잇다에서 복구할 수 없어요.','회원 탈퇴',()=>{
+    if(!isSignedIn)return
+    get('confirmDialog').close()
+    withdrawn=true
+    leaveSession(true)
+    settings=defaultSettings()
+    sentDays=new Set()
+    latestReminder=null
+    renderSettings()
+    renderInbox()
+    banner('result','')
+    banner('deviceStatus','')
+    banner('loginNotice','')
+    show('withdrawDone')
+  })
+})
+get('loginAgain').onclick=()=>{
+  if(withdrawn){withdrawn=false;devices=defaultDevices()}
+  else if(!devices.some(device=>device.id==='current'))devices.unshift(defaultDevices()[0])
+  isSignedIn=true
+  banner('loginNotice','')
+  renderDevices()
+  show('settings')
+}
+for(const button of document.querySelectorAll('[data-view]'))button.onclick=()=>show(button.dataset.view)
+for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>get(button.dataset.close).close()
+renderSettings()
+renderDevices()
+renderInbox()
+show('settings')
+</script></html>
