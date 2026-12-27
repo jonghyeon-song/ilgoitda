@@ -438,6 +438,6 @@ function nav(){
  tick();rest()
 }
 new MutationObserver(nav).observe(root,{childList:true})
-home()
+if(location.hash==="#reading-history")view();else home()
 
 </script>

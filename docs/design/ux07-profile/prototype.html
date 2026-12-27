@@ -1,0 +1,216 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>읽고잇다 · 내 정보와 환경설정</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{background:#f7f2e9;color:#473328;margin:0;font:16px/1.55 system-ui,sans-serif}header{max-width:1000px;margin:auto;border-bottom:1px solid #e2d4bf;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}header img{width:131px}header small{font-size:13px;color:#725840}main{max-width:730px;margin:32px auto;padding:0 16px 32px}h1{font:700 30px/1.3 Batang,'AppleMyungjo',serif;margin:0 0 18px}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;color:#6a543e}small,.hint{font-size:13px;color:#725840}.card{background:#fffdf9;border:1px solid #e4d6c3;border-radius:17px;margin:12px 0;padding:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.person{display:flex;align-items:center;gap:14px}.avatar{width:54px;height:54px;flex:none;background:#e8d9c3;border-radius:50%;display:grid;place-items:center;font-weight:bold;color:#65452f;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.bio{overflow-wrap:anywhere}.genres{color:#315e50;font-size:14px}a,button{font:inherit;color:inherit}button,.action{cursor:pointer;padding:9px 12px;border:1px solid #dbcbb4;border-radius:10px;background:#f4eadb;text-decoration:none;text-align:center;font-size:14px;font-weight:650}.primary{background:#315e50;color:#fff;border-color:#315e50}.link{background:none;border:none;padding:6px 0;color:#315e50}.back{margin-bottom:13px;color:#674b34;background:none;border:0;padding:4px 0}.rows button,.rows a{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:12px 0;border:0;border-bottom:1px solid #eee4d6;background:none;border-radius:0;text-decoration:none}.rows button:last-child,.rows a:last-child{border-bottom:0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}.metrics b{display:block;color:#315e50;font-size:26px}.sectionLabel{font-size:14px;margin:21px 0 0;color:#6d5037}.field{display:block;font-size:14px;font-weight:650;margin:14px 0}.field input,.field textarea{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid #ccbaa3;border-radius:9px;background:#fffdf9;color:#473328}.field input[readonly]{background:#f1e9dc}.field textarea{min-height:78px}.choice{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eee4d6}.choice input{width:18px;height:18px;accent-color:#315e50}.badge{font-size:12px;padding:2px 7px;border-radius:12px;background:#e0eade;color:#315e50}.books{padding-inline-start:22px;margin-bottom:0}.books li{margin:6px 0}.notice{margin:12px 0;padding:10px 13px;border-radius:9px;background:#e5eee5;color:#265745}.alert{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee4d6;padding:13px 0}.alert:last-child{border:0}.alert input{appearance:none;width:38px;height:22px;background:#ac9c87;border-radius:20px;position:relative;margin:0;cursor:pointer}.alert input:checked{background:#315e50}.alert input::before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:white;border-radius:50%}.alert input:checked::before{left:19px}.footer{font-size:12px;margin-top:24px}dialog{color:#473328;background:#fffdf9;border:1px solid #ddcdb5;border-radius:18px;padding:22px;width:min(440px,94vw)}dialog::backdrop{background:#33251688}.end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #57846f;outline-offset:2px}@media(max-width:500px){main{margin:23px auto;padding-inline:13px}header{padding:14px}header img{width:113px}.card{padding:15px}h1{font-size:26px}.row{gap:7px}.person{gap:8px}}@media(max-width:350px){.row{flex-wrap:wrap}}
+</style>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTkiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxNTkgMzciIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i7J296rOg7J6H64ukIj4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNyIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHBhdGggZD0iTTUgMTVRMjEgMTMgMzIgMjdRNDMgMTMgNTkgMTVWNDRRNDMgNDMgMzIgNTNRMjEgNDMgNSA0NFoiIGZpbGw9IiM3MDRiMzIiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDhDMzkgOCA0OCAyMyA0NSAzOFEzNyA0MyAzMiA1M1oiIGZpbGw9IiNiNDhlNjMiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjQ1IiB5PSIxIiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMTUzIDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MDRiMzIiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtMyAxOCAyNCkiIGQ9Ik0xMiA2QzEgNSAxIDE5IDExIDE5QzIyIDE5IDIxIDUgMTIgNlpNMjcgM1EyNiAxMyAyNyAyMU01IDI2UTExIDI1IDE2IDI2TDE2IDMyUTEwIDMyIDUgMzJMNSAzOVExMSA0MCAxNyAzOU0yMiAyNlEyNyAyNSAzMiAyNlEzMiAzMiAzMSAzOSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOSAxKSByb3RhdGUoMiAxNiAyMCkiIGQ9Ik0zIDhRMTQgNiAyNyA3UTI4IDE1IDI2IDIzTTE1IDIwUTE0IDI2IDE1IDMzTTEgMzRRMTUgMzUgMzEgMzMiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMCkgcm90YXRlKC0zIDE1IDI0KSIgZD0iTTEwIDZDMCA2IDAgMjAgMTAgMjBDMjEgMjAgMjEgNiAxMCA2Wk0yNiAzUTI1IDEzIDI2IDIyTTE2IDI2UTE0IDM0IDMgNDBNMTUgMzBRMjAgMzcgMjkgNDAiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE2IDEpIiBkPSJNMTggOFExMCA3IDMgOVEyIDIxIDMgMzJRMTIgMzQgMjAgMzBNMjYgNFEyNSAyMCAyNiAzOU0yNiAyMFEzMCAxOSAzNSAxOSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="읽고잇다"><small>UX07 검토용 시안</small></header>
+<main>
+<section id="mine"><h1>내 정보</h1><p id="saved" class="notice" role="status" hidden></p>
+<div class="card"><div class="row"><div class="person"><span class="avatar" id="mineAvatar"></span><div><b id="mineName"></b><p class="hint">@haru</p></div></div><button class="primary" id="edit">프로필 편집</button></div><p id="mineBio" class="bio"></p><p id="mineGenres" class="genres"></p></div>
+<div class="card"><div class="metrics"><div><small>이번 주 독서일</small><b>4일</b></div><div><small>올해 완독</small><b>11권</b></div></div><a href="../ux05-stats/prototype.html" class="link">상세 통계 보기 〉</a></div>
+<div class="card rows"><button data-view="public">공개 프로필 보기 <span aria-hidden="true">〉</span></button><button id="share">프로필 링크 공유 <span aria-hidden="true">〉</span></button><button data-view="settings">환경설정 <span aria-hidden="true">〉</span></button></div></section>
+<section id="editor" hidden><button class="back" id="backEdit">‹ 내 정보</button><h1>프로필 편집</h1><form id="profileForm" class="card">
+<p class="hint">추가한 사진, 소개, 선호 장르는 공개 프로필에 표시돼요.</p>
+<div class="field"><span class="avatar" id="editAvatar"></span><label>사진<input name="photo" type="file" accept="image/*"></label><button id="removePhoto" type="button" class="link">사진 제거</button></div>
+<label class="field">사용자 ID<input value="@haru" readonly aria-describedby="idHelp"></label><p id="idHelp" class="hint">가입 때 정한 ID는 공개 프로필 주소에 사용해요.</p>
+<label class="field">닉네임<input name="nickname" required maxlength="32"></label><label class="field">소개<textarea name="bio" maxlength="280"></textarea></label><label class="field">선호 장르<input name="genres" placeholder="예. 소설, 에세이" maxlength="100"></label>
+<div class="row"><div><b>대표 도서</b><p class="hint" id="selection"></p></div><button id="pickBooks" type="button">도서 고르기</button></div>
+<div class="end"><button class="primary">저장</button></div></form></section>
+<section id="public" hidden><button class="back" data-view="mine">‹ 내 정보</button><h1>공개 프로필</h1>
+<div class="card"><div class="person"><span class="avatar" id="publicAvatar"></span><div><b id="publicName"></b><p class="hint">@haru</p></div></div><p id="publicBio" class="bio"></p><p id="publicGenres" class="genres"></p></div>
+<div class="card" id="featured" hidden><h2>대표 도서</h2><ul class="books" id="featuredList"></ul></div>
+<div class="card"><h2>올해 공개 기록</h2><p>독서 시간 62시간 · 독서일 96일 · 완독 8권</p></div></section>
+<section id="settings" hidden><button class="back" data-view="mine">‹ 내 정보</button><h1>환경설정</h1>
+<h2 class="sectionLabel">공개 범위·관리</h2><div class="card rows"><button data-view="privacy">공개 범위 <span>〉</span></button><button data-view="hiddenActivity">숨긴 활동 <span>〉</span></button><button data-view="blockedUser">차단한 사용자 <span>〉</span></button></div>
+<h2 class="sectionLabel">알림</h2><div class="card rows"><button data-view="alerts">알림 설정 <span>〉</span></button></div>
+<h2 class="sectionLabel">계정</h2><div class="card rows"><button data-view="account">계정 관리 <span>〉</span></button></div></section>
+<section id="privacy" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>공개 범위</h1>
+<div class="card"><h2>프로필</h2><p>입력한 사진·소개·선호 장르와 선택한 대표 도서는 공개 프로필에 표시돼요.</p><button class="link" id="privacyEdit">프로필 편집 〉</button></div>
+<div class="card"><h2>책</h2><p>책을 비공개로 바꾸면 연결된 활동도 다른 사람에게 보이지 않아요.</p><a class="link" href="../ux01-shelf/prototype.html#book-privacy">내 서재에서 책 공개 범위 변경 〉</a></div>
+<div class="card"><h2>독서 활동</h2><p>독서 활동마다 전체 공개, 친구 공개, 나만 보기 중 고를 수 있어요.</p><a class="link" href="../ux02-reading/prototype.html#reading-history">독서 이력에서 기록 편집 〉</a></div></section>
+<section id="hiddenActivity" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>숨긴 활동</h1><p id="hideNotice" class="notice" role="status" hidden></p><div class="card" id="hiddenList"></div></section>
+<section id="blockedUser" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>차단한 사용자</h1><p id="blockNotice" class="notice" role="status" hidden></p><div class="card" id="blockedList"></div></section>
+<section id="alerts" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>알림 설정</h1><p>서비스 안에서 받을 소셜 알림을 선택해요.</p>
+<div class="card" id="alertList"></div></section>
+<section id="account" hidden><button class="back" data-view="settings">‹ 환경설정</button><h1>계정 관리</h1><div class="card"><h2>사용자 ID</h2><p>@haru</p><p class="hint">계정 관리의 세부 화면은 UX08에서 다뤄요.</p></div></section>
+<p class="footer">예시 데이터를 사용하는 화면 검토용 사이트</p>
+</main>
+<dialog id="bookDialog" aria-labelledby="bookHeading"><h2 id="bookHeading">대표 도서 고르기</h2><p>내 서재의 공개 책 중 최대 3권을 선택해요.</p><form id="bookForm"><div id="choices"></div><p id="count" class="hint" role="status"></p><div class="end"><button type="button" data-close="bookDialog">취소</button><button class="primary">선택 완료</button></div></form></dialog>
+<dialog id="leaveDialog" aria-labelledby="leaveHeading"><h2 id="leaveHeading">저장하지 않고 나갈까요?</h2><p>아직 저장하지 않은 변경 내용은 사라져요.</p><div class="end"><button data-close="leaveDialog">계속 편집</button><button class="primary" id="discard">저장하지 않고 나가기</button></div></dialog>
+<dialog id="shareDialog" aria-labelledby="shareHeading"><h2 id="shareHeading">프로필 링크 공유</h2><label class="field">공개 프로필 링크 예시<input id="shareUrl" readonly></label><p id="copyStatus" class="hint" role="status"></p><div class="end"><button data-close="shareDialog">닫기</button><button class="primary" id="copy">링크 복사</button></div></dialog>
+<script>
+const get = id => document.getElementById(id)
+const form = get('profileForm')
+const fields = form.elements
+const books = ['데미안', '모순', '파친코 1', '아몬드']
+const key = 'ilgoitda-ux07-example'
+const initial = {nickname:'하루', bio:'소설과 에세이를 읽어요.', genres:'소설, 에세이', books:[], alerts:{팔로우:true, '친구 성립':true, 박수:true}, hidden:true, blocked:true}
+let saved = structuredClone(initial)
+try { saved = {...saved, ...JSON.parse(sessionStorage.getItem(key) || '{}')} } catch {}
+let photo = '', pendingPhoto = '', draftBooks = [], removedPhoto = false
+function persist() {
+  try { sessionStorage.setItem(key, JSON.stringify(saved)) } catch {}
+}
+function show(id) {
+  for (const pane of document.querySelectorAll('main > section')) pane.hidden = pane.id !== id
+  const title = get(id).querySelector('h1')
+  title.tabIndex = -1
+  title.focus({preventScroll:true})
+  scrollTo(0,0)
+}
+function avatar(id,url,name) {
+  const el = get(id)
+  if (!url) { el.textContent = Array.from(name || '하루')[0]; return }
+  const img = document.createElement('img')
+  img.src = url
+  img.alt = '프로필 사진'
+  el.replaceChildren(img)
+}
+function refreshProfile() {
+  for (const prefix of ['mine','public']) {
+    get(prefix+'Name').textContent = saved.nickname
+    avatar(prefix+'Avatar',photo,saved.nickname)
+    for (const [suffix,value] of [['Bio',saved.bio],['Genres',saved.genres]]) {
+      const field = get(prefix+suffix)
+      field.textContent = value
+      field.hidden = !value
+    }
+  }
+  const list = get('featuredList')
+  list.replaceChildren(...saved.books.map(title=>{
+    const li = document.createElement('li'); li.textContent = title; return li
+  }))
+  get('featured').hidden = !saved.books.length
+}
+function updateSelection() {
+  get('selection').textContent = draftBooks.length ? draftBooks.join(' · ') : '선택한 도서 없음'
+}
+function editProfile() {
+  get('saved').hidden = true
+  fields.nickname.value = saved.nickname
+  fields.bio.value = saved.bio
+  fields.genres.value = saved.genres
+  fields.photo.value = ''
+  draftBooks = [...saved.books]
+  removedPhoto = false
+  if (pendingPhoto) URL.revokeObjectURL(pendingPhoto)
+  pendingPhoto = ''
+  avatar('editAvatar',photo,saved.nickname)
+  updateSelection()
+  show('editor')
+}
+function changed() {
+  return fields.nickname.value.trim() !== saved.nickname ||
+    fields.bio.value.trim() !== saved.bio || fields.genres.value.trim() !== saved.genres ||
+    JSON.stringify(draftBooks) !== JSON.stringify(saved.books) || !!pendingPhoto || (!!photo && removedPhoto)
+}
+function leave() {
+  if (pendingPhoto) URL.revokeObjectURL(pendingPhoto)
+  pendingPhoto = ''
+  get('saved').hidden = true
+  show('mine')
+}
+get('edit').onclick = editProfile
+get('privacyEdit').onclick = editProfile
+get('backEdit').onclick = () => changed() ? get('leaveDialog').showModal() : leave()
+get('discard').onclick = () => { get('leaveDialog').close(); leave() }
+fields.photo.onchange = () => {
+  if(pendingPhoto) URL.revokeObjectURL(pendingPhoto)
+  const file = fields.photo.files[0]
+  pendingPhoto = file ? URL.createObjectURL(file) : ''
+  if(file) removedPhoto = false
+  avatar('editAvatar',pendingPhoto || (removedPhoto?'':photo),fields.nickname.value.trim())
+}
+get('removePhoto').onclick = () => {
+  if(pendingPhoto) URL.revokeObjectURL(pendingPhoto)
+  pendingPhoto = ''
+  removedPhoto = true
+  fields.photo.value = ''
+  avatar('editAvatar','',fields.nickname.value.trim())
+}
+form.onsubmit = event => {
+  event.preventDefault()
+  const nickname = fields.nickname.value.trim()
+  if(!nickname){fields.nickname.focus();return}
+  saved.nickname = nickname
+  saved.bio = fields.bio.value.trim()
+  saved.genres = fields.genres.value.trim()
+  saved.books = [...draftBooks]
+  if(removedPhoto||pendingPhoto){
+    if(photo) URL.revokeObjectURL(photo)
+    photo = pendingPhoto
+    pendingPhoto = ''
+  }
+  persist()
+  refreshProfile()
+  show('mine')
+  get('saved').hidden = false
+  get('saved').textContent = '프로필을 저장했어요.'
+}
+get('pickBooks').onclick = () => {
+  const choices = get('choices')
+  choices.replaceChildren(...books.map(title=>{
+    const row = document.createElement('label'), input = document.createElement('input')
+    row.className='choice';input.type='checkbox';input.value=title;input.checked=draftBooks.includes(title)
+    row.append(input,title)
+    return row
+  }))
+  get('count').textContent = draftBooks.length + ' / 3권'
+  get('bookDialog').showModal()
+}
+get('choices').onchange = event => {
+  const count = get('choices').querySelectorAll(':checked').length
+  if(count > 3){event.target.checked=false;get('count').textContent='최대 3권까지 선택할 수 있어요.'}
+  else get('count').textContent=count+' / 3권'
+}
+get('bookForm').onsubmit = event => {
+  event.preventDefault()
+  draftBooks = Array.from(get('choices').querySelectorAll(':checked'), input=>input.value)
+  updateSelection()
+  get('bookDialog').close()
+}
+function banner(id,text){
+  const banner=get(id);banner.textContent=text;banner.hidden=!text
+}
+function management(block,undo=false) {
+  const key = block?'blocked':'hidden', list=get(block?'blockedList':'hiddenList')
+  list.replaceChildren()
+  if(saved[key]){
+    const row=document.createElement('div'),label=document.createElement('span'),button=document.createElement('button')
+    row.className='row';label.textContent=block?'서연 · @seoyeon':'준호의 독서 활동 · 데미안'
+    button.textContent=block?'차단 해제':'숨김 해제'
+    button.onclick=()=>{
+      saved[key]=false;persist();management(block,!block)
+      banner(block?'blockNotice':'hideNotice',block?'차단을 해제했어요. 이전 팔로우 관계는 복구되지 않아요.':'숨김을 해제했어요.')
+    }
+    row.append(label,button); list.append(row)
+  }else{
+    const p=document.createElement('p');p.textContent=block?'차단한 사용자가 없어요.':'숨긴 활동이 없어요.';list.append(p)
+    if(undo){const b=document.createElement('button');b.textContent='되돌리기'
+      b.onclick=()=>{saved.hidden=true;persist();management(false);banner('hideNotice','다시 숨겼어요.')}
+      list.append(b)}
+  }
+}
+for (const type of Object.keys(initial.alerts)){
+  const row=document.createElement('label'),input=document.createElement('input')
+  row.className='alert';input.type='checkbox';input.setAttribute('role','switch');input.checked=saved.alerts[type]
+  input.onchange=()=>{saved.alerts[type]=input.checked;persist()}
+  row.append(type,input);get('alertList').append(row)
+}
+get('share').onclick=()=>{
+  const url=new URL(location.href)
+  url.hash='public'
+  get('shareUrl').value=url.href
+  get('copyStatus').textContent=''
+  get('shareDialog').showModal()
+}
+get('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(get('shareUrl').value);get('copyStatus').textContent='링크를 복사했어요.'}
+  catch{get('shareUrl').select();get('copyStatus').textContent='선택한 주소를 복사해 주세요.'}
+}
+for(const button of document.querySelectorAll('[data-view]')) button.onclick=()=>show(button.dataset.view)
+for(const button of document.querySelectorAll('[data-close]')) button.onclick=()=>get(button.dataset.close).close()
+refreshProfile()
+management(false)
+management(true)
+show(location.hash==='#public'?'public':'mine')
+</script></html>

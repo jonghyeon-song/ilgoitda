@@ -11,6 +11,7 @@
 | UX04 | [소셜 피드와 교류](ux04-feed/README.md) | 인터뷰 확정 | [HTML](ux04-feed/prototype.html) |
 | UX05 | [개인 독서 통계](ux05-stats/README.md) | 인터뷰 확정 | [HTML](ux05-stats/prototype.html) |
 | UX06 | [로그인·회원가입·온보딩](ux06-onboarding/README.md) | 인터뷰 확정 | [HTML](ux06-onboarding/prototype.html) |
+| UX07 | [내 정보·프로필 편집·환경설정](ux07-profile/README.md) | 인터뷰 확정 | [HTML](ux07-profile/prototype.html) |
 
 UX05의 [통계와 습관 요구사항](../product/requirements.md#6-통계와-습관)과 [공개 프로필 설계](ux04-feed/README.md)를 함께 참고한다.
 
