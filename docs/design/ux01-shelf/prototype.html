@@ -380,5 +380,6 @@ if(library[current])detailControls()
 if([11,54,55].includes(current))manageControls()
 scrollTo(0,0)
 }
-document.onkeydown=e=>{if(e.target===document.body&&['ArrowRight','ArrowLeft'].includes(e.key))step(e.key==='ArrowRight'?1:-1)};render()
+document.onkeydown=e=>{if(e.target===document.body&&['ArrowRight','ArrowLeft'].includes(e.key))step(e.key==='ArrowRight'?1:-1)};
+if(location.hash==="#book-search")ask(questions.findIndex(item=>item[0]==="책 추가"));else render()
 </script>

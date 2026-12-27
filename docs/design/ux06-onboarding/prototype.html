@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>읽고잇다 · 로그인과 온보딩</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f6f0e6;color:#483328;font:16px/1.55 system-ui,sans-serif}header{max-width:1040px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px;border-bottom:1px solid #e4d7c3}header img{width:132px}header label{font-size:13px}header select{margin-left:6px;padding:7px;border-radius:9px;border:1px solid #d0c0a8;background:#fffdf9;color:inherit;font:inherit;max-width:46vw}main{max-width:520px;margin:54px auto;padding:0 16px}.card{padding:34px;background:#fffdf9;border:1px solid #e0d0bc;border-radius:24px;box-shadow:0 12px 42px #5137210b}h1{font:700 30px/1.28 Batang,'AppleMyungjo',serif;letter-spacing:-.035em;margin:0 0 12px}p{margin:0 0 17px;color:#725943}button,a.action{width:100%;display:block;text-align:center;padding:12px 14px;border:1px solid transparent;border-radius:12px;background:#315c4d;color:#fff;font:600 15px/1.5 system-ui;cursor:pointer;text-decoration:none;margin-top:10px}button.secondary{background:#f1e8db;color:#67472f}button.link{background:none;color:#67472f;text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #54826b;outline-offset:2px}.login{min-height:350px;display:flex;flex-direction:column;justify-content:center;text-align:center}.login button{margin-top:14px}.notice{margin:8px 0;padding:12px;background:#f7ebdb;border-radius:12px;color:#6f462e;font-size:14px}.field{display:block;margin-top:18px;font-weight:650;font-size:14px}.field span{display:block;margin-bottom:5px}input:not([type=checkbox]),textarea{width:100%;padding:10px 12px;border:1px solid #cfbea6;border-radius:9px;background:#fffdf9;color:#422f23;font:inherit}input[aria-invalid=true]{border-color:#a24b38}.help{font-size:13px;color:#755b44;margin:5px 0 0}.feedback{min-height:23px;margin:3px 0 0;color:#2c654e;font-size:13px}.feedback.error{color:#963f2e}.reading{padding:18px;margin:12px 0;background:#f7f1e6;border:1px solid #e8dac6;border-radius:14px}.reading p{margin:5px 0 0}.check{display:flex;gap:6px;align-items:start;margin:18px 0;color:#6b5543;font-size:13px}footer{color:#725a44;font-size:12px;margin:14px 2px}.avatar{width:48px;height:48px;object-fit:cover;border-radius:50%;background:#e3dace}dialog{max-width:min(420px,92vw);width:100%;border:1px solid #d4c3aa;border-radius:20px;padding:24px;background:#fffdf9;color:inherit}dialog::backdrop{background:#32271b80}dialog h2{margin:0 0 8px;font-size:22px}@media(max-width:560px){header{padding:14px}header img{width:108px}main{margin:26px auto} .card{padding:24px}.login{min-height:300px}h1{font-size:26px}}
+</style><header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTkiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxNTkgMzciIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i7J296rOg7J6H64ukIj4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNyIgaGVpZ2h0PSIzNyIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHBhdGggZD0iTTUgMTVRMjEgMTMgMzIgMjdRNDMgMTMgNTkgMTVWNDRRNDMgNDMgMzIgNTNRMjEgNDMgNSA0NFoiIGZpbGw9IiM3MDRiMzIiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDhDMzkgOCA0OCAyMyA0NSAzOFEzNyA0MyAzMiA1M1oiIGZpbGw9IiNiNDhlNjMiLz4KPHBhdGggZD0iTTMyIDUzQzMyIDM5IDMyIDIwIDE5IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmRmOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjQ1IiB5PSIxIiB3aWR0aD0iMTE0IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMTUzIDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MDRiMzIiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSgtMyAxOCAyNCkiIGQ9Ik0xMiA2QzEgNSAxIDE5IDExIDE5QzIyIDE5IDIxIDUgMTIgNlpNMjcgM1EyNiAxMyAyNyAyMU01IDI2UTExIDI1IDE2IDI2TDE2IDMyUTEwIDMyIDUgMzJMNSAzOVExMSA0MCAxNyAzOU0yMiAyNlEyNyAyNSAzMiAyNlEzMiAzMiAzMSAzOSIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOSAxKSByb3RhdGUoMiAxNiAyMCkiIGQ9Ik0zIDhRMTQgNiAyNyA3UTI4IDE1IDI2IDIzTTE1IDIwUTE0IDI2IDE1IDMzTTEgMzRRMTUgMzUgMzEgMzMiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMCkgcm90YXRlKC0zIDE1IDI0KSIgZD0iTTEwIDZDMCA2IDAgMjAgMTAgMjBDMjEgMjAgMjEgNiAxMCA2Wk0yNiAzUTI1IDEzIDI2IDIyTTE2IDI2UTE0IDM0IDMgNDBNMTUgMzBRMjAgMzcgMjkgNDAiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE2IDEpIiBkPSJNMTggOFExMCA3IDMgOVEyIDIxIDMgMzJRMTIgMzQgMjAgMzBNMjYgNFEyNSAyMCAyNiAzOU0yNiAyMFEzMCAxOSAzNSAxOSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="읽고잇다"><label>시안 선택<select id="scenario"><option value="new">신규 가입</option><option value="existing">기존 회원</option><option value="fail">연결 실패</option><option value="link">활동 링크 · 열람 가능</option><option value="gone">활동 링크 · 삭제됨</option><option value="private">활동 링크 · 권한 없음</option><option value="expired">프로필 저장 · 로그인 만료</option></select></label></header>
+<main>
+<section id="login" class="card login" hidden><h1>읽고잇다 시작하기</h1><p>읽은 책과 독서 기록을 한곳에.</p><p id="loginError" class="notice" role="status" hidden>Google에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.</p><button id="start">Google로 시작하기</button></section>
+<section id="profile" class="card" hidden><h1>프로필 만들기</h1><form id="form"><label class="field"><span>사용자 ID</span><input name="id" placeholder="예. haru" required autocomplete="off" aria-describedby="idHelp feedback"></label><p class="help" id="idHelp">공개 프로필 링크에 쓰이는 고유 ID예요.</p><p class="feedback" id="feedback" aria-live="polite"></p><label class="field"><span>닉네임</span><input name="nick" placeholder="예. 하루" required autocomplete="off"></label><p class="help">서비스에 표시되는 이름이에요.</p><label class="check"><input type="checkbox" id="collision">저장 직전 ID가 중복되는 상황 체험</label><button>계속하기</button><button class="link" id="pause" type="button">작성 중 나가기 체험</button></form></section>
+<section id="paused" class="card" hidden><h1>가입 이어가기</h1><p>같은 탭에서 프로필 작성을 이어갈 수 있어요.</p><button id="resume">프로필 만들기로 돌아가기</button></section>
+<section id="expired" class="card" hidden><h1>다시 로그인해 주세요</h1><p>로그인 시간이 만료됐어요.</p><button id="reauth">Google로 다시 로그인</button></section>
+<section id="home" class="card" hidden><h1>홈</h1><div id="emptyShelf" class="reading"><b>내 서재에 첫 책을 담아보세요.</b><p>책을 담으면 독서 기록을 시작할 수 있어요.</p><a class="action" href="../ux01-shelf/prototype.html#book-search">책 담기</a></div><div id="returning" class="reading" hidden><b>이어 읽기</b><p>파친코 1 · 86쪽까지 읽었어요.</p></div><button class="secondary" id="mine">내 정보</button></section>
+<section id="activity" class="card" hidden><h1>민지의 독서 활동</h1><div class="reading"><b>데미안</b><p>오늘 18분 읽었어요.</p></div><button class="secondary toHome">홈으로 가기</button></section>
+<section id="unavailable" class="card" hidden><h1>이 활동을 볼 수 없어요</h1><p>활동이 삭제됐거나 볼 수 있는 범위가 바뀌었어요.</p><button class="toHome">홈으로 가기</button></section>
+<section id="info" class="card" hidden><button class="link toHome">홈으로</button><h1>내 정보</h1><div class="reading"><img class="avatar" id="avatar" alt="프로필 사진" hidden><b id="displayName">하루</b><p id="displayId">@haru</p><p id="displayBio"></p><p id="displayGenres"></p></div><button id="edit">프로필 편집</button></section>
+<section id="editProfile" class="card" hidden><h1>프로필 편집</h1><form id="details"><label class="field"><span>사진</span><input type="file" name="photo" accept="image/*"></label><label class="field"><span>소개</span><textarea name="bio" rows="3"></textarea></label><label class="field"><span>선호 장르</span><input name="genres" placeholder="예. 소설, 에세이"></label><button>저장</button><button type="button" class="secondary" id="editCancel">취소</button></form></section>
+<footer>UX06 검토용 시안 · 예시 계정만 사용해요.</footer></main>
+<dialog id="google" aria-labelledby="googleTitle"><h2 id="googleTitle">Google 로그인 체험</h2><p>예시 계정으로 로그인 결과를 확인해요.</p><button id="same">예시 계정으로 계속</button><button class="secondary" id="other" hidden>다른 예시 계정으로 계속</button><button class="link" id="cancel">취소</button></dialog>
+<script>
+const get = id => document.getElementById(id)
+const form = get('form')
+const fields = form.elements
+const draftKey = 'ilgoitda-ux06-profile-draft'
+const dialog = get('google')
+const scenario = get('scenario')
+let account = '', screen = 'login', failureShown = false, expiryShown = false
+let nickname = '하루', publicId = 'haru', hasBooks = false
+let bio = '', genres = '', photoUrl = '', checkTimer
+function show(id) {
+  screen = id
+  for (const section of document.querySelectorAll('main > section')) section.hidden = section.id !== id
+  const title = get(id).querySelector('h1')
+  title.tabIndex = -1
+  title.focus({preventScroll:true})
+}
+function saveDraft() {
+  if (!account) return
+  sessionStorage.setItem(draftKey, JSON.stringify({account, id:fields.id.value, nick:fields.nick.value}))
+}
+function restoreDraft() {
+  const draft = JSON.parse(sessionStorage.getItem(draftKey) || 'null')
+  if (draft && draft.account !== account) sessionStorage.removeItem(draftKey)
+  const match = draft?.account === account
+  fields.id.value = match ? draft.id : ''
+  fields.nick.value = match ? draft.nick : ''
+  get('collision').checked = false
+  get('feedback').textContent = ''
+  fields.id.removeAttribute('aria-invalid')
+  if (fields.id.value) checkId(false)
+}
+function checkId(saving) {
+  const id = fields.id.value.trim().toLowerCase()
+  const taken = id === 'reader' || (saving && get('collision').checked && id === 'haru')
+  const feedback = get('feedback')
+  if (taken) feedback.textContent = '이미 사용 중인 ID예요. 다른 ID를 입력해 주세요.'
+  else feedback.textContent = id ? '사용 가능한 ID예요.' : '사용자 ID를 입력해 주세요.'
+  feedback.classList.toggle('error', taken || !id)
+  fields.id.setAttribute('aria-invalid', String(taken || !id))
+  return Boolean(id && !taken)
+}
+function home() {
+  get('emptyShelf').hidden = hasBooks
+  get('returning').hidden = !hasBooks
+  show('home')
+}
+function openGoogle() {
+  get('other').hidden = screen !== 'expired'
+  get('same').textContent = screen === 'expired' ? '같은 예시 계정으로 계속' : '예시 계정으로 계속'
+  dialog.showModal()
+}
+function authenticate(chosenAccount) {
+  dialog.close()
+  if (screen === 'expired') {
+    account = chosenAccount
+    restoreDraft()
+    show('profile')
+    return
+  }
+  if (scenario.value === 'fail' && !failureShown) {
+    failureShown = true
+    get('loginError').hidden = false
+    return
+  }
+  account = chosenAccount
+  if (['existing','link','gone','private'].includes(scenario.value)) {
+    hasBooks = true
+    if (scenario.value === 'link') show('activity')
+    else if (scenario.value === 'gone' || scenario.value === 'private') show('unavailable')
+    else home()
+    return
+  }
+  restoreDraft()
+  show('profile')
+}
+function cancelLogin() {
+  get('loginError').hidden = true
+  dialog.close()
+}
+get('start').onclick = openGoogle
+get('reauth').onclick = openGoogle
+get('same').onclick = () => authenticate(account || 'google-demo-one')
+get('other').onclick = () => authenticate(account === 'google-demo-two' ? 'google-demo-one' : 'google-demo-two')
+get('cancel').onclick = cancelLogin
+dialog.oncancel = event => {event.preventDefault(); cancelLogin()}
+fields.id.oninput = () => {
+  saveDraft()
+  clearTimeout(checkTimer)
+  fields.id.removeAttribute('aria-invalid')
+  get('feedback').textContent = ''
+  checkTimer = setTimeout(() => checkId(false), 320)
+}
+fields.nick.oninput = saveDraft
+get('pause').onclick = () => {saveDraft(); show('paused')}
+get('resume').onclick = () => {restoreDraft(); show('profile')}
+form.onsubmit = event => {
+  event.preventDefault()
+  clearTimeout(checkTimer)
+  saveDraft()
+  if (scenario.value === 'expired' && !expiryShown) {
+    expiryShown = true
+    show('expired')
+    return
+  }
+  if (!checkId(true) || !fields.nick.value.trim()) {
+    if (fields.id.getAttribute('aria-invalid') === 'true') fields.id.focus()
+    else fields.nick.focus()
+    return
+  }
+  nickname = fields.nick.value.trim()
+  publicId = fields.id.value.trim()
+  sessionStorage.removeItem(draftKey)
+  home()
+}
+for (const button of document.querySelectorAll('.toHome')) button.onclick = home
+function info() {
+  get('avatar').hidden = !photoUrl
+  if (photoUrl) get('avatar').src = photoUrl
+  get('displayName').textContent = nickname
+  get('displayId').textContent = '@' + publicId
+  get('displayBio').textContent = bio
+  get('displayGenres').textContent = genres
+  show('info')
+}
+get('mine').onclick = info
+get('edit').onclick = () => show('editProfile')
+get('editCancel').onclick = info
+get('details').onsubmit = event => {
+  event.preventDefault()
+  const inputs = event.currentTarget.elements
+  bio = inputs.bio.value.trim()
+  genres = inputs.genres.value.trim()
+  const file = inputs.photo.files[0]
+  if (file) {
+    if (photoUrl) URL.revokeObjectURL(photoUrl)
+    photoUrl = URL.createObjectURL(file)
+  }
+  info()
+}
+scenario.onchange = () => {
+  clearTimeout(checkTimer)
+  failureShown = false
+  expiryShown = false
+  hasBooks = false
+  account = ''
+  sessionStorage.removeItem(draftKey)
+  get('loginError').hidden = true
+  show('login')
+}
+show('login')
+</script></html>
