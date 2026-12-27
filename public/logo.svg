@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="159" height="37" viewBox="0 0 159 37" role="img" aria-label="읽고잇다">
+<svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 64 64">
+<path d="M5 15Q21 13 32 27Q43 13 59 15V44Q43 43 32 53Q21 43 5 44Z" fill="#704b32"/>
+<path d="M32 53C32 39 32 20 19 8C39 8 48 23 45 38Q37 43 32 53Z" fill="#b48e63"/>
+<path d="M32 53C32 39 32 20 19 8" fill="none" stroke="#fffdf8" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" x="45" y="1" width="114" height="36" viewBox="0 0 153 48" fill="none" stroke="#704b32" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path transform="rotate(-3 18 24)" d="M12 6C1 5 1 19 11 19C22 19 21 5 12 6ZM27 3Q26 13 27 21M5 26Q11 25 16 26L16 32Q10 32 5 32L5 39Q11 40 17 39M22 26Q27 25 32 26Q32 32 31 39"/>
+<path transform="translate(39 1) rotate(2 16 20)" d="M3 8Q14 6 27 7Q28 15 26 23M15 20Q14 26 15 33M1 34Q15 35 31 33"/>
+<path transform="translate(78 0) rotate(-3 15 24)" d="M10 6C0 6 0 20 10 20C21 20 21 6 10 6ZM26 3Q25 13 26 22M16 26Q14 34 3 40M15 30Q20 37 29 40"/>
+<path transform="translate(116 1)" d="M18 8Q10 7 3 9Q2 21 3 32Q12 34 20 30M26 4Q25 20 26 39M26 20Q30 19 35 19"/>
+</svg>
+</svg>
