@@ -32,6 +32,7 @@
 - [제품 요구사항](docs/product/requirements.md) — 1~8차 결정, 사용자 흐름과 공개 범위
 - [MVP 범위](docs/product/mvp-scope.md) — 9차 결정, 출시 단계와 인수 시나리오
 - [8주 개발 계획](docs/development/roadmap.md) — 주차별 완료 기준과 사용자 검증
+- [MVP 기술 스택 결정](docs/development/tech-stack.md) — 채택 근거와 첫 검증 범위
 - [AI 협업 절차](docs/development/ai-workflow.md) — 역할, Issue·PR, 검증 기록
 
 ## 개발 목표
