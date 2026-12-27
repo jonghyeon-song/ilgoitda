@@ -7,7 +7,7 @@
 | UX00 | [홈과 브랜드](ux00-home/README.md) | 시안 완료 | [HTML](ux00-home/prototype.html) |
 | UX01 | [내 서재와 도서 등록](ux01-shelf/README.md) | 인터뷰 확정 | [HTML](ux01-shelf/prototype.html) |
 | UX02 | [독서 시작과 기록](ux02-reading/README.md) | 인터뷰 확정 | [HTML](ux02-reading/prototype.html) |
-| UX03 | [독서 노트](ux03-notes/README.md) | 인터뷰 확정 | [HTML](ux03-notes/prototype.html) |
+| UX03 | [독서 노트와 외부 공유](ux03-notes/README.md) | 인터뷰 확정 | [HTML](ux03-notes/prototype.html) |
 | UX04 | 소셜 피드와 교류 | 인터뷰 진행 중 | — |
 | UX05 | 독서 통계와 목표 | 제안 | — |
 
