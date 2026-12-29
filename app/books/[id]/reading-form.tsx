@@ -51,7 +51,8 @@ export function ReadingForm({userId,bookId,page,total,request,saved,action}:Prop
   const own=timer?.bookId===bookId?timer:null
   const seconds=elapsed(own,now)
   return <>
-    <section className="card"><h2>독서 타이머</h2>
+    <section className="card" id="reading-timer" tabIndex={-1}><h2>독서 타이머</h2>
+      <p>마지막 위치 · {page} / {total}쪽</p>
       <output className="timer" aria-label="경과 시간">{[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')}</output>
       {ready&&timer&&!own&&<p><a href={'/books/'+timer.bookId}>다른 책의 진행 중인 타이머로 돌아가기 〉</a></p>}
       {own?.started!=null
