@@ -24,3 +24,10 @@ export async function database() {
     },
   })
 }
+
+export function appOrigin() {
+  if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_BRANCH_URL) {
+    return 'https://' + process.env.VERCEL_BRANCH_URL
+  }
+  return process.env.APP_ORIGIN
+}

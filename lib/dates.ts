@@ -1,9 +1,20 @@
 export type Period = 'week' | 'month' | 'year'
 const seoul = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'})
 
+export function todayInSeoul() {
+  const parts = Object.fromEntries(seoul.formatToParts(new Date()).map(part => [part.type, part.value]))
+  return [parts.year, parts.month, parts.day].join('-')
+}
+
+export function isIsoDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000-')) return false
+  const date = new Date(value + 'T00:00:00Z')
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
 export function statsRange(period:Period) {
-  const parts = Object.fromEntries(seoul.formatToParts(new Date()).map(p=>[p.type,p.value]))
-  const y=Number(parts.year), m=Number(parts.month)-1, d=Number(parts.day)
+  const [y, month, d] = todayInSeoul().split('-').map(Number)
+  const m = month - 1
   const today = new Date(Date.UTC(y,m,d))
   let from:Date, to:Date
   if(period==='week'){

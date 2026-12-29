@@ -69,6 +69,7 @@ export function ReadingForm({userId,bookId,page,total,request,saved,action}:Prop
       }}>
         <input type="hidden" name="request" value={own?.request??request}/>
         <input type="hidden" name="elapsed" value={seconds}/>
+        <input type="hidden" name="timer" value={own?'on':''}/>
         <div className="form-grid">
           <label>독서 시간 (분)<input name="minutes" type="number" inputMode="numeric" min={0} max={1440} value={minutes} onChange={e=>setMinutes(e.target.value)} placeholder={own?'비우면 타이머 시간 사용':'예. 20'}/></label>
           <label>읽고 멈춘 쪽<input name="page" type="number" inputMode="numeric" min={page} max={total} value={lastPage} onChange={e=>setLastPage(e.target.value)} placeholder={page+' ~ '+total}/></label>

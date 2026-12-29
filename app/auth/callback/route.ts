@@ -1,9 +1,9 @@
 import {NextResponse} from 'next/server'
-import {config, database} from '@/lib/supabase'
+import {appOrigin, config, database} from '@/lib/supabase'
 
 export async function GET(request: Request) {
   const incoming = new URL(request.url)
-  const origin = process.env.APP_ORIGIN ?? incoming.origin
+  const origin = appOrigin() ?? incoming.origin
   const failure = new URL('/?error=login', origin)
   if(incoming.searchParams.get('error')==='access_denied') return NextResponse.redirect(new URL('/',origin))
   const code = incoming.searchParams.get('code')
