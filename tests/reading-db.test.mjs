@@ -324,3 +324,51 @@ test('feed aggregates only visible records and rechecks access after relationshi
   await assert.rejects(detail(), /permission denied/)
   await assert.rejects(feed(), /permission denied/)
 })
+
+test('account deletion cascades only to the withdrawn account and denies its old claims', async t => {
+  const {db, identity, rows} = await setup(t)
+  const withdrawalMigration = new URL('../supabase/migrations/202612270006_account_withdrawal.sql', import.meta.url)
+  for (const file of [editMigration, feedMigration, viewerMigration, notesMigration, withdrawalMigration]) {
+    await db.exec(await readFile(file, 'utf8'))
+  }
+
+  async function populate(userId, email, handle) {
+    await identity(userId, email)
+    await db.query('select public.create_mvp_profile($1,$1)', [handle])
+    const [{id: book}] = await rows("select public.create_mvp_book('테스트 책','테스트 저자',100) as id")
+    const [{id: record}] = await rows("select public.save_mvp_reading($1,$2,60,10,'',null) as id", [book, request])
+    await db.query('insert into public.reading_notes(book_id,body) values ($1,$2)', [book, handle])
+    await db.query('select public.mvp_set_book_audience($1,true)', [book])
+    await db.query("select public.mvp_set_activity_share($1,$2,'members',true)", [book, record])
+    return {book, record}
+  }
+
+  const removed = await populate(alice, 'alice@example.test', 'haru')
+  const preserved = await populate(bob, 'bob@example.test', 'bora')
+  await db.query("select public.mvp_set_follow('haru',true)")
+  await identity(alice, 'alice@example.test')
+  await db.query("select public.mvp_set_follow('bora',true)")
+  await assert.rejects(db.query('delete from auth.users where id=$1', [bob]), /permission denied/)
+
+  // Simulate the database delete performed by Supabase Auth Admin.
+  await db.exec('reset role')
+  await db.query('delete from auth.users where id=$1', [alice])
+  assert.deepEqual(await rows('select id from auth.users where id in ($1,$2)', [alice,bob]), [{id: bob}])
+  assert.deepEqual(await rows('select email from private.mvp_invites'), [{email: 'bob@example.test'}])
+  assert.deepEqual(await rows('select user_id from public.profiles'), [{user_id: bob}])
+  assert.deepEqual(await rows('select id, current_page from public.books'), [{id: preserved.book, current_page: 10}])
+  assert.deepEqual(await rows('select id from public.reading_records'), [{id: preserved.record}])
+  assert.deepEqual(await rows('select book_id, body from public.reading_notes'), [{book_id: preserved.book, body: 'bora'}])
+  assert.deepEqual(await rows('select record_id from private.mvp_activity_shares'), [{record_id: preserved.record}])
+  assert.deepEqual(await rows('select * from private.mvp_follows'), [])
+  assert.deepEqual(await rows('select book_id from private.mvp_reading_receipts where book_id=$1', [removed.book]), [])
+
+  await identity(alice, 'alice@example.test')
+  assert.deepEqual(await rows('select public.mvp_viewer_context() as viewer'), [{viewer: {allowed: false, profile: null}}])
+  assert.deepEqual(await rows('select * from public.mvp_home_feed()'), [])
+  await assert.rejects(db.query("select public.create_mvp_profile('haru','하루')"), /invite_required/)
+
+  await identity(bob, 'bob@example.test')
+  assert.deepEqual(await rows('select public.mvp_has_access() as allowed'), [{allowed: true}])
+  assert.deepEqual(await rows('select body from public.reading_notes'), [{body: 'bora'}])
+})

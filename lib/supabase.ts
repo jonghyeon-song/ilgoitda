@@ -7,11 +7,12 @@ export function config() {
   return url && key ? {url, key} : null
 }
 
-export async function database() {
+export async function database(cookieName?: string) {
   const settings = config()
   if (!settings) throw new Error('Supabase project is not configured')
   const jar = await cookies()
   return createServerClient(settings.url, settings.key, {
+    cookieOptions: cookieName ? {name: cookieName, httpOnly: true} : undefined,
     cookies: {
       getAll: () => jar.getAll(),
       setAll: (values) => {
