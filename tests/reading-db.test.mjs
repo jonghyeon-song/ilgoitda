@@ -7,6 +7,7 @@ const migration = new URL('../supabase/migrations/202612270001_first_reading.sql
 const editMigration = new URL('../supabase/migrations/202612270002_edit_reading.sql', import.meta.url)
 const feedMigration = new URL('../supabase/migrations/202612270003_follow_feed.sql', import.meta.url)
 const viewerMigration = new URL('../supabase/migrations/202612270004_viewer_context.sql', import.meta.url)
+const notesMigration = new URL('../supabase/migrations/202612270005_private_reading_notes.sql', import.meta.url)
 const alice='00000000-0000-4000-8000-000000000001'
 const bob='00000000-0000-4000-8000-000000000002'
 const guest='00000000-0000-4000-8000-000000000003'
@@ -212,6 +213,7 @@ test('feed aggregates only visible records and rechecks access after relationshi
   const [{day}] = await rows('select read_on::text as day from public.reading_records where id=$1', [shared])
   await db.exec('reset role')
   await db.exec(await readFile(feedMigration, 'utf8'))
+  await db.exec(await readFile(notesMigration, 'utf8'))
 
   const owner = () => identity(alice, 'alice@example.test')
   const reader = () => identity(bob, 'bob@example.test')
@@ -230,6 +232,15 @@ test('feed aggregates only visible records and rechecks access after relationshi
   await audience(true)
   await share(shared, 'members')
   await share(friends, 'friends')
+  const addNote = body => rows('insert into public.reading_notes (book_id, body) values ($1,$2) returning id', [book, body])
+  await assert.rejects(addNote('   '), /check constraint/)
+  const [{id: privateNote}] = await addNote('비공개 노트 원본')
+  const readNote = () => rows('select body from public.reading_notes where book_id=$1 and id=$2', [book, privateNote])
+  const editNote = () => rows("update public.reading_notes set body='수정한 노트' where book_id=$1 and id=$2 returning body", [book, privateNote])
+  const deleteNote = () => rows('delete from public.reading_notes where book_id=$1 and id=$2 returning id', [book, privateNote])
+  assert.deepEqual(await readNote(), [{body: '비공개 노트 원본'}])
+  assert.deepEqual(await editNote(), [{body: '수정한 노트'}])
+  assert.deepEqual(await readNote(), [{body: '수정한 노트'}])
   assert.deepEqual(await totals(), [[900, 25, 25, '친구 공개', 2]])
 
   await reader()
@@ -253,6 +264,19 @@ test('feed aggregates only visible records and rechecks access after relationshi
   await reader()
   assert.deepEqual(await totals(), [[900, 25, 25, '친구 공개', 2]])
   assert.deepEqual((await detail()).map(row => row.record_id), [friends, shared])
+  assert.deepEqual(await rows('select body from public.reading_notes where book_id=$1', [book]), [])
+  assert.deepEqual(await readNote(), [])
+  assert.deepEqual(await editNote(), [])
+  assert.deepEqual(await deleteNote(), [])
+  await assert.rejects(addNote('다른 사람의 책'), /row-level security/)
+  await db.exec('reset role; set role anon')
+  for (const access of [readNote, editNote, deleteNote, () => addNote('로그아웃')]) {
+    await assert.rejects(access(), /permission denied/)
+  }
+  await owner()
+  assert.deepEqual(await readNote(), [{body: '수정한 노트'}])
+  assert.deepEqual(await deleteNote(), [{id: privateNote}])
+  assert.deepEqual(await readNote(), [])
   await owner()
   await follow('bora', false)
   await reader()
