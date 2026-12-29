@@ -49,3 +49,8 @@ label small{display:block;font-weight:400}
   .account span{max-width:70px}
 }
 @media(max-width:380px){.form-grid{grid-template-columns:1fr;gap:0}.account span{display:none}}
+.record-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;padding:0;margin:0}
+.record-time legend{font-size:14px;font-weight:650}
+.record-check{display:flex;align-items:center;gap:8px}
+.record-check input{width:auto;margin:0}
+.record-action{display:inline-block;padding:9px 13px}

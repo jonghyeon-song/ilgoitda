@@ -1,14 +1,16 @@
 'use server'
 
 import {redirect} from 'next/navigation'
-import {database} from '@/lib/supabase'
+import {revalidatePath} from 'next/cache'
+import {appOrigin, database} from '@/lib/supabase'
 import {session} from '@/lib/session'
+import {isIsoDate, todayInSeoul} from '@/lib/dates'
 
 const uuidPattern = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i
 const field = (form: FormData, key: string) => String(form.get(key) ?? '').trim()
 
 export async function googleLogin() {
-  const origin = process.env.APP_ORIGIN
+  const origin = appOrigin()
   if (!origin) redirect('/?error=config')
   const callback = new URL('/auth/callback', origin).href
   const db = await database()
@@ -54,15 +56,57 @@ export async function saveReading(bookId: string, _state: SaveResult, form: Form
   const rawPage = field(form,'page')
   const endPage = rawPage ? Number(rawPage) : null
   const seconds = minutes ? Number(minutes)*60 : Number(elapsed ?? 0)
+  const original = field(form, 'timer') === 'on' ? Number(elapsed) : null
   const note = field(form,'note')
   if (!uuidPattern.test(bookId) || !uuidPattern.test(requestId) || !Number.isInteger(seconds)
     || seconds<0 || seconds>86400 || (endPage!==null && (!Number.isInteger(endPage)||endPage<0||endPage>10000))
-    || (!seconds && endPage===null) || note.length>150) {
+    || (!seconds && endPage===null) || note.length>150
+    || (original !== null && (!Number.isInteger(original) || original < 0 || original > 86400))) {
     return {error:'독서 시간 또는 읽고 멈춘 쪽을 올바르게 입력해 주세요.'}
   }
   const {error} = await db.rpc('save_mvp_reading',{
     p_book_id:bookId,p_request_id:requestId,p_duration_seconds:seconds,p_end_page:endPage,p_note:note,
+    p_original_timer_seconds: original,
   })
+  if (error?.message === 'record_deleted') return {error: '이미 삭제한 기록이에요. 새 기록으로 다시 시작해 주세요.'}
   if (error) return {error:error.code==='22023' ? '현재 진도보다 뒤의 쪽 또는 독서 시간을 입력해 주세요.' : '기록을 저장하지 못했어요. 입력을 확인한 뒤 다시 시도해 주세요.'}
   redirect('/books/'+bookId+'?saved='+requestId)
+}
+
+export async function changeReading(
+  bookId: string, recordId: string, version: number, operation: 'edit' | 'delete',
+  _state: SaveResult, form: FormData,
+): Promise<SaveResult> {
+  const {db} = await session()
+  if (!uuidPattern.test(bookId) || !uuidPattern.test(recordId) || !Number.isInteger(version) || version < 0) {
+    return {error: '기록을 찾을 수 없어요.'}
+  }
+  const target = {p_book_id: bookId, p_record_id: recordId, p_version: version}
+  let result: {error: {code: string, message: string} | null}
+  if (operation === 'edit') {
+    const readOn = field(form, 'date')
+    const time = [field(form, 'hours'), field(form, 'minutes'), field(form, 'seconds')]
+    const [hours, minutes, seconds] = time.map(Number)
+    const duration = hours * 3600 + minutes * 60 + seconds
+    const page = field(form, 'page')
+    const positionOnly = field(form, 'positionOnly') === 'on'
+    const note = field(form, 'note')
+    if (!isIsoDate(readOn) || readOn > todayInSeoul() || time.some(value => !/^\d*$/.test(value))
+      || minutes > 59 || seconds > 59 || duration > 86400 || (page && (!/^\d+$/.test(page) || Number(page) > 10000))
+      || (!page && (!duration || positionOnly)) || note.length > 150) {
+      return {error: '날짜, 독서 시간과 쪽수를 확인해 주세요.'}
+    }
+    result = await db.rpc('edit_mvp_reading', {
+      ...target, p_read_on: readOn, p_duration_seconds: duration,
+      p_end_page: page ? Number(page) : null, p_position_only: positionOnly, p_note: note,
+    })
+  } else {
+    result = await db.rpc('delete_mvp_reading', target)
+  }
+  const {error} = result
+  if (error?.message === 'stale_record') return {error: '이미 수정된 기록이에요. 새로고침한 뒤 다시 시도해 주세요.'}
+  if (error?.code === '22023' || error?.code === '22008') return {error: '날짜, 독서 시간과 쪽수를 확인해 주세요.'}
+  if (error) return {error: '기록을 변경할 수 없어요. 기록이 남아 있는지 확인해 주세요.'}
+  for (const path of ['/', '/books', '/books/'+bookId, '/stats']) revalidatePath(path)
+  redirect('/books/'+bookId+'?record='+ (operation === 'edit' ? 'edited' : 'deleted'))
 }

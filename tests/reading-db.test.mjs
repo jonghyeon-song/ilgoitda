@@ -4,14 +4,16 @@ import {test} from 'node:test'
 import {PGlite} from '@electric-sql/pglite'
 
 const migration = new URL('../supabase/migrations/202612270001_first_reading.sql', import.meta.url)
+const editMigration = new URL('../supabase/migrations/202612270002_edit_reading.sql', import.meta.url)
 const alice='00000000-0000-4000-8000-000000000001'
 const bob='00000000-0000-4000-8000-000000000002'
 const guest='00000000-0000-4000-8000-000000000003'
 const request='10000000-0000-4000-8000-000000000001'
 const nextRequest='10000000-0000-4000-8000-000000000002'
 const finalRequest='10000000-0000-4000-8000-000000000003'
+const correctionRequest='10000000-0000-4000-8000-000000000004'
 
-test('first reading persists, retries once and stays visible only to the owner',async t=>{
+async function setup(t) {
   const db=new PGlite()
   t.after(()=>db.close())
   await db.exec(`
@@ -35,6 +37,11 @@ test('first reading persists, retries once and stays visible only to the owner',
     await db.query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub,email})])
   }
   const rows=async (sql,params=[]) => (await db.query(sql,params)).rows
+  return {db, identity, rows}
+}
+
+test('first reading persists, retries once and stays visible only to the owner',async t=>{
+  const {db, identity, rows} = await setup(t)
 
   await identity(alice,'alice@example.test')
   await db.query("select public.create_mvp_profile('haru','하루')")
@@ -70,4 +77,94 @@ test('first reading persists, retries once and stays visible only to the owner',
   await assert.rejects(db.query("select public.create_mvp_profile('guest','초대 전')"),/invite_required/)
   await db.exec('reset role; set role anon')
   await assert.rejects(db.query('select * from public.reading_records'),/permission denied/)
+})
+
+test('reading edits and deletes replay existing records and keep mutations private', async t => {
+  const {db, identity, rows} = await setup(t)
+  await identity(alice, 'alice@example.test')
+  await db.query("select public.create_mvp_profile('haru','하루')")
+  const [{id: book}] = await rows("select public.create_mvp_book('검증용 책','검증용 저자',100) as id")
+  const save = async (key, seconds, page, raw) => {
+    const args = [book, key, seconds, page, '']
+    const sql = raw === undefined
+      ? 'select public.save_mvp_reading($1,$2,$3,$4,$5) as id'
+      : 'select public.save_mvp_reading($1,$2,$3,$4,$5,$6) as id'
+    if (raw !== undefined) args.push(raw)
+    return (await rows(sql, args))[0].id
+  }
+  const first = await save(request, 600, 30)
+  const timeOnly = await save(nextRequest, 60, null)
+
+  await db.exec('reset role')
+  await db.exec(await readFile(editMigration, 'utf8'))
+  await identity(alice, 'alice@example.test')
+  const edit = (id, version, date, seconds, page, fix = false, bookId = book) =>
+    db.query('select public.edit_mvp_reading($1,$2,$3,$4,$5,$6,$7,$8)',
+      [bookId, id, version, date, seconds, page, fix, ''])
+  const remove = (id, version, bookId = book) =>
+    db.query('select public.delete_mvp_reading($1,$2,$3)', [bookId, id, version])
+  const [{day, earlier, future}] = await rows(`
+    select (now() at time zone 'Asia/Seoul')::date::text as day,
+      ((now() at time zone 'Asia/Seoul')::date - 1)::text as earlier,
+      ((now() at time zone 'Asia/Seoul')::date + 1)::text as future
+  `)
+  const progress = async () => (await rows('select current_page from public.books where id=$1', [book]))[0].current_page
+  const stats = async (from, to = from) => (await rows('select * from public.mvp_reading_stats($1,$2)', [from, to]))
+    .map(row => [row.seconds, row.pages, row.completed].map(Number))
+
+  assert.equal(await save(request, 600, 30), first)
+  const last = await save(finalRequest, 480, 100, 501)
+  await assert.rejects(edit(last, 0, future, 120, 100), /invalid_reading/)
+  await assert.rejects(edit(last, 0, day, 120, 101), /invalid_reading/)
+  assert.deepEqual(await stats(day), [[1140, 100, 1]])
+  await edit(first, 0, earlier, 300, 10, true)
+  assert.deepEqual(await stats(earlier, day), [[300, 0, 0], [540, 90, 1]])
+  assert.equal(await progress(), 100)
+  assert.deepEqual(await rows('select reported_page, end_page, original_timer_seconds from public.reading_records where id=$1', [timeOnly]),
+    [{reported_page: null, end_page: 10, original_timer_seconds: null}])
+  assert.equal(await save(request, 600, 30), first)
+  await assert.rejects(edit(first, 0, day, 99, 20), /stale_record/)
+  await assert.rejects(remove(first, 0), /stale_record/)
+
+  await edit(last, 0, day, 0, 100, true)
+  assert.deepEqual(await rows('select original_timer_seconds from public.reading_records where id=$1', [last]),
+    [{original_timer_seconds: 501}])
+  assert.deepEqual(await stats(day), [[60, 0, 1]])
+  await remove(timeOnly, 0)
+  assert.deepEqual(await stats(day), [[0, 0, 1]])
+  const correction = await save(correctionRequest, 30, null)
+  await edit(correction, 0, day, 0, 60, true)
+  assert.equal(await progress(), 60)
+  assert.deepEqual(await stats(day), [])
+  await remove(correction, 1)
+  assert.equal(await progress(), 100)
+  assert.deepEqual(await stats(day), [[0, 0, 1]])
+  await edit(last, 1, day, 60, 80)
+  assert.deepEqual(await stats(day), [[60, 70, 0]])
+  assert.equal(await progress(), 80)
+
+  await identity(bob, 'bob@example.test')
+  await db.query("select public.create_mvp_profile('bora','보라')")
+  const [{id: bobBook}] = await rows("select public.create_mvp_book('다른 책','검증용 저자',100) as id")
+  await assert.rejects(edit(last, 2, day, 60, 22), /record_not_found/)
+  await assert.rejects(remove(last, 2), /record_not_found/)
+  await assert.rejects(edit(last, 2, day, 60, 22, false, bobBook), /record_not_found/)
+  await assert.rejects(remove(last, 2, bobBook), /record_not_found/)
+  await assert.rejects(db.query('delete from public.reading_records where id=$1', [last]), /permission denied/)
+  await assert.rejects(db.query('update public.reading_records set duration_seconds=0 where id=$1', [last]), /permission denied/)
+  await identity(guest, 'guest@example.test')
+  await assert.rejects(edit(last, 2, day, 60, 22), /invite_required/)
+  await assert.rejects(remove(last, 2), /invite_required/)
+  await db.exec('reset role; set role anon')
+  await assert.rejects(edit(last, 2, day, 60, 22), /permission denied/)
+  await assert.rejects(remove(last, 2), /permission denied/)
+
+  await identity(alice, 'alice@example.test')
+  assert.deepEqual(await stats(day), [[60, 70, 0]])
+  await remove(first, 1)
+  assert.deepEqual(await stats(earlier, day), [[60, 80, 0]])
+  await assert.rejects(save(request, 600, 30), /record_deleted/)
+  await remove(last, 2)
+  assert.equal(await progress(), 0)
+  assert.deepEqual(await stats(earlier, day), [])
 })
