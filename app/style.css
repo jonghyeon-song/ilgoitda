@@ -78,3 +78,9 @@ label select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .heatmap-desktop{display:none}
   .heatmap-mobile{display:block}
 }
+
+.home-resume{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 12px #47332812}
+.home-resume div{min-width:0;overflow-wrap:anywhere}
+.home-resume p{margin:0}
+.home-resume .primary{flex:none}
+#reading-timer{scroll-margin-top:12px}

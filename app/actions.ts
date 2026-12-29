@@ -44,6 +44,7 @@ export async function createBook(form: FormData) {
   if (!title || title.length>120 || !author || author.length>120 || !Number.isInteger(total) || total<1 || total>10000) redirect('/books?error=input')
   const {data, error} = await db.rpc('create_mvp_book',{p_title:title,p_author:author,p_total_pages:total})
   if (error || typeof data !== 'string') redirect('/books?error=save')
+  revalidatePath('/')
   redirect('/books/'+data+'?added=1')
 }
 
@@ -71,6 +72,7 @@ export async function saveReading(bookId: string, _state: SaveResult, form: Form
   })
   if (error?.message === 'record_deleted') return {error: '이미 삭제한 기록이에요. 새 기록으로 다시 시작해 주세요.'}
   if (error) return {error:error.code==='22023' ? '현재 진도보다 뒤의 쪽 또는 독서 시간을 입력해 주세요.' : '기록을 저장하지 못했어요. 입력을 확인한 뒤 다시 시도해 주세요.'}
+  revalidatePath('/')
   redirect('/books/'+bookId+'?saved='+requestId)
 }
 

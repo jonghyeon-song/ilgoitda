@@ -4,6 +4,8 @@ import {optionalSession} from '@/lib/session'
 import {config} from '@/lib/supabase'
 import {duration} from '@/lib/dates'
 
+type ContinueBook = {id: string, title: string, author: string, current_page: number, total_pages: number}
+
 type FeedItem = {
   book_id: string, read_on: string, title: string, author: string, total_pages: number,
   handle: string, nickname: string, seconds: number, pages: number, end_page: number | null,
@@ -36,18 +38,22 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
   </form></section>
 
   const [{data:books,error:bookError}, {data:activities,error:feedError}] = await Promise.all([
-    viewer.db.from('books').select('id,title,author,current_page,total_pages').order('created_at',{ascending:false}).limit(1),
+    viewer.db.rpc('mvp_continue_reading'),
     viewer.db.rpc('mvp_home_feed'),
   ])
   if(bookError)throw new Error('서재를 불러오지 못했어요.')
-  const book=books?.[0]
+  const book=(books as ContinueBook[] | null)?.[0]
   const feed = (activities ?? []) as FeedItem[]
-  return <><h1>{viewer.profile.nickname}님, 오늘도 읽어볼까요?</h1><div className="columns">
-    <section className="card"><h2>{book ? '내 책' : '내 서재에 첫 책을 담아보세요.'}</h2>
-      {book ? <><p><b>{book.title}</b> · {book.author}</p><p>{book.current_page} / {book.total_pages}쪽</p><Link className="primary" href={'/books/'+book.id}>책 상세 보기</Link></>
-        : <><p>책을 담으면 독서 기록을 시작할 수 있어요.</p><Link className="primary" href="/books#add">책 담기</Link></>}
-    </section><section className="card"><h2>내 독서 통계</h2><p>저장한 기록의 독서일, 시간과 읽은 쪽수를 확인해요.</p><Link className="secondary" href="/stats">통계 보기</Link></section>
-  </div>
+  return <><h1>{viewer.profile.nickname}님, 오늘도 읽어볼까요?</h1>
+    {book ? <section className="card home-resume" aria-label="내 책 이어 읽기">
+      <div><b>{book.title}</b><p>{book.author} · {book.current_page} / {book.total_pages}쪽</p></div>
+      <Link className="primary" prefetch={false} href={'/books/'+book.id+'#reading-timer'}>이어 읽기</Link>
+    </section> : <section className="card">
+      <h2>이어 읽을 책이 없어요.</h2>
+      <Link className="primary" href="/books">내 서재 보기</Link>
+      <Link className="soft record-action" href="/books#add">책 담기</Link>
+    </section>}
+    <section className="card"><h2>내 독서 통계</h2><p>저장한 기록의 독서일, 시간과 읽은 쪽수를 확인해요.</p><Link className="secondary" href="/stats">통계 보기</Link></section>
     <section className="card"><h2>독서 피드</h2>
       {feedError ? <p role="alert">독서 피드를 불러오지 못했어요.</p>
         : feed.length ? <ul className="book-list">{feed.map(item => <li key={item.book_id + item.read_on}>
