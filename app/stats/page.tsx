@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import {Frame} from '../frame'
 import {session} from '@/lib/session'
 import {duration,isIsoDate,statsRange,todayInSeoul,type Period} from '@/lib/dates'
 
@@ -28,7 +27,7 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
     .order('created_at', {ascending:false}).order('id', {ascending:false})
     .overrideTypes<DailyRecord[], {merge:false}>()
   if(history?.error) throw new Error('날짜별 독서 기록을 불러오지 못했어요.')
-  return <Frame nickname={viewer.profile?.nickname} active="/stats"><h1>내 독서 통계</h1>
+  return <><h1>내 독서 통계</h1>
     <div className="columns"><section className="card">
       <nav className="tabs" aria-label="통계 기간">{([['week','주간'],['month','월간'],['year','연간']] as const).map(([key,name])=>
         <Link key={key} href={'/stats?period='+key} aria-current={period===key?'page':undefined}>{name}</Link>)}</nav>
@@ -57,5 +56,5 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
         <Link href={'/books/'+record.book_id+'/records/'+record.id}>기록 수정·삭제 〉</Link>
       </li>)}</ul> : <p>이날은 독서 기록이 없어요.</p>}
     </section>}
-  </Frame>
+  </>
 }

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {Frame} from '@/app/frame'
 import {changeReading, setActivityShare} from '@/app/actions'
 import {session} from '@/lib/session'
 import {duration, todayInSeoul} from '@/lib/dates'
@@ -31,7 +30,7 @@ export default async function ReadingRecord({
   const share = shares?.[0]
 
   const bookUrl = '/books/' + id
-  return <Frame nickname={viewer.profile?.nickname} active="/books">
+  return <>
     <Link className="back" href={bookUrl}>‹ 책 상세로 돌아가기</Link>
     <h1>기록 수정</h1>
     <p>{book.title}</p>
@@ -68,5 +67,5 @@ export default async function ReadingRecord({
         </p>}
       </> : <p><Link href={bookUrl}>책 상세</Link>에서 기록별 공유를 허용할 수 있어요.</p>}
     </section>
-  </Frame>
+  </>
 }

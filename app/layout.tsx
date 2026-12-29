@@ -1,4 +1,6 @@
 import type {Metadata} from 'next'
+import {Suspense} from 'react'
+import {Header, HeaderBar} from './header'
 import './style.css'
 
 export const dynamic='force-dynamic'
@@ -9,5 +11,8 @@ export const metadata: Metadata = {
 }
 
 export default function Layout({children}: Readonly<{children:React.ReactNode}>) {
-  return <html lang="ko"><body>{children}</body></html>
+  return <html lang="ko"><body>
+    <Suspense fallback={<HeaderBar/>}><Header/></Suspense>
+    <main className="main">{children}</main>
+  </body></html>
 }

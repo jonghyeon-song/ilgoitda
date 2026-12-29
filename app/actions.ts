@@ -32,6 +32,7 @@ export async function createProfile(form: FormData) {
   if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(handle) || !nickname || nickname.length > 40) redirect('/?error=profile')
   const {error} = await db.rpc('create_mvp_profile',{p_handle:handle,p_nickname:nickname})
   if (error) redirect(error.code === '23505' ? '/?error=handle' : '/?error=profile')
+  revalidatePath('/', 'layout')
   redirect('/')
 }
 
