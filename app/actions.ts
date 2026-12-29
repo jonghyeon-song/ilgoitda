@@ -141,3 +141,31 @@ export async function setActivityShare(bookId: string, recordId: string, form: F
   revalidatePath('/')
   redirect('/books/' + bookId + '/records/' + recordId + '?sharing=' + (error ? 'error' : 'saved'))
 }
+
+export async function changePrivateNote(
+  bookId: string, noteId: string | null, operation: 'save' | 'delete',
+  _state: SaveResult, form: FormData,
+): Promise<SaveResult> {
+  const {db} = await session({requireFreshUser: true})
+  if (!uuidPattern.test(bookId) || (noteId !== null && !uuidPattern.test(noteId))) {
+    return {error: '노트를 찾을 수 없어요.'}
+  }
+  const notes = db.from('reading_notes')
+  if (operation === 'delete') {
+    if (!noteId) return {error: '노트를 찾을 수 없어요.'}
+    const {data, error} = await notes.delete().eq('book_id', bookId).eq('id', noteId).select('id').maybeSingle()
+    if (error || !data) return {error: '노트를 삭제하지 못했어요.'}
+  } else {
+    const body = field(form, 'body')
+    if (!body || body.length > 10000) return {error: '내용을 1~10,000자로 입력해 주세요.'}
+    const query = noteId
+      ? notes.update({body}).eq('book_id', bookId).eq('id', noteId)
+      : notes.insert({book_id: bookId, body})
+    const {data, error} = await query.select('id').maybeSingle()
+    if (error || !data) return {error: '노트를 저장하지 못했어요.'}
+  }
+  const path = '/books/' + bookId
+  revalidatePath(path)
+  if (noteId) revalidatePath(path + '/notes/' + noteId)
+  redirect(path + '?note=' + (operation === 'delete' ? 'deleted' : 'saved') + '#notes')
+}

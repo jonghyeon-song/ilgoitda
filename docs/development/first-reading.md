@@ -22,7 +22,7 @@ Google 로그인 → 초대 확인 → 프로필 등록 → 책 직접 등록 �
 
 Node.js 22와 npm을 사용한다. 승인한 Supabase 프로젝트를 준비한 뒤 아래 구성을 적용한다.
 
-1. [첫 독서 기록](../../supabase/migrations/202612270001_first_reading.sql), [기록 수정·삭제](../../supabase/migrations/202612270002_edit_reading.sql), [팔로우와 홈 피드](../../supabase/migrations/202612270003_follow_feed.sql), [초대·프로필 조회 통합](../../supabase/migrations/202612270004_viewer_context.sql) 마이그레이션을 아직 적용하지 않은 번호부터 순서대로 적용한다. 개발과 운영 프로젝트를 분리한다.
+1. [첫 독서 기록](../../supabase/migrations/202612270001_first_reading.sql), [기록 수정·삭제](../../supabase/migrations/202612270002_edit_reading.sql), [팔로우와 홈 피드](../../supabase/migrations/202612270003_follow_feed.sql), [초대·프로필 조회 통합](../../supabase/migrations/202612270004_viewer_context.sql) 및 [비공개 독서 노트](../../supabase/migrations/202612270005_private_reading_notes.sql) 마이그레이션을 아직 적용하지 않은 번호부터 순서대로 적용한다. 개발과 운영 프로젝트를 분리한다.
 2. [Supabase Google 로그인 가이드](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)에 따라 Google 제공자와 콜백 URL을 구성한다. 초대 테스트 프로젝트는 Google 로그인만 제공한다.
 3. 관리자 전용 SQL 편집기에서 `private.mvp_invites`에 초대할 Google 계정 이메일을 소문자로 등록한다. 실제 계정 이메일과 OAuth 비밀키는 저장소에 넣지 않는다.
 4. `.env.example`을 참고해 로컬 `.env.local`과 Vercel 환경에 Supabase URL, 공개 키, `APP_ORIGIN`을 설정한다. 프로젝트의 Supabase Redirect URL 허용 목록에 각 앱 주소의 `/auth/callback`을 등록한다. Vercel의 Node.js는 22로 맞춘다.
@@ -45,7 +45,14 @@ Node.js 22와 npm을 사용한다. 승인한 Supabase 프로젝트를 준비한 
 - 홈은 나와 팔로잉의 게시 활동을 책·독서일로 묶어 최근 30개 묶음을 표시한다. 각 묶음은 현재 열람할 수 있는 기록의 시간·쪽수와 최근 감상만 표시한다. 직접 링크도 같은 공개 권한을 확인한다.
 - 피드 게시만 해제하면 공개 범위가 허용하는 직접 링크는 남는다. 책을 비공개로 전환하면 연결된 공개 설정을 해제하고, 공유를 다시 허용해도 이전 설정을 자동으로 복구하지 않는다.
 - 로컬 PostgreSQL에서 맞팔 성립과 해제, 피드와 링크 열람, 공개 범위 변경과 기록 삭제, 비초대·비로그인 차단을 테스트했다. 초대 계정 두 개로 하는 Preview 브라우저 검증은 남아 있다.
-- 노트, 박수, 알림, 차단·신고 및 비회원 링크 공개는 후속 범위다.
+- 박수, 알림, 차단·신고 및 비회원 링크 공개는 후속 범위다.
+
+## 비공개 독서 노트
+
+- UX03의 책별 목록, 메모 우선, 상세에서 수정 및 삭제 전 확인을 적용한다. 책 상세에서 텍스트 노트를 작성하며, 목록에서 상세를 열어 본문을 읽거나 수정한다. 삭제는 되돌릴 수 없다.
+- 노트는 책에 연결한다. 재독 회차, 인용·독후감, 서식, 임시 저장, 검색·즐겨찾기와 외부 내보내기는 후속 범위다. MVP에서는 공백만 있는 노트를 허용하지 않고 본문을 최대 10,000자로 제한한다.
+- 기록의 한 줄 감상과 별도 데이터로 저장한다. 책과 활동의 공개 설정은 독서 노트의 접근 권한에 영향을 주지 않는다. 노트는 피드·활동 상세·통계에 포함하지 않는다.
+- PostgreSQL 테스트에서 작성·재조회·수정·삭제, 공유 활동을 볼 수 있는 다른 초대 계정의 노트 목록·직접 조회·변경 차단, 로그아웃 역할의 접근 차단을 확인한다. Preview의 실제 계정 검증은 별도 배포 후 진행한다.
 
 ## 페이지 전환
 
