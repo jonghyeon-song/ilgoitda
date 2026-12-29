@@ -2,27 +2,41 @@ import Link from 'next/link'
 import {session} from '@/lib/session'
 import {duration,isIsoDate,statsRange,todayInSeoul,type Period} from '@/lib/dates'
 
-type Daily = {read_on:string,seconds:number,pages:number,completed:number}
+import {ReadingHeatmap,type Daily} from './heatmap'
+import {readingLevel,shiftMonth} from '@/lib/reading-heatmap'
+
+type CompletedBook = {book_id:string,title:string,author:string,read_on:string}
+type StatisticsView = {period:Daily[],heatmap:Daily[],completed_books:CompletedBook[]}
 type DailyRecord = {
   id:string, book_id:string, duration_seconds:number, pages_read:number, position_only:boolean, books:{title:string} | null
 }
 
-export default async function Statistics({searchParams}: {searchParams:Promise<{period?:string,day?:string}>}) {
-  const {period:requested, day}=await searchParams
+export default async function Statistics({searchParams}: {searchParams:Promise<{period?:string,day?:string,heat?:string}>}) {
+  const {period:requested, day, heat}=await searchParams
   const period:Period=requested==='month'||requested==='year'?requested:'week'
   const {from,to,label}=statsRange(period)
-  const viewer=await session()
-  const {data,error}=await viewer.db.rpc('mvp_reading_stats',{p_from:from,p_to:to})
-  if(error)throw new Error('통계를 불러오지 못했어요.')
-  const rows=(data??[]) as Daily[]
-  const readingDays = rows.filter(row => Number(row.seconds) > 0 || Number(row.pages) > 0).length
   const today = todayInSeoul()
-  const selectedDay = day && isIsoDate(day) && day >= from && day <= to && day <= today
-    ? day : rows.at(-1)?.read_on ?? today
+  const heatEnd = heat && isIsoDate(heat) && heat <= today && heat >= '1901-01-01' ? heat : today
+  const heatStart = shiftMonth(heatEnd, -11)
+  const viewer=await session()
+  const {data,error}=await viewer.db.rpc('mvp_statistics_view',{
+    p_from:from,p_to:to,p_heat_from:heatStart,p_heat_to:heatEnd,
+  })
+  if(error)throw new Error('통계를 불러오지 못했어요.')
+  const {period:rows,heatmap,completed_books:completedBooks}=data as StatisticsView
+  const isReadingDay = (row: Daily) => readingLevel(Number(row.seconds), Number(row.pages)) > 0
+  const readingDays = rows.filter(isReadingDay).length
+  const selectableDay = day && isIsoDate(day) && day <= today &&
+    ((day >= heatStart && day <= heatEnd) || (day >= from && day <= to))
+  const selectedDay = selectableDay ? day : heatmap.findLast(isReadingDay)?.read_on ?? heatEnd
+  const inHeatmap = selectedDay >= heatStart && selectedDay <= heatEnd
+  const historyFrom = inHeatmap ? heatStart : from
+  const historyTo = inHeatmap ? heatEnd : to < today ? to : today
+  const selected = heatmap.find(row => row.read_on === selectedDay) ?? rows.find(row => row.read_on === selectedDay)
   const totals=rows.reduce((sum,row)=>({
     seconds:sum.seconds+Number(row.seconds),pages:sum.pages+Number(row.pages),completed:sum.completed+Number(row.completed),
   }),{seconds:0,pages:0,completed:0})
-  const history = period === 'year' ? null : await viewer.db.from('reading_records')
+  const history = await viewer.db.from('reading_records')
     .select('id,book_id,duration_seconds,pages_read,position_only,books(title)').eq('read_on', selectedDay)
     .order('created_at', {ascending:false}).order('id', {ascending:false})
     .overrideTypes<DailyRecord[], {merge:false}>()
@@ -38,23 +52,32 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
       <div><dt>읽은 쪽수</dt><dd>{totals.pages}쪽</dd></div>
       <div><dt>완독한 책</dt><dd>{totals.completed}권</dd></div>
     </dl></section></div>
+    <ReadingHeatmap period={period} end={heatEnd} today={today} selected={selectedDay} rows={heatmap}/>
     {!!rows.length&&<section className="card"><h2>날짜별 기록</h2><ul className="book-list">{rows.slice().reverse().map(row=>
       <li key={row.read_on}>
-        {period === 'year' ? <b>{row.read_on}</b>
-          : <Link href={'/stats?period='+period+'&day='+row.read_on+'#daily-history'}>{row.read_on}</Link>}
+        <Link href={'/stats?period='+period+'&heat='+heatEnd+'&day='+row.read_on+'#daily-history'}>{row.read_on}</Link>
         <p>{duration(Number(row.seconds))} · {row.pages}쪽</p>
       </li>)}</ul></section>}
     {history && <section className="card" id="daily-history"><h2>날짜별 독서 이력</h2>
       <form action="/stats#daily-history">
         <input type="hidden" name="period" value={period}/>
-        <label>이력 날짜<input type="date" name="day" min={from} max={today} defaultValue={selectedDay} required/></label>
+        <input type="hidden" name="heat" value={heatEnd}/>
+        <label>이력 날짜<input type="date" name="day" min={historyFrom} max={historyTo} defaultValue={selectedDay} required/></label>
         <button className="secondary">이력 보기</button>
       </form>
+      <p>{selectedDay} · {duration(Number(selected?.seconds ?? 0))} · {selected?.pages ?? 0}쪽</p>
       {history.data?.length ? <ul className="book-list">{history.data.map(record=><li key={record.id}>
         <b>{record.books?.title ?? '책'}</b>
         <p>{duration(record.duration_seconds)} · {record.position_only ? '위치 정정' : record.pages_read+'쪽'}</p>
         <Link href={'/books/'+record.book_id+'/records/'+record.id}>기록 수정·삭제 〉</Link>
       </li>)}</ul> : <p>이날은 독서 기록이 없어요.</p>}
+    </section>}
+    {!!completedBooks.length && <section className="card">
+      <h2>올해 완독한 책 · {completedBooks.length}권</h2>
+      <ul className="book-list">{completedBooks.map(book => <li key={book.book_id}>
+        <Link href={'/books/'+book.book_id}>{book.title}</Link>
+        <p>{book.author} · <time dateTime={book.read_on}>{book.read_on}</time> 완독</p>
+      </li>)}</ul>
     </section>}
   </>
 }
