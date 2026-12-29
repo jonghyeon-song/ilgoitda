@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 import {PGlite} from '@electric-sql/pglite'
+import {heatmapDates, readingLevel} from '../lib/reading-heatmap.ts'
 
 const migration = new URL('../supabase/migrations/202612270001_first_reading.sql', import.meta.url)
 const editMigration = new URL('../supabase/migrations/202612270002_edit_reading.sql', import.meta.url)
@@ -125,6 +126,7 @@ test('reading edits and deletes replay existing records and keep mutations priva
 
   await db.exec('reset role')
   await db.exec(await readFile(editMigration, 'utf8'))
+  await db.exec(await readFile(new URL('../supabase/migrations/202612270007_reading_statistics.sql', import.meta.url), 'utf8'))
   await identity(alice, 'alice@example.test')
   const edit = (id, version, date, seconds, page, fix = false, bookId = book) =>
     db.query('select public.edit_mvp_reading($1,$2,$3,$4,$5,$6,$7,$8)',
@@ -140,11 +142,21 @@ test('reading edits and deletes replay existing records and keep mutations priva
   const stats = async (from, to = from) => (await rows('select * from public.mvp_reading_stats($1,$2)', [from, to]))
     .map(row => [row.seconds, row.pages, row.completed].map(Number))
 
+  async function checkStatistics(level, complete) {
+    const [{view}] = await rows('select public.mvp_statistics_view($1,$1,$1,$1) as view', [day])
+    assert.deepEqual(view.period, view.heatmap)
+    const cell = view.heatmap[0]
+    assert.equal(readingLevel(Number(cell?.seconds ?? 0), Number(cell?.pages ?? 0)), level)
+    assert.equal(view.period.reduce((sum, item) => sum + Number(item.completed), 0), complete ? 1 : 0)
+    assert.deepEqual(view.completed_books.map(item => [item.book_id, item.read_on]), complete ? [[book, day]] : [])
+  }
+
   assert.equal(await save(request, 600, 30), first)
   const last = await save(finalRequest, 480, 100, 501)
   await assert.rejects(edit(last, 0, future, 120, 100), /invalid_reading/)
   await assert.rejects(edit(last, 0, day, 120, 101), /invalid_reading/)
   assert.deepEqual(await stats(day), [[1140, 100, 1]])
+  await checkStatistics(2, true)
   await edit(first, 0, earlier, 300, 10, true)
   assert.deepEqual(await stats(earlier, day), [[300, 0, 0], [540, 90, 1]])
   assert.equal(await progress(), 100)
@@ -160,6 +172,7 @@ test('reading edits and deletes replay existing records and keep mutations priva
   assert.deepEqual(await stats(day), [[60, 0, 1]])
   await remove(timeOnly, 0)
   assert.deepEqual(await stats(day), [[0, 0, 1]])
+  await checkStatistics(0, true)
   const correction = await save(correctionRequest, 30, null)
   await edit(correction, 0, day, 0, 60, true)
   assert.equal(await progress(), 60)
@@ -169,11 +182,13 @@ test('reading edits and deletes replay existing records and keep mutations priva
   assert.deepEqual(await stats(day), [[0, 0, 1]])
   await edit(last, 1, day, 60, 80)
   assert.deepEqual(await stats(day), [[60, 70, 0]])
+  await checkStatistics(1, false)
   assert.equal(await progress(), 80)
 
   await identity(bob, 'bob@example.test')
   await db.query("select public.create_mvp_profile('bora','보라')")
   const [{id: bobBook}] = await rows("select public.create_mvp_book('다른 책','검증용 저자',100) as id")
+  await checkStatistics(0, false)
   await assert.rejects(edit(last, 2, day, 60, 22), /record_not_found/)
   await assert.rejects(remove(last, 2), /record_not_found/)
   await assert.rejects(edit(last, 2, day, 60, 22, false, bobBook), /record_not_found/)
@@ -184,6 +199,7 @@ test('reading edits and deletes replay existing records and keep mutations priva
   await assert.rejects(edit(last, 2, day, 60, 22), /invite_required/)
   await assert.rejects(remove(last, 2), /invite_required/)
   await db.exec('reset role; set role anon')
+  await assert.rejects(rows('select public.mvp_statistics_view($1,$1,$1,$1)', [day]), /permission denied/)
   await assert.rejects(edit(last, 2, day, 60, 22), /permission denied/)
   await assert.rejects(remove(last, 2), /permission denied/)
 
@@ -195,6 +211,7 @@ test('reading edits and deletes replay existing records and keep mutations priva
   await remove(last, 2)
   assert.equal(await progress(), 0)
   assert.deepEqual(await stats(earlier, day), [])
+  await checkStatistics(0, false)
 })
 
 test('feed aggregates only visible records and rechecks access after relationship and sharing changes', async t => {
@@ -371,4 +388,13 @@ test('account deletion cascades only to the withdrawn account and denies its old
   await identity(bob, 'bob@example.test')
   assert.deepEqual(await rows('select public.mvp_has_access() as allowed'), [{allowed: true}])
   assert.deepEqual(await rows('select body from public.reading_notes'), [{body: 'bora'}])
+})
+
+test('heatmap uses Monday rows, calendar dates and the UX05 thresholds', () => {
+  assert.deepEqual(heatmapDates('2028-02-28', '2028-03-01'), ['2028-02-28','2028-02-29','2028-03-01'])
+  assert.deepEqual(heatmapDates('2027-01-03', '2027-01-04'), [
+    null, null, null, null, null, null, '2027-01-03', '2027-01-04',
+  ])
+  assert.deepEqual([0, 1, 899, 900, 1799, 1800, 3599, 3600].map(s => readingLevel(s, 0)), [0,1,1,2,2,3,3,4])
+  assert.equal(readingLevel(0, 1), 1)
 })
