@@ -35,7 +35,7 @@ export default async function Book({params,searchParams}: {
     {(record==='edited'||record==='deleted')&&<p className="notice" role="status">
       {record==='edited'?'독서 기록을 수정했어요.':'독서 기록을 삭제했어요.'} <Link href="/stats">개인 통계 보기 〉</Link>
     </p>}
-    <div className="columns"><ReadingForm userId={viewer.user.id} bookId={id} page={book.current_page} total={book.total_pages} request={randomUUID()} saved={saved} action={saveReading.bind(null,id)}/></div>
+    <div className="columns"><ReadingForm userId={viewer.userId} bookId={id} page={book.current_page} total={book.total_pages} request={randomUUID()} saved={saved} action={saveReading.bind(null,id)}/></div>
     <section className="card"><h2>책 활동 공개 설정</h2>
       <p>책을 비공개로 바꾸면 이 책에서 공유한 활동도 나만 보기로 바뀌어요.</p>
       {sharing && <p role="status" className={sharing==='saved'?'notice':'error'}>

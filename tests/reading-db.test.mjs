@@ -6,6 +6,7 @@ import {PGlite} from '@electric-sql/pglite'
 const migration = new URL('../supabase/migrations/202612270001_first_reading.sql', import.meta.url)
 const editMigration = new URL('../supabase/migrations/202612270002_edit_reading.sql', import.meta.url)
 const feedMigration = new URL('../supabase/migrations/202612270003_follow_feed.sql', import.meta.url)
+const viewerMigration = new URL('../supabase/migrations/202612270004_viewer_context.sql', import.meta.url)
 const alice='00000000-0000-4000-8000-000000000001'
 const bob='00000000-0000-4000-8000-000000000002'
 const guest='00000000-0000-4000-8000-000000000003'
@@ -40,6 +41,31 @@ async function setup(t) {
   const rows=async (sql,params=[]) => (await db.query(sql,params)).rows
   return {db, identity, rows}
 }
+
+test('viewer context distinguishes invitations from profiles and reads only the current viewer', async t => {
+  const {db, identity, rows} = await setup(t)
+  await db.exec(await readFile(editMigration, 'utf8'))
+  await db.exec(await readFile(feedMigration, 'utf8'))
+  await db.exec(await readFile(viewerMigration, 'utf8'))
+  const context = async () => (await rows('select public.mvp_viewer_context() as viewer'))[0].viewer
+
+  await identity(alice, 'alice@example.test')
+  assert.deepEqual(await context(), {allowed: true, profile: null})
+  await db.query("select public.create_mvp_profile('haru','하루')")
+  assert.deepEqual(await context(), {allowed: true, profile: {handle: 'haru', nickname: '하루'}})
+
+  await identity(bob, 'bob@example.test')
+  assert.deepEqual(await context(), {allowed: true, profile: null})
+  await identity(guest, 'guest@example.test')
+  assert.deepEqual(await context(), {allowed: false, profile: null})
+
+  await db.exec("reset role; delete from private.mvp_invites where email = 'alice@example.test'")
+  await identity(alice, 'alice@example.test')
+  assert.deepEqual(await context(), {allowed: false, profile: null})
+
+  await db.exec('reset role; set role anon')
+  await assert.rejects(context(), /permission denied/)
+})
 
 test('first reading persists, retries once and stays visible only to the owner',async t=>{
   const {db, identity, rows} = await setup(t)
