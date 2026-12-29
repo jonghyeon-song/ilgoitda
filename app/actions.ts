@@ -26,7 +26,7 @@ export async function logout() {
 }
 
 export async function createProfile(form: FormData) {
-  const {db} = await session(false)
+  const {db} = await session({requireProfile: false, requireFreshUser: true})
   const handle = field(form,'handle').toLowerCase()
   const nickname = field(form,'nickname')
   if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(handle) || !nickname || nickname.length > 40) redirect('/?error=profile')
@@ -36,7 +36,7 @@ export async function createProfile(form: FormData) {
 }
 
 export async function createBook(form: FormData) {
-  const {db} = await session()
+  const {db} = await session({requireFreshUser: true})
   const title = field(form,'title')
   const author = field(form,'author')
   const total = Number(field(form,'total'))
@@ -49,7 +49,7 @@ export async function createBook(form: FormData) {
 export type SaveResult = {error: string}
 
 export async function saveReading(bookId: string, _state: SaveResult, form: FormData): Promise<SaveResult> {
-  const {db} = await session()
+  const {db} = await session({requireFreshUser: true})
   const requestId = field(form,'request')
   const elapsed = form.get('elapsed')
   const minutes = field(form,'minutes')
@@ -77,7 +77,7 @@ export async function changeReading(
   bookId: string, recordId: string, version: number, operation: 'edit' | 'delete',
   _state: SaveResult, form: FormData,
 ): Promise<SaveResult> {
-  const {db} = await session()
+  const {db} = await session({requireFreshUser: true})
   if (!uuidPattern.test(bookId) || !uuidPattern.test(recordId) || !Number.isInteger(version) || version < 0) {
     return {error: '기록을 찾을 수 없어요.'}
   }
@@ -112,7 +112,7 @@ export async function changeReading(
 }
 
 export async function setFollow(handle: string, follow: boolean) {
-  const {db} = await session()
+  const {db} = await session({requireFreshUser: true})
   if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(handle)) redirect('/people')
   const {error} = await db.rpc('mvp_set_follow', {p_handle: handle, p_follow: follow})
   revalidatePath('/')
@@ -121,7 +121,7 @@ export async function setFollow(handle: string, follow: boolean) {
 }
 
 export async function setBookAudience(bookId: string, form: FormData) {
-  const {db} = await session()
+  const {db} = await session({requireFreshUser: true})
   if (!uuidPattern.test(bookId)) redirect('/books')
   const {error} = await db.rpc('mvp_set_book_audience', {
     p_book: bookId, p_public: field(form, 'audience') === 'shared',
@@ -131,7 +131,7 @@ export async function setBookAudience(bookId: string, form: FormData) {
 }
 
 export async function setActivityShare(bookId: string, recordId: string, form: FormData) {
-  const {db} = await session()
+  const {db} = await session({requireFreshUser: true})
   if (!uuidPattern.test(bookId) || !uuidPattern.test(recordId)) redirect('/books')
   const {error} = await db.rpc('mvp_set_activity_share', {
     p_book: bookId, p_record: recordId, p_audience: field(form, 'audience'),
