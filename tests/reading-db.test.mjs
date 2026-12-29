@@ -229,6 +229,12 @@ test('feed aggregates only visible records and rechecks access after relationshi
   const hidden = await save(finalRequest, 1800, 50, '개인 감상')
   const [{day}] = await rows('select read_on::text as day from public.reading_records where id=$1', [shared])
   await db.exec('reset role')
+  // Keep the intended feed order even when fast inserts get the same timestamp.
+  await db.query(`update public.reading_records set created_at = case
+    when id=$1 then timestamptz '2026-01-01 00:00:00Z'
+    when id=$2 then timestamptz '2026-01-01 00:00:01Z'
+    else timestamptz '2026-01-01 00:00:02Z' end
+    where id in ($1,$2,$3)`, [shared, friends, hidden])
   await db.exec(await readFile(feedMigration, 'utf8'))
   await db.exec(await readFile(notesMigration, 'utf8'))
 
