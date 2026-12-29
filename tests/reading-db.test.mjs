@@ -5,6 +5,7 @@ import {PGlite} from '@electric-sql/pglite'
 
 const migration = new URL('../supabase/migrations/202612270001_first_reading.sql', import.meta.url)
 const editMigration = new URL('../supabase/migrations/202612270002_edit_reading.sql', import.meta.url)
+const feedMigration = new URL('../supabase/migrations/202612270003_follow_feed.sql', import.meta.url)
 const alice='00000000-0000-4000-8000-000000000001'
 const bob='00000000-0000-4000-8000-000000000002'
 const guest='00000000-0000-4000-8000-000000000003'
@@ -20,7 +21,7 @@ async function setup(t) {
     create role anon;
     create role authenticated;
     create schema auth;
-    create table auth.users(id uuid primary key);
+    create table auth.users(id uuid primary key, email text);
     create function auth.uid() returns uuid language sql stable as
       $$ select (nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'sub')::uuid $$;
   `)
@@ -30,7 +31,7 @@ async function setup(t) {
     grant usage on schema auth to authenticated;
   `)
   await db.exec(await readFile(migration,'utf8'))
-  await db.query('insert into auth.users values ($1),($2),($3)',[alice,bob,guest])
+  await db.query("insert into auth.users values ($1,'alice@example.test'),($2,'bob@example.test'),($3,'guest@example.test')",[alice,bob,guest])
   await db.exec("insert into private.mvp_invites values ('alice@example.test'),('bob@example.test')")
   const identity=async (sub,email)=>{
     await db.exec('reset role; set role authenticated')
@@ -167,4 +168,109 @@ test('reading edits and deletes replay existing records and keep mutations priva
   await remove(last, 2)
   assert.equal(await progress(), 0)
   assert.deepEqual(await stats(earlier, day), [])
+})
+
+test('feed aggregates only visible records and rechecks access after relationship and sharing changes', async t => {
+  const {db, identity, rows} = await setup(t)
+  await db.exec(await readFile(editMigration, 'utf8'))
+  await identity(alice, 'alice@example.test')
+  await db.query("select public.create_mvp_profile('haru','하루')")
+  const [{id: book}] = await rows("select public.create_mvp_book('공유 테스트','저자',100) as id")
+  const save = async (key, seconds, page, note) => {
+    const [{id}] = await rows('select public.save_mvp_reading($1,$2,$3,$4,$5) as id', [book, key, seconds, page, note])
+    return id
+  }
+  const shared = await save(request, 300, 10, '회원 공개')
+  const friends = await save(nextRequest, 600, 25, '친구 공개')
+  const hidden = await save(finalRequest, 1800, 50, '개인 감상')
+  const [{day}] = await rows('select read_on::text as day from public.reading_records where id=$1', [shared])
+  await db.exec('reset role')
+  await db.exec(await readFile(feedMigration, 'utf8'))
+
+  const owner = () => identity(alice, 'alice@example.test')
+  const reader = () => identity(bob, 'bob@example.test')
+  const feed = () => rows('select seconds, pages, end_page, note, items from public.mvp_home_feed()')
+  const detail = (inFeed = false) => rows('select record_id, note from public.mvp_activity_detail($1,$2,$3)', [book, day, inFeed])
+  const audience = p => db.query('select public.mvp_set_book_audience($1,$2)', [book, p])
+  const share = (id, visibility, inFeed = true) =>
+    db.query('select public.mvp_set_activity_share($1,$2,$3,$4)', [book, id, visibility, inFeed])
+  const follow = (handle, on) => db.query('select public.mvp_set_follow($1,$2)', [handle, on])
+  const totals = async () => (await feed()).map(item => [Number(item.seconds), Number(item.pages), item.end_page, item.note, item.items])
+
+  await owner()
+  assert.deepEqual(await feed(), [])
+  assert.deepEqual(await detail(), [])
+  await assert.rejects(share(shared, 'members'), /invalid_audience/)
+  await audience(true)
+  await share(shared, 'members')
+  await share(friends, 'friends')
+  assert.deepEqual(await totals(), [[900, 25, 25, '친구 공개', 2]])
+
+  await reader()
+  await db.query("select public.create_mvp_profile('bora','보라')")
+  assert.deepEqual(await rows("select handle from public.mvp_people('하루')"), [{handle: 'haru'}])
+  assert.deepEqual(await rows("select handle from public.mvp_people('')"), [])
+  assert.deepEqual(await feed(), [])
+  assert.deepEqual(await detail(), [{record_id: shared, note:'회원 공개'}])
+  assert.deepEqual(await rows('select note from public.reading_records where book_id=$1', [book]), [])
+  assert.deepEqual(await rows('select * from public.mvp_activity_share($1)', [hidden]), [])
+  await assert.rejects(share(hidden, 'members'), /record_not_found/)
+  await assert.rejects(audience(false), /book_not_found/)
+  await assert.rejects(follow('bora', true), /profile_not_found/)
+  await assert.rejects(db.query('select * from private.mvp_follows'), /permission denied/)
+  await follow('haru', true)
+  await follow('haru', true)
+  assert.deepEqual(await totals(), [[300, 10, 10, '회원 공개', 1]])
+
+  await owner()
+  await follow('bora', true)
+  await reader()
+  assert.deepEqual(await totals(), [[900, 25, 25, '친구 공개', 2]])
+  assert.deepEqual((await detail()).map(row => row.record_id), [friends, shared])
+  await owner()
+  await follow('bora', false)
+  await reader()
+  assert.deepEqual(await totals(), [[300, 10, 10, '회원 공개', 1]])
+  assert.deepEqual((await detail()).map(row => row.record_id), [shared])
+
+  await owner()
+  await share(shared, 'members', false)
+  await reader()
+  assert.deepEqual(await feed(), [])
+  assert.deepEqual(await detail(true), [])
+  assert.deepEqual((await detail()).map(row => row.record_id), [shared])
+
+  await owner()
+  await share(shared, 'friends')
+  await reader()
+  assert.deepEqual(await detail(), [])
+  await owner()
+  await share(shared, 'members')
+  await audience(false)
+  await audience(true)
+  await reader()
+  assert.deepEqual(await feed(), [])
+  assert.deepEqual(await detail(), [])
+  await owner()
+  await share(shared, 'members')
+  await db.query('select public.delete_mvp_reading($1,$2,0)', [book, shared])
+  await reader()
+  assert.deepEqual(await feed(), [])
+  assert.deepEqual(await detail(), [])
+
+  await owner()
+  await share(hidden, 'members')
+  await reader()
+  assert.deepEqual((await detail()).map(row => row.record_id), [hidden])
+  await db.exec("reset role; delete from private.mvp_invites where email = 'alice@example.test'")
+  await reader()
+  assert.deepEqual(await detail(), [])
+  assert.deepEqual(await feed(), [])
+  await identity(guest, 'guest@example.test')
+  assert.deepEqual(await detail(), [])
+  assert.deepEqual(await rows("select handle from public.mvp_people('하루')"), [])
+  await assert.rejects(follow('haru', true), /access_required/)
+  await db.exec('reset role; set role anon')
+  await assert.rejects(detail(), /permission denied/)
+  await assert.rejects(feed(), /permission denied/)
 })

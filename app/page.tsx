@@ -3,6 +3,13 @@ import {Frame} from './frame'
 import {createProfile,googleLogin,logout} from './actions'
 import {optionalSession} from '@/lib/session'
 import {config} from '@/lib/supabase'
+import {duration} from '@/lib/dates'
+
+type FeedItem = {
+  book_id: string, read_on: string, title: string, author: string, total_pages: number,
+  handle: string, nickname: string, seconds: number, pages: number, end_page: number | null,
+  completed: boolean, note: string | null, items: number,
+}
 
 const errors: Record<string,string> = {
   login:'Google 로그인에 연결하지 못했어요. 다시 시도해 주세요.',
@@ -29,13 +36,30 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
     <label>닉네임<input name="nickname" required maxLength={40}/></label><button className="primary">계속하기</button>
   </form></section></Frame>
 
-  const {data:books,error:bookError}=await viewer.db.from('books').select('id,title,author,current_page,total_pages').order('created_at',{ascending:false}).limit(1)
+  const [{data:books,error:bookError}, {data:activities,error:feedError}] = await Promise.all([
+    viewer.db.from('books').select('id,title,author,current_page,total_pages').order('created_at',{ascending:false}).limit(1),
+    viewer.db.rpc('mvp_home_feed'),
+  ])
   if(bookError)throw new Error('서재를 불러오지 못했어요.')
   const book=books?.[0]
+  const feed = (activities ?? []) as FeedItem[]
   return <Frame nickname={viewer.profile.nickname} active="/"><h1>{viewer.profile.nickname}님, 오늘도 읽어볼까요?</h1><div className="columns">
     <section className="card"><h2>{book ? '내 책' : '내 서재에 첫 책을 담아보세요.'}</h2>
       {book ? <><p><b>{book.title}</b> · {book.author}</p><p>{book.current_page} / {book.total_pages}쪽</p><Link className="primary" href={'/books/'+book.id}>책 상세 보기</Link></>
         : <><p>책을 담으면 독서 기록을 시작할 수 있어요.</p><Link className="primary" href="/books#add">책 담기</Link></>}
     </section><section className="card"><h2>내 독서 통계</h2><p>저장한 기록의 독서일, 시간과 읽은 쪽수를 확인해요.</p><Link className="secondary" href="/stats">통계 보기</Link></section>
-  </div></Frame>
+  </div>
+    <section className="card"><h2>독서 피드</h2>
+      {feedError ? <p role="alert">독서 피드를 불러오지 못했어요.</p>
+        : feed.length ? <ul className="book-list">{feed.map(item => <li key={item.book_id + item.read_on}>
+          <p>{item.handle === viewer.profile?.handle ? item.nickname
+            : <Link prefetch={false} href={'/people/' + item.handle}>{item.nickname}</Link>} · {item.read_on}</p>
+          <h3>{item.title}</h3>
+          <p>{item.author} · {duration(Number(item.seconds))} · {item.pages}쪽{item.completed && ' · 완독'}</p>
+          {item.end_page !== null && <p>{item.end_page} / {item.total_pages}쪽</p>}
+          {item.note && <p>{item.note}</p>}
+          <Link prefetch={false} href={`/activity/${item.book_id}/${item.read_on}?feed=1`}>기록 {item.items}건 보기 〉</Link>
+        </li>)}</ul> : <p>아직 피드에 올라온 활동이 없어요. <Link href="/people">사람 찾아보기 〉</Link></p>}
+    </section>
+  </Frame>
 }

@@ -110,3 +110,33 @@ export async function changeReading(
   for (const path of ['/', '/books', '/books/'+bookId, '/stats']) revalidatePath(path)
   redirect('/books/'+bookId+'?record='+ (operation === 'edit' ? 'edited' : 'deleted'))
 }
+
+export async function setFollow(handle: string, follow: boolean) {
+  const {db} = await session()
+  if (!/^[a-z0-9][a-z0-9-]{1,23}$/.test(handle)) redirect('/people')
+  const {error} = await db.rpc('mvp_set_follow', {p_handle: handle, p_follow: follow})
+  revalidatePath('/')
+  revalidatePath('/people')
+  redirect('/people/' + handle + (error ? '?error=follow' : ''))
+}
+
+export async function setBookAudience(bookId: string, form: FormData) {
+  const {db} = await session()
+  if (!uuidPattern.test(bookId)) redirect('/books')
+  const {error} = await db.rpc('mvp_set_book_audience', {
+    p_book: bookId, p_public: field(form, 'audience') === 'shared',
+  })
+  revalidatePath('/')
+  redirect('/books/' + bookId + '?sharing=' + (error ? 'error' : 'saved'))
+}
+
+export async function setActivityShare(bookId: string, recordId: string, form: FormData) {
+  const {db} = await session()
+  if (!uuidPattern.test(bookId) || !uuidPattern.test(recordId)) redirect('/books')
+  const {error} = await db.rpc('mvp_set_activity_share', {
+    p_book: bookId, p_record: recordId, p_audience: field(form, 'audience'),
+    p_in_feed: field(form, 'feed') === 'on',
+  })
+  revalidatePath('/')
+  redirect('/books/' + bookId + '/records/' + recordId + '?sharing=' + (error ? 'error' : 'saved'))
+}

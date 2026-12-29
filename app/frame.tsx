@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {logout} from './actions'
 
-const destinations = [['/','홈'],['/books','내 서재'],['/stats','독서 통계']] as const
+const destinations = [['/','홈'],['/people','사람 찾기'],['/books','내 서재'],['/stats','독서 통계']] as const
 
 export function Frame({children,nickname,active}: {children:React.ReactNode,nickname?:string,active?:string}) {
   return <>
