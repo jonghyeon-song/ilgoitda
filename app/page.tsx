@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import {Frame} from './frame'
 import {createProfile,googleLogin,logout} from './actions'
 import {optionalSession} from '@/lib/session'
 import {config} from '@/lib/supabase'
@@ -22,19 +21,19 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
   const {error}=await searchParams
   const viewer=await optionalSession()
   const message=error && errors[error]
-  if(!viewer) return <Frame><section className="hero card"><h1>읽고잇다 시작하기</h1><p>읽은 책과 독서 기록을 한곳에.</p>
+  if(!viewer) return <section className="hero card"><h1>읽고잇다 시작하기</h1><p>읽은 책과 독서 기록을 한곳에.</p>
     {message&&<p role="alert" className="error">{message}</p>}
     {config() ? <form action={googleLogin}><button className="primary">Google로 시작하기</button></form>
       : <p className="notice">개발 환경에 Supabase 연결 설정이 필요해요.</p>}
-  </section></Frame>
+  </section>
 
-  if(!viewer.allowed) return <Frame><section className="card narrow"><h1>초대가 필요해요</h1><p>초대받은 Google 계정으로 로그인해 주세요.</p><form action={logout}><button className="primary">로그아웃</button></form></section></Frame>
+  if(!viewer.allowed) return <section className="card narrow"><h1>초대가 필요해요</h1><p>초대받은 Google 계정으로 로그인해 주세요.</p><form action={logout}><button className="primary">로그아웃</button></form></section>
 
-  if(!viewer.profile) return <Frame><section className="card narrow"><h1>프로필 만들기</h1><form action={createProfile}>
+  if(!viewer.profile) return <section className="card narrow"><h1>프로필 만들기</h1><form action={createProfile}>
     <label>사용자 ID<input name="handle" required minLength={2} maxLength={24} pattern="[a-z0-9][a-z0-9\-]{1,23}" autoCapitalize="none" autoComplete="off"/><small>영문 소문자, 숫자, 하이픈을 사용해요. 가입 후 공개 주소에 쓰여요.</small></label>
     {message&&<p role="alert" className="error">{message}</p>}
     <label>닉네임<input name="nickname" required maxLength={40}/></label><button className="primary">계속하기</button>
-  </form></section></Frame>
+  </form></section>
 
   const [{data:books,error:bookError}, {data:activities,error:feedError}] = await Promise.all([
     viewer.db.from('books').select('id,title,author,current_page,total_pages').order('created_at',{ascending:false}).limit(1),
@@ -43,7 +42,7 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
   if(bookError)throw new Error('서재를 불러오지 못했어요.')
   const book=books?.[0]
   const feed = (activities ?? []) as FeedItem[]
-  return <Frame nickname={viewer.profile.nickname} active="/"><h1>{viewer.profile.nickname}님, 오늘도 읽어볼까요?</h1><div className="columns">
+  return <><h1>{viewer.profile.nickname}님, 오늘도 읽어볼까요?</h1><div className="columns">
     <section className="card"><h2>{book ? '내 책' : '내 서재에 첫 책을 담아보세요.'}</h2>
       {book ? <><p><b>{book.title}</b> · {book.author}</p><p>{book.current_page} / {book.total_pages}쪽</p><Link className="primary" href={'/books/'+book.id}>책 상세 보기</Link></>
         : <><p>책을 담으면 독서 기록을 시작할 수 있어요.</p><Link className="primary" href="/books#add">책 담기</Link></>}
@@ -61,5 +60,5 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
           <Link prefetch={false} href={`/activity/${item.book_id}/${item.read_on}?feed=1`}>기록 {item.items}건 보기 〉</Link>
         </li>)}</ul> : <p>아직 피드에 올라온 활동이 없어요. <Link href="/people">사람 찾아보기 〉</Link></p>}
     </section>
-  </Frame>
+  </>
 }

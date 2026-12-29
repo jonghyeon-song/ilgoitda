@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import {Frame} from '../frame'
 import {session} from '@/lib/session'
 
 import {relationship, type Person} from '@/lib/people'
@@ -11,7 +10,7 @@ export default async function People({searchParams}: {searchParams: Promise<{q?:
   const {data, error} = await viewer.db.rpc('mvp_people', {p_query: query})
   if (error) throw new Error('사용자를 불러오지 못했어요.')
   const people = (data ?? []) as Person[]
-  return <Frame nickname={viewer.profile?.nickname} active="/people">
+  return <>
     <h1>사람 찾아보기</h1>
     <section className="card">
       <form action="/people">
@@ -28,5 +27,5 @@ export default async function People({searchParams}: {searchParams: Promise<{q?:
         </li>)}
       </ul> : <p>{query ? '일치하는 사용자가 없어요.' : '다른 사용자를 찾아 팔로우해 보세요.'}</p>}
     </section>
-  </Frame>
+  </>
 }

@@ -1,7 +1,6 @@
 import {randomUUID} from 'node:crypto'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {Frame} from '../../frame'
 import {saveReading, setBookAudience} from '../../actions'
 import {ReadingForm} from './reading-form'
 import {session} from '@/lib/session'
@@ -29,7 +28,7 @@ export default async function Book({params,searchParams}: {
     .eq('book_id',id).order('read_on',{ascending:false}).order('created_at',{ascending:false})
     .order('id',{ascending:false}).range(offset, offset + pageSize)
   if(logsError)throw new Error('독서 기록을 불러오지 못했어요.')
-  return <Frame nickname={viewer.profile?.nickname} active="/books"><Link className="back" href="/books">‹ 내 서재</Link><h1>{book.title}</h1><p>{book.author} · {book.current_page} / {book.total_pages}쪽</p>
+  return <><Link className="back" href="/books">‹ 내 서재</Link><h1>{book.title}</h1><p>{book.author} · {book.current_page} / {book.total_pages}쪽</p>
     {added&&<p className="notice" role="status">서재에 책을 담았어요.</p>}
     {saved&&<p className="notice" role="status">독서 기록을 저장했어요. <Link href="/stats">개인 통계 보기 〉</Link></p>}
     {(record==='edited'||record==='deleted')&&<p className="notice" role="status">
@@ -59,5 +58,5 @@ export default async function Book({params,searchParams}: {
         {(logs?.length ?? 0) > pageSize && <Link href={historyLink(historyPage + 1)}>다음 기록</Link>}
       </nav>}
     </section>
-  </Frame>
+  </>
 }

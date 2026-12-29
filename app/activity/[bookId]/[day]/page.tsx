@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {Frame} from '@/app/frame'
 import {duration, isIsoDate} from '@/lib/dates'
 import {session} from '@/lib/session'
 
@@ -24,7 +23,7 @@ export default async function Activity({params, searchParams}: {
   const records = (data ?? []) as SharedRecord[]
   const latest = records[0]
   if (!latest) notFound()
-  return <Frame nickname={viewer.profile?.nickname} active="/">
+  return <>
     <Link className="back" href="/">‹ 홈</Link>
     <section className="card">
       <h1>{latest.title}</h1><p>{latest.author} · {day} · {latest.nickname}</p>
@@ -37,5 +36,5 @@ export default async function Activity({params, searchParams}: {
         </li>)}
       </ul>
     </section>
-  </Frame>
+  </>
 }

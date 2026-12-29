@@ -18,9 +18,9 @@
   display: flex;
   inline-size: 5.5rem;
   block-size: 3.65rem;
-  background: var(--green);
+  background: var(--accent);
   border-radius: 0.3rem 0.3rem 0.5rem 0.5rem;
-  box-shadow: 0 0.4rem 0.8rem rgb(56 45 36 / 12%);
+  box-shadow: 0 0.4rem 0.8rem rgb(64 51 40 / 12%);
   padding: 0.15rem 0.18rem 0.25rem;
   perspective: 11rem;
 }
@@ -49,6 +49,7 @@
   position: absolute;
   inset: 0.15rem 0.18rem 0.25rem 50%;
   inline-size: auto;
+  border-color: var(--accent-light);
   transform-origin: left center;
   animation: turn-page 1.15s ease-in-out infinite;
 }

@@ -1,4 +1,5 @@
 import {redirect} from 'next/navigation'
+import {cache} from 'react'
 import {config, database} from './supabase'
 
 type ViewerContext = {
@@ -6,7 +7,7 @@ type ViewerContext = {
   profile: {handle: string, nickname: string} | null
 }
 
-export async function optionalSession(requireFreshUser = false) {
+async function loadSession(requireFreshUser: boolean) {
   if (!config()) return null
   const db = await database()
   const userId = requireFreshUser
@@ -20,8 +21,10 @@ export async function optionalSession(requireFreshUser = false) {
   return {db, userId, ...context}
 }
 
+export const optionalSession = cache(() => loadSession(false))
+
 export async function session({requireProfile = true, requireFreshUser = false} = {}) {
-  const viewer = await optionalSession(requireFreshUser)
+  const viewer = requireFreshUser ? await loadSession(true) : await optionalSession()
   if (!viewer) redirect('/')
   if (!viewer.allowed) redirect('/?error=invite')
   if (requireProfile && !viewer.profile) redirect('/')
