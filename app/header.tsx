@@ -11,6 +11,7 @@ export function HeaderBar({nickname}: {nickname?: string}) {
         <MainNavigation/>
         <div className="account">
           <span>{nickname}</span>
+          <Link className="soft" href="/account/withdraw">계정 탈퇴</Link>
           <form action={logout}><button className="soft">로그아웃</button></form>
         </div>
       </>}
