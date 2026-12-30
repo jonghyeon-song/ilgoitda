@@ -128,6 +128,7 @@ test('reading edits and deletes replay existing records and keep mutations priva
   await db.exec('reset role')
   await db.exec(await readFile(editMigration, 'utf8'))
   await db.exec(await readFile(new URL('../supabase/migrations/202612270007_reading_statistics.sql', import.meta.url), 'utf8'))
+  await db.exec(await readFile(new URL('../supabase/migrations/202612270009_shelf_status.sql', import.meta.url), 'utf8'))
   await identity(alice, 'alice@example.test')
   const edit = (id, version, date, seconds, page, fix = false, bookId = book) =>
     db.query('select public.edit_mvp_reading($1,$2,$3,$4,$5,$6,$7,$8)',
@@ -152,12 +153,20 @@ test('reading edits and deletes replay existing records and keep mutations priva
     assert.deepEqual(view.completed_books.map(item => [item.book_id, item.read_on]), complete ? [[book, day]] : [])
   }
 
+  const shelf = () => rows('select current_page, shelf_status, completed_on::text from public.mvp_shelf() where id=$1', [book])
+  assert.deepEqual(await shelf(), [{current_page: 30, shelf_status: 'reading', completed_on: null}])
+  await db.query("select public.mvp_set_shelf_status($1,'paused')", [book])
+  assert.equal((await shelf())[0].shelf_status, 'paused')
+  await db.query("select public.mvp_set_shelf_status($1,'stopped')", [book])
+  assert.equal((await shelf())[0].shelf_status, 'stopped')
+  await db.query("select public.mvp_set_shelf_status($1,null)", [book])
   assert.equal(await save(request, 600, 30), first)
   const last = await save(finalRequest, 480, 100, 501)
   await assert.rejects(edit(last, 0, future, 120, 100), /invalid_reading/)
   await assert.rejects(edit(last, 0, day, 120, 101), /invalid_reading/)
   assert.deepEqual(await stats(day), [[1140, 100, 1]])
   await checkStatistics(2, true)
+  assert.deepEqual(await shelf(), [{current_page: 100, shelf_status: 'completed', completed_on: day}])
   await edit(first, 0, earlier, 300, 10, true)
   assert.deepEqual(await stats(earlier, day), [[300, 0, 0], [540, 90, 1]])
   assert.equal(await progress(), 100)
@@ -184,12 +193,15 @@ test('reading edits and deletes replay existing records and keep mutations priva
   await edit(last, 1, day, 60, 80)
   assert.deepEqual(await stats(day), [[60, 70, 0]])
   await checkStatistics(1, false)
+  assert.deepEqual(await shelf(), [{current_page: 80, shelf_status: 'reading', completed_on: null}])
   assert.equal(await progress(), 80)
 
   await identity(bob, 'bob@example.test')
   await db.query("select public.create_mvp_profile('bora','보라')")
   const [{id: bobBook}] = await rows("select public.create_mvp_book('다른 책','검증용 저자',100) as id")
   await checkStatistics(0, false)
+  assert.deepEqual(await shelf(), [])
+  await assert.rejects(db.query("select public.mvp_set_shelf_status($1,'paused')", [book]), /book_not_available/)
   await assert.rejects(edit(last, 2, day, 60, 22), /record_not_found/)
   await assert.rejects(remove(last, 2), /record_not_found/)
   await assert.rejects(edit(last, 2, day, 60, 22, false, bobBook), /record_not_found/)
@@ -213,6 +225,7 @@ test('reading edits and deletes replay existing records and keep mutations priva
   assert.equal(await progress(), 0)
   assert.deepEqual(await stats(earlier, day), [])
   await checkStatistics(0, false)
+  assert.deepEqual(await shelf(), [{current_page: 0, shelf_status: 'wanted', completed_on: null}])
 })
 
 test('feed aggregates only visible records and rechecks access after relationship and sharing changes', async t => {
