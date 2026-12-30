@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {changePrivateNote, saveReading, setBookAudience} from '../../actions'
+import {changePrivateNote, saveReading, setBookAudience, setShelfStatus} from '../../actions'
 import {NoteForm} from './notes/note-form'
 import {ReadingForm} from './reading-form'
 import {session} from '@/lib/session'
@@ -9,10 +9,10 @@ import {duration} from '@/lib/dates'
 
 export default async function Book({params,searchParams}: {
   params:Promise<{id:string}>,
-  searchParams:Promise<{added?:string,saved?:string,record?:string,history?:string,sharing?:string,note?:string,notesPage?:string}>,
+  searchParams:Promise<{added?:string,saved?:string,record?:string,history?:string,sharing?:string,note?:string,notesPage?:string,shelf?:string}>,
 }) {
   const {id}=await params
-  const {added,saved,record,history,sharing,note,notesPage}=await searchParams
+  const {added,saved,record,history,sharing,note,notesPage,shelf}= await searchParams
   const pageSize = 10
   const requestedPage = Number(history)
   const historyPage = Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage <= 10000000
@@ -21,7 +21,7 @@ export default async function Book({params,searchParams}: {
   const historyLink = (page: number) => '/books/' + id + '?history=' + page + '#history'
   const viewer=await session()
   if(!/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id))notFound()
-  const {data:book,error}=await viewer.db.from('books').select('id,title,author,total_pages,current_page,activity_public').eq('id',id).maybeSingle()
+  const {data:book,error}=await viewer.db.from('books').select('id,title,author,total_pages,current_page,activity_public,shelf_override').eq('id',id).maybeSingle()
   if(error)throw new Error('책을 불러오지 못했어요.')
   if(!book)notFound()
   const {data:logs,error:logsError}=await viewer.db.from('reading_records')
@@ -47,6 +47,18 @@ export default async function Book({params,searchParams}: {
     {(record==='edited'||record==='deleted')&&<p className="notice" role="status">
       {record==='edited'?'독서 기록을 수정했어요.':'독서 기록을 삭제했어요.'} <Link href="/stats">개인 통계 보기 〉</Link>
     </p>}
+    {book.current_page < book.total_pages && <section className="card">
+      <form action={setShelfStatus.bind(null, id)}>
+        <label>서재 상태<select name="status" defaultValue={book.shelf_override ?? 'auto'}>
+          <option value="auto">독서 기록에 따라 표시</option>
+          <option value="paused">잠시 멈춤</option>
+          <option value="stopped">중단</option>
+        </select></label>
+        <button className="secondary">서재 상태 저장</button>
+      </form>
+      {shelf === 'saved' && <p className="notice" role="status">서재 상태를 저장했어요.</p>}
+      {shelf === 'error' && <p className="error" role="alert">서재 상태를 저장하지 못했어요.</p>}
+    </section>}
     <div className="columns"><ReadingForm userId={viewer.userId} bookId={id} page={book.current_page} total={book.total_pages} request={randomUUID()} saved={saved} action={saveReading.bind(null,id)}/></div>
     <section className="card"><h2>책 활동 공개 설정</h2>
       <p>책을 비공개로 바꾸면 이 책에서 공유한 활동도 나만 보기로 바뀌어요.</p>
