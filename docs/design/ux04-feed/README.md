@@ -2,7 +2,7 @@
 
 ## 개요
 
-2026-12-27 · v1.0 · 인터뷰 승인 · [이슈 #11](https://github.com/jonghyeon-song/ilgoitda/issues/11)
+2026-12-27 · v1.0 · 인터뷰 승인 · [이슈 #11](https://github.com/jonghyeon-song/read-and-connect/issues/11)
 
 [요구사항 5·7·8절](../../product/requirements.md)에서 다루는 화면이다. 구현 순서는 [MVP 범위](../../product/mvp-scope.md)를 따른다.
 

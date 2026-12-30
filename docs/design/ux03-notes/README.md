@@ -2,7 +2,7 @@
 
 ## 개요
 
-2026-12-27 · v1.1 · 외부 공유로 변경 · [이슈 #12](https://github.com/jonghyeon-song/ilgoitda/issues/12)
+2026-12-27 · v1.1 · 외부 공유로 변경 · [이슈 #12](https://github.com/jonghyeon-song/read-and-connect/issues/12)
 
 [비공개 글쓰기와 내보내기 요구사항](../../product/requirements.md#4-비공개-글쓰기와-내보내기)을 화면으로 검토한 시안이다. 실제 출시 범위는 [MVP 계획](../../product/mvp-scope.md)을 따른다.
 

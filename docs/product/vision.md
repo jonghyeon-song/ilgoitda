@@ -1,10 +1,11 @@
-# 읽고잇다 (ilgoitda) — Product Vision
+# 읽고잇다 — Product Vision
 
 - 버전: 0.3
 - 작성일: 2026-12-22
 - 상태: 9차 기획 인터뷰 반영
 - 개발 기간 가정: 겨울방학 8주, 주당 5–10시간 (총 40–80시간)
-- 서비스명: 읽고잇다 (ilgoitda)
+- 서비스명: 읽고잇다
+- 프로젝트명: `read-and-connect`
 - 이름의 의미: 책을 읽고, 사람을 잇다.
 
 ## 1. Product Vision

@@ -33,10 +33,10 @@ Node.js 22와 npm을 사용한다. 승인한 Supabase 프로젝트를 준비한 
 - `npm test`는 로컬 PostgreSQL 엔진에서 실제 마이그레이션을 적용한다. Supabase 역할과 인증 결과만 테스트에서 대체한다.
 - 검사 범위는 초대 제한, 중복 ID, 서재 등록, 동일 기록 재시도, 저장 실패 시 진도 유지, 완독, 날짜별 집계, 다른 계정과 비회원의 접근 차단이다.
 - `npm run typecheck`와 `npm run build`로 Next.js 프로젝트를 확인한다.
-- 첫 기록 저장과 권한 경계의 [실제 Google 계정·Vercel 검증 결과](https://github.com/jonghyeon-song/ilgoitda/pull/26#issuecomment-8121480289)는 PR #26에 기록했다.
+- 첫 기록 저장과 권한 경계의 [실제 Google 계정·Vercel 검증 결과](https://github.com/jonghyeon-song/read-and-connect/pull/26#issuecomment-8121480289)는 PR #26에 기록했다.
 - 기록 수정·삭제는 로컬 PostgreSQL에서 기존 데이터 마이그레이션, 앞 기록 삭제 후 쪽수 재배분, 위치 정정, 날짜별 통계, 완독 취소와 복원, 원측정 보존, 중복 제출과 오래된 편집 차단을 확인했다. 다른 초대 계정, 비초대 계정, 비로그인 역할의 수정·삭제와 테이블 직접 쓰기를 차단하는지 확인했다.
 - 로컬 Next.js 프로덕션 빌드에서 로그인 없이 기록 수정·삭제 화면과 통계 경로에 접근하면 로그인 화면으로 이동하는 것을 확인했다.
-- 개발 Supabase와 Vercel Preview에서 실제 초대 계정 두 개로 기록 수정·삭제 후 진도와 통계를 확인했다. [PR #27 검증 결과](https://github.com/jonghyeon-song/ilgoitda/pull/27)
+- 개발 Supabase와 Vercel Preview에서 실제 초대 계정 두 개로 기록 수정·삭제 후 진도와 통계를 확인했다. [PR #27 검증 결과](https://github.com/jonghyeon-song/read-and-connect/pull/27)
 
 ## 팔로우와 홈 피드
 

@@ -1,4 +1,4 @@
-# 읽고잇다 (ilgoitda) — Project instructions
+# 읽고잇다 (read-and-connect) — Project instructions
 
 ## Project context
 
@@ -20,7 +20,7 @@
 - 이 프로젝트의 GitHub 작업에는 `jonghyeon-song` 계정만 사용한다.
 - 커밋 작성자 이름은 GitHub 계정명과 동일한 `jonghyeon-song`으로 설정한다.
 - 커밋 이메일은 개인 이메일 대신 `64883882+jonghyeon-song@users.noreply.github.com`을 사용한다.
-- 커밋 및 푸시 전 작성자 설정과 대상 저장소(`jonghyeon-song/ilgoitda`)를 확인한다.
+- 커밋 및 푸시 전 작성자 설정과 대상 저장소(`jonghyeon-song/read-and-connect`)를 확인한다.
 
 ## UX 화면 설계
 
