@@ -1,6 +1,7 @@
 'use client'
 
 import {useActionState,useEffect,useState} from 'react'
+import {readingTimerKey} from '@/lib/reading-timer-storage'
 import type {SaveResult} from '@/app/actions'
 
 type Timer = {bookId:string, request:string, started:number|null, seconds:number}
@@ -19,7 +20,7 @@ function elapsed(timer:Timer|null, now:number) {
 }
 
 export function ReadingForm({userId,bookId,page,total,request,saved,action}:Props) {
-  const key='ilgoitda.timer.'+userId
+  const key=readingTimerKey(userId)
   const [timer,setTimer]=useState<Timer|null>(null)
   const [ready,setReady]=useState(false)
   const [now,setNow]=useState(0)

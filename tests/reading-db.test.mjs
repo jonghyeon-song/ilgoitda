@@ -437,3 +437,88 @@ test('heatmap uses Monday rows, calendar dates and the UX05 thresholds', () => {
   assert.deepEqual([0, 1, 899, 900, 1799, 1800, 3599, 3600].map(s => readingLevel(s, 0)), [0,1,1,2,2,3,3,4])
   assert.equal(readingLevel(0, 1), 1)
 })
+
+test('reading reminders follow Seoul weekdays and time, deduplicate and protect the inbox', async t => {
+  const {db, identity, rows} = await setup(t)
+  const withdrawal = new URL('../supabase/migrations/202612270006_account_withdrawal.sql', import.meta.url)
+  const reminders = new URL('../supabase/migrations/202612270010_reading_reminders.sql', import.meta.url)
+  for (const file of [withdrawal, reminders]) await db.exec(await readFile(file, 'utf8'))
+
+  const owner = () => identity(alice, 'alice@example.test')
+  const reader = () => identity(bob, 'bob@example.test')
+  const settings = () => rows('select enabled, weekdays, reminder_time::text from public.mvp_reminder_settings()')
+  const inbox = () => rows('select reminder_day::text, read_at is not null as read from public.mvp_notification_inbox(0)')
+  const unread = async () => (await rows('select public.mvp_notification_unread() as count'))[0].count
+  const mark = day => rows('select public.mvp_read_reminders($1) as changed', [day])
+  const configure = (on, days, time) =>
+    db.query('select public.mvp_save_reminder_settings($1,$2,$3)', [on, days, time])
+  const tryAt = async (uid, email, when, running) => {
+    // The SQL editor role can control the test clock. App callers use only the wrapper.
+    await db.exec('reset role')
+    await db.query("select set_config('request.jwt.claims',$1,false)", [JSON.stringify({sub:uid,email})])
+    await db.query('select private.mvp_check_reminder($1,$2)', [when,running])
+    await identity(uid, email)
+  }
+  const tick = (when, running = false) => tryAt(alice, 'alice@example.test', when, running)
+
+  await owner()
+  assert.deepEqual(await settings(), [])
+  await db.query("select public.create_mvp_profile('haru','하루')")
+  assert.deepEqual(await settings(), [{enabled:true, weekdays:[1,2,3,4,5,6,7], reminder_time:'21:00:00'}])
+  await assert.rejects(configure(true, [], '18:30'), /check constraint/)
+  await assert.rejects(configure(true, [8], '18:30'), /check constraint/)
+  await assert.rejects(db.query("select private.mvp_check_reminder('2027-01-04 12:00Z',false)"), /permission denied/)
+
+  await tick('2027-01-04 11:59:59Z')
+  await tick('2027-01-04 12:00:00Z', true)
+  assert.deepEqual(await inbox(), [])
+  await tick('2027-01-04 12:00:00Z')
+  await tick('2027-01-04 14:59:59Z')
+  assert.deepEqual(await inbox(), [{reminder_day:'2027-01-04', read:false}])
+  assert.equal(await unread(), 1)
+  await configure(true, [2], '18:30')
+  await tick('2027-01-05 09:29:59Z')
+  await tick('2027-01-06 09:30:00Z')
+  assert.equal(await unread(), 1)
+  await tick('2027-01-05 09:30:00Z')
+  assert.equal(await unread(), 2)
+  await configure(false, [], '00:00')
+  await tick('2027-01-07 12:00:00Z')
+  assert.equal(await unread(), 2)
+
+  await reader()
+  await db.query("select public.create_mvp_profile('bora','보라')")
+  assert.deepEqual(await inbox(), [])
+  assert.deepEqual(await mark('2027-01-04'), [{changed:false}])
+  assert.equal((await settings())[0].reminder_time, '21:00:00')
+  const [{id: book}] = await rows("select public.create_mvp_book('알림 확인','저자',100) as id")
+  await db.query("select public.save_mvp_reading($1,$2,60,12,'')", [book,request])
+  // With a record already stored on the current Seoul date, a due schedule stays empty.
+  await configure(true, [1,2,3,4,5,6,7], '00:00')
+  assert.deepEqual(await rows('select public.mvp_check_reminder(false) as count'), [{count:0}])
+  assert.deepEqual(await inbox(), [])
+
+  await owner()
+  assert.deepEqual(await mark('2027-01-04'), [{changed:true}])
+  assert.equal(await unread(), 1)
+  await mark(null)
+  assert.equal(await unread(), 0)
+  assert.deepEqual(await inbox(), [{reminder_day:'2027-01-05',read:true},{reminder_day:'2027-01-04',read:true}])
+
+  await configure(true, [1,2,3,4,5,6,7], '00:00')
+  const [{today}] = await rows("select (now() at time zone 'Asia/Seoul')::date::text as today")
+  const [{count}] = await rows('select public.mvp_check_reminder(false) as count')
+  assert.equal(count, today === '2027-01-04' || today === '2027-01-05' ? 0 : 1)
+  assert.deepEqual(await rows('select public.mvp_check_reminder(false) as count'), [{count}])
+
+  await identity(guest, 'guest@example.test')
+  assert.deepEqual(await inbox(), [])
+  await assert.rejects(configure(true, [1], '21:00'), /access_required/)
+  await db.exec('reset role; set role anon')
+  await assert.rejects(inbox(), /permission denied/)
+
+  await db.exec('reset role')
+  await db.query('delete from auth.users where id=$1', [alice])
+  assert.deepEqual(await rows('select user_id from private.mvp_reminder_preferences'), [{user_id:bob}])
+  assert.deepEqual(await rows('select user_id from private.mvp_reading_reminders'), [])
+})
