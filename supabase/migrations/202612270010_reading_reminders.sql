@@ -20,6 +20,9 @@ create table private.mvp_reading_reminders (
   primary key (user_id, reminder_day)
 );
 
+alter table private.mvp_reminder_preferences enable row level security;
+alter table private.mvp_reading_reminders enable row level security;
+
 revoke all on private.mvp_reminder_preferences, private.mvp_reading_reminders from public, anon, authenticated;
 
 create function private.mvp_reminder_allowed() returns boolean
