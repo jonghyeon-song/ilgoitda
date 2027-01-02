@@ -522,3 +522,53 @@ test('reading reminders follow Seoul weekdays and time, deduplicate and protect 
   assert.deepEqual(await rows('select user_id from private.mvp_reminder_preferences'), [{user_id:bob}])
   assert.deepEqual(await rows('select user_id from private.mvp_reading_reminders'), [])
 })
+
+test('reading streaks share the heatmap days and recalculate after dates move or disappear', async t => {
+  const {db, identity, rows} = await setup(t)
+  for (const file of [
+    editMigration,
+    new URL('../supabase/migrations/202612270007_reading_statistics.sql', import.meta.url),
+    new URL('../supabase/migrations/202612270011_reading_streaks.sql', import.meta.url),
+  ]) await db.exec(await readFile(file, 'utf8'))
+
+  const days = (await rows(`
+    select ((now() at time zone 'Asia/Seoul')::date - offset_day)::text as day
+    from generate_series(0,4) as offset_day order by offset_day
+  `)).map(row => row.day)
+  const [today, yesterday, twoDaysAgo, threeDaysAgo, fourDaysAgo] = days
+
+  await identity(alice, 'alice@example.test')
+  await db.query("select public.create_mvp_profile('haru','하루')")
+  const [{id: book}] = await rows("select public.create_mvp_book('연속 독서 검증','저자',100) as id")
+  const save = async key => (await rows(
+    "select public.save_mvp_reading($1,$2,60,null,'',null) as id", [book,key],
+  ))[0].id
+  const edit = (record, version, day) => db.query(
+    "select public.edit_mvp_reading($1,$2,$3,$4,60,null,false,'')", [book,record,version,day],
+  )
+  async function check(expected, visibleDays) {
+    const [{view}] = await rows('select public.mvp_statistics_view($1,$2,$3,$2) as view',
+      [twoDaysAgo,today,fourDaysAgo])
+    assert.deepEqual(view.streaks, expected)
+    assert.deepEqual(view.heatmap.filter(row => readingLevel(Number(row.seconds), Number(row.pages)) > 0)
+      .map(row => row.read_on), visibleDays)
+  }
+
+  await check({current_days:0,longest_days:0,period_longest_days:0}, [])
+  await edit(await save(request), 0, fourDaysAgo)
+  const moved = await save(nextRequest)
+  await edit(moved, 0, threeDaysAgo)
+  await check({current_days:0,longest_days:2,period_longest_days:0}, [fourDaysAgo,threeDaysAgo])
+  const removed = await save(finalRequest)
+  await edit(removed, 0, yesterday)
+  await check({current_days:1,longest_days:2,period_longest_days:1}, [fourDaysAgo,threeDaysAgo,yesterday])
+  await edit(moved, 1, twoDaysAgo)
+  await check({current_days:2,longest_days:2,period_longest_days:2}, [fourDaysAgo,twoDaysAgo,yesterday])
+  await save(correctionRequest)
+  await check({current_days:3,longest_days:3,period_longest_days:3}, [fourDaysAgo,twoDaysAgo,yesterday,today])
+  await db.query('select public.delete_mvp_reading($1,$2,1)', [book,removed])
+  await check({current_days:1,longest_days:1,period_longest_days:1}, [fourDaysAgo,twoDaysAgo,today])
+
+  await identity(bob, 'bob@example.test')
+  await check({current_days:0,longest_days:0,period_longest_days:0}, [])
+})
