@@ -6,7 +6,8 @@ import {ReadingHeatmap,type Daily} from './heatmap'
 import {readingLevel,shiftMonth} from '@/lib/reading-heatmap'
 
 type CompletedBook = {book_id:string,title:string,author:string,read_on:string}
-type StatisticsView = {period:Daily[],heatmap:Daily[],completed_books:CompletedBook[]}
+type Streaks = {current_days: number, longest_days: number, period_longest_days: number}
+type StatisticsView = {period:Daily[],heatmap:Daily[],completed_books:CompletedBook[],streaks:Streaks}
 type DailyRecord = {
   id:string, book_id:string, duration_seconds:number, pages_read:number, position_only:boolean, books:{title:string} | null
 }
@@ -23,7 +24,7 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
     p_from:from,p_to:to,p_heat_from:heatStart,p_heat_to:heatEnd,
   })
   if(error)throw new Error('통계를 불러오지 못했어요.')
-  const {period:rows,heatmap,completed_books:completedBooks}=data as StatisticsView
+  const {period:rows,heatmap,completed_books:completedBooks,streaks}=data as StatisticsView
   const isReadingDay = (row: Daily) => readingLevel(Number(row.seconds), Number(row.pages)) > 0
   const readingDays = rows.filter(isReadingDay).length
   const selectableDay = day && isIsoDate(day) && day <= today &&
@@ -51,8 +52,16 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
       <div><dt>독서 시간</dt><dd>{duration(totals.seconds)}</dd></div>
       <div><dt>읽은 쪽수</dt><dd>{totals.pages}쪽</dd></div>
       <div><dt>완독한 책</dt><dd>{totals.completed}권</dd></div>
+      <div><dt>기간 내 최장 연속 독서</dt><dd>{streaks.period_longest_days}일</dd></div>
     </dl></section></div>
     <ReadingHeatmap period={period} end={heatEnd} today={today} selected={selectedDay} rows={heatmap}/>
+    {streaks.longest_days > 0 && <section className="card">
+      <h2>연속 독서일</h2>
+      <dl className="metrics">
+        <div><dt>현재 연속 독서</dt><dd>{streaks.current_days}일</dd></div>
+        <div><dt>역대 최장 연속 독서</dt><dd>{streaks.longest_days}일</dd></div>
+      </dl>
+    </section>}
     {!!rows.length&&<section className="card"><h2>날짜별 기록</h2><ul className="book-list">{rows.slice().reverse().map(row=>
       <li key={row.read_on}>
         <Link href={'/stats?period='+period+'&heat='+heatEnd+'&day='+row.read_on+'#daily-history'}>{row.read_on}</Link>
