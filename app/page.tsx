@@ -3,10 +3,11 @@ import {createProfile,googleLogin,logout} from './actions'
 import {optionalSession} from '@/lib/session'
 import {config} from '@/lib/supabase'
 import {duration} from '@/lib/dates'
+import {ActivityApplause, type ApplauseState} from './activity/applause'
 
 type ContinueBook = {id: string, title: string, author: string, current_page: number, total_pages: number}
 
-type FeedItem = {
+type FeedItem = ApplauseState & {
   book_id: string, read_on: string, title: string, author: string, total_pages: number,
   handle: string, nickname: string, seconds: number, pages: number, end_page: number | null,
   completed: boolean, note: string | null, items: number,
@@ -39,7 +40,7 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
 
   const [{data:books,error:bookError}, {data:activities,error:feedError}] = await Promise.all([
     viewer.db.rpc('mvp_continue_reading'),
-    viewer.db.rpc('mvp_home_feed'),
+    viewer.db.rpc('mvp_home_feed_with_applause'),
   ])
   if(bookError)throw new Error('서재를 불러오지 못했어요.')
   const book=(books as ContinueBook[] | null)?.[0]
@@ -78,6 +79,7 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
             {item.completed && <span>완독</span>}
           </div>
           {item.note && <p className="home-feed-note">{item.note}</p>}
+          <ActivityApplause bookId={item.book_id} day={item.read_on} state={item}/>
           <Link className="soft home-feed-link" prefetch={false} href={`/activity/${item.book_id}/${item.read_on}?feed=1`}>기록 {item.items}건 보기</Link>
         </li>)}</ul> : <>
           <p>아직 피드에 올라온 활동이 없어요.</p>

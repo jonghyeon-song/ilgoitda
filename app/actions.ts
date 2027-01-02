@@ -51,6 +51,23 @@ export async function createBook(form: FormData) {
 
 export type SaveResult = {error: string}
 
+export async function setActivityApplause(
+  bookId: string, day: string, applauded: boolean, _state: SaveResult,
+): Promise<SaveResult> {
+  const {db} = await session({requireFreshUser: true})
+  const message = '박수를 변경하지 못했어요. 활동을 새로고침하고 다시 시도해 주세요.'
+  if (!uuidPattern.test(bookId) || !isIsoDate(day) || typeof applauded !== 'boolean') {
+    return {error: message}
+  }
+  const {error} = await db.rpc('mvp_set_activity_applause', {
+    p_book: bookId, p_day: day, p_applaud: applauded,
+  })
+  if (error) return {error: message}
+  revalidatePath('/')
+  revalidatePath(`/activity/${bookId}/${day}`)
+  return {error: ''}
+}
+
 export async function saveReading(bookId: string, _state: SaveResult, form: FormData): Promise<SaveResult> {
   const {db} = await session({requireFreshUser: true})
   const requestId = field(form,'request')
