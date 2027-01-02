@@ -1,3 +1,4 @@
+import {ShelfRow, ShelfPosition} from './shelf-navigation'
 import Link from 'next/link'
 import Form from 'next/form'
 import {ShelfSearchInput} from './shelf-search-input'
@@ -16,10 +17,10 @@ type ShelfBook = {
 }
 
 export default async function Books({searchParams}: {
-  searchParams: Promise<{error?: string, status?: string, q?: string, sort?: string}>
+  searchParams: Promise<{error?: string, status?: string, q?: string, sort?: string, restore?: string}>
 }) {
   const {db} = await session()
-  const {error, status, q, sort} = await searchParams
+  const {error, status, q, sort, restore} = await searchParams
   const filter = status && Object.hasOwn(filters, status) ? status as Filter : 'all'
   const query = typeof q === 'string' ? q.trim().slice(0, 120) : ''
   const order = sort === 'title' || sort === 'added' || (sort === 'completed' && filter === 'completed') ? sort : 'recent'
@@ -41,6 +42,7 @@ export default async function Books({searchParams}: {
   const resetSearch = '/books?' + new URLSearchParams({status: filter, sort: order})
 
   return <>
+    <ShelfPosition offset={Number(restore) || 0}/>
     <div className="page-heading"><h1>내 서재</h1><Link className="primary" href="#add">책 직접 등록</Link></div>
     <section className="shelf-content">
       <nav className="shelf-filters" aria-label="서재 상태">
@@ -50,16 +52,16 @@ export default async function Books({searchParams}: {
       <Form className="shelf-search" action="/books" scroll={false}>
         <input type="hidden" name="status" value={filter}/>
         <label>제목 또는 저자<ShelfSearchInput query={query} resetUrl={resetSearch}/></label>
+        <button className="secondary">검색</button>
         <label>정렬<select name="sort" defaultValue={order} key={filter + order}>
           <option value="recent">최근 독서순</option><option value="added">최근 등록순</option>
           <option value="title">가나다순</option>
           {filter === 'completed' && <option value="completed">완독 날짜순</option>}
         </select></label>
-        <button className="secondary">검색</button>
         {query && <Link className="soft" href={resetSearch} scroll={false}>검색 초기화</Link>}
       </Form>
       {books.length ? <ul className="shelf-list">{books.map(book => <li key={book.id}>
-        <Link className="shelf-row" href={'/books/'+book.id}>
+        <ShelfRow id={book.id}>
           <div><strong>{book.title}</strong><span>{book.author}</span></div>
           <div><span>{filters[book.shelf_status]}</span>
             <div className="reading-progress">
@@ -72,7 +74,7 @@ export default async function Books({searchParams}: {
             <span>{duration(Number(book.seconds))}</span>
             {book.completed_on && <span>완독 {book.completed_on}</span>}
           </div>
-        </Link>
+        </ShelfRow>
       </li>)}</ul> : shelf.length
         ? <p>선택한 조건에 맞는 책이 없어요. <Link href="/books">필터 초기화</Link></p>
         : <p>아직 서재에 담은 책이 없어요. <Link href="#add">책 직접 등록</Link></p>}

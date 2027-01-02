@@ -1,10 +1,11 @@
+import {DateInput} from './date-input'
 import Link from 'next/link'
 import Form from 'next/form'
 import {session} from '@/lib/session'
 import {duration,isIsoDate,statsRange,todayInSeoul,type Period} from '@/lib/dates'
 
 import {ReadingHeatmap,type Daily} from './heatmap'
-import {readingLevel,shiftMonth} from '@/lib/reading-heatmap'
+import {readingLevel,shiftMonth,heatmapEnd} from '@/lib/reading-heatmap'
 
 type CompletedBook = {book_id:string,title:string,author:string,read_on:string}
 type Streaks = {current_days: number, longest_days: number, period_longest_days: number}
@@ -18,7 +19,9 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
   const period:Period=requested==='month'||requested==='year'?requested:'week'
   const {from,to,label}=statsRange(period)
   const today = todayInSeoul()
-  const heatEnd = heat && isIsoDate(heat) && heat <= today && heat >= '1901-01-01' ? heat : today
+  const requestedEnd = heat && isIsoDate(heat) && heat <= today && heat >= '1901-01-01' ? heat : today
+  const validDay = day && isIsoDate(day) && day >= '1901-01-01' && day <= today ? day : undefined
+  const heatEnd = heatmapEnd(requestedEnd, validDay, today)
   const heatStart = shiftMonth(heatEnd, -11)
   const viewer=await session()
   const {data,error}=await viewer.db.rpc('mvp_statistics_view',{
@@ -28,12 +31,9 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
   const {period:rows,heatmap,completed_books:completedBooks,streaks}=data as StatisticsView
   const isReadingDay = (row: Daily) => readingLevel(Number(row.seconds), Number(row.pages)) > 0
   const readingDays = rows.filter(isReadingDay).length
-  const selectableDay = day && isIsoDate(day) && day <= today &&
-    ((day >= heatStart && day <= heatEnd) || (day >= from && day <= to))
-  const selectedDay = selectableDay ? day : heat ? heatEnd : heatmap.findLast(isReadingDay)?.read_on ?? heatEnd
-  const inHeatmap = selectedDay >= heatStart && selectedDay <= heatEnd
-  const historyFrom = inHeatmap ? heatStart : from
-  const historyTo = inHeatmap ? heatEnd : to < today ? to : today
+  const selectedDay = validDay ?? (heat ? heatEnd : heatmap.findLast(isReadingDay)?.read_on ?? heatEnd)
+  const historyFrom = '1901-01-01'
+  const historyTo = today
   const dayUrl = (date: string) => '/stats?' + new URLSearchParams({period, heat: heatEnd, day: date})
   const adjacentDay = (offset: number) => {
     const date = new Date(selectedDay + 'T00:00:00Z')
@@ -63,18 +63,17 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
       <div><dt>완독한 책</dt><dd>{totals.completed}권</dd></div>
       <div><dt>기간 내 최장 연속 독서</dt><dd>{streaks.period_longest_days}일</dd></div>
     </dl></section>
+    <div className="stats-body">
     <ReadingHeatmap period={period} end={heatEnd} today={today} selected={selectedDay} rows={heatmap}/>
     {history && <section className="card" id="daily-history"><h2>날짜별 독서 이력</h2>
       <Form action="/stats" scroll={false} className="date-lookup">
         <input type="hidden" name="period" value={period}/>
         <input type="hidden" name="heat" value={heatEnd}/>
-        <label>이력 날짜<input key={selectedDay} type="date" name="day" min={historyFrom} max={historyTo} defaultValue={selectedDay} required/></label>
-        <button className="secondary">이력 보기</button>
+        {previousDay >= historyFrom && <Link className="secondary" href={dayUrl(previousDay)} scroll={false} prefetch={false}>이전 날</Link>}
+        <DateInput key={selectedDay} selected={selectedDay} min={historyFrom} max={historyTo}/>
+        {nextDay <= historyTo && <Link className="secondary" href={dayUrl(nextDay)} scroll={false} prefetch={false}>다음 날</Link>}
+        <noscript><button className="secondary">이력 보기</button></noscript>
       </Form>
-      <nav className="day-navigation" aria-label="인접 날짜">
-        {previousDay >= historyFrom && <Link href={dayUrl(previousDay)} scroll={false} prefetch={false}>이전 날</Link>}
-        {nextDay <= historyTo && <Link href={dayUrl(nextDay)} scroll={false} prefetch={false}>다음 날</Link>}
-      </nav>
       <p aria-live="polite">{selectedDay} · {duration(Number(selected?.seconds ?? 0))} · {selected?.pages ?? 0}쪽</p>
       {history.data?.length ? <ul className="book-list">{history.data.map(record=><li key={record.id}>
         <b>{record.books?.title ?? '책'}</b>
@@ -82,6 +81,7 @@ export default async function Statistics({searchParams}: {searchParams:Promise<{
         <Link href={'/books/'+record.book_id+'/records/'+record.id}>기록 수정·삭제 〉</Link>
       </li>)}</ul> : <p>이날은 독서 기록이 없어요.</p>}
     </section>}
+    </div>
     {streaks.longest_days > 0 && <section className="card">
       <h2>연속 독서일</h2>
       <dl className="metrics">

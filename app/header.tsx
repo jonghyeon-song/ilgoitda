@@ -11,10 +11,11 @@ export function HeaderBar({nickname, userId, unread = 0}: {nickname?: string, us
       {nickname && <>
         <MainNavigation/>
         <div className="account">
-          <span className="account-nickname">{nickname}</span>
           {userId && <NotificationLink key={userId} userId={userId} initialUnread={unread}/>}
-          <Link className="soft" href="/account/withdraw">계정 탈퇴</Link>
-          <form action={logout}><button className="soft">로그아웃</button></form>
+          <details className="profile-menu"><summary>{nickname}</summary>
+            <div><Link className="soft" href="/account/withdraw">계정 탈퇴</Link>
+          <form action={logout}><button className="soft">로그아웃</button></form></div>
+          </details>
         </div>
       </>}
     </div>

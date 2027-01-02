@@ -1,6 +1,6 @@
 'use client'
 
-import type {KeyboardEvent} from 'react'
+import {useState, type KeyboardEvent} from 'react'
 import Link from 'next/link'
 import {duration} from '@/lib/dates'
 import {heatmapDates, monthEnd, readingLevel, shiftMonth} from '@/lib/reading-heatmap'
@@ -24,11 +24,16 @@ export function ReadingHeatmap({period, end, today, selected, rows}: {
     cells[next]?.focus()
   }
 
+  const [expanded, setExpanded] = useState(false)
   const byDate = new Map(rows.map(row => [row.read_on, row]))
   const url = (heat: string, day?: string) =>
     '/stats?period=' + period + '&heat=' + heat + (day ? '&day=' + day : '#heatmap')
   return <section className="content-section" id="heatmap">
-    <h2>독서 히트맵</h2>
+    <div className="page-heading"><h2>독서 히트맵</h2>
+      <button className="secondary calendar-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? '월간 달력 닫기' : '월간 달력으로 선택'}
+      </button>
+    </div>
     {[12, 1].map(months => {
       const mobile = months === 1
       const selectedMonthEnd = monthEnd(selected)
@@ -39,7 +44,7 @@ export function ReadingHeatmap({period, end, today, selected, rows}: {
       const weeks = Math.ceil(days.length / 7)
       const previous = monthEnd(shiftMonth(visibleEnd, -months))
       const next = monthEnd(shiftMonth(visibleEnd, months))
-      return <div className={mobile ? 'heatmap-mobile' : 'heatmap-desktop'} key={months}>
+      return <div className={mobile ? (expanded ? 'heatmap-mobile expanded' : 'heatmap-mobile') : 'heatmap-desktop'} key={months}>
         <nav aria-label="히트맵 기간">
           <Link href={url(previous)}>{mobile ? '이전 달' : '이전 12개월'}</Link>
           <span>{mobile ? start.slice(0, 7) : start.slice(0, 7) + ' ~ ' + end.slice(0, 7)}</span>

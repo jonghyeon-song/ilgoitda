@@ -19,13 +19,15 @@ export default async function Notifications({searchParams}: {
   if (error || unread.error) throw new Error('알림을 불러오지 못했어요.')
   const reminders = (data ?? []) as Reminder[]
 
-  return <>
+  return <div className="inbox">
     <div className="page-heading"><h1>알림함</h1><Link href="/notifications/settings">알림 설정</Link></div>
     <section>
       {readError === 'read' && <p className="error" role="alert">알림을 처리하지 못했어요.</p>}
+      <div className="page-heading"><h2>읽지 않은 알림 {Number(unread.data)}건</h2>
       {Number(unread.data) > 0 && <form action={readReminder.bind(null, null, false, page)}>
         <button className="soft">모두 읽음</button>
       </form>}
+      </div>
       {reminders.length ? <ul className="book-list">{reminders.slice(0, pageSize).map(reminder => <li key={reminder.reminder_day}>
         <div className="notification-actions">
           <form className="notification-open" action={readReminder.bind(null, reminder.reminder_day, true, page)}>
@@ -47,5 +49,5 @@ export default async function Notifications({searchParams}: {
         {reminders.length > pageSize && <Link href={'/notifications?page=' + (page + 1)}>다음</Link>}
       </nav>}
     </section>
-  </>
+  </div>
 }

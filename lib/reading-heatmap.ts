@@ -31,3 +31,9 @@ export function heatmapDates(from: string, to: string) {
   }
   return days
 }
+
+export function heatmapEnd(end: string, selected: string | undefined, today: string) {
+  if (!selected || (selected >= shiftMonth(end, -11) && selected <= end)) return end
+  const last = monthEnd(selected)
+  return last < today ? last : today
+}

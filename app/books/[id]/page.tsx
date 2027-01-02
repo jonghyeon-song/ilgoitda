@@ -9,10 +9,10 @@ import {duration} from '@/lib/dates'
 
 export default async function Book({params,searchParams}: {
   params:Promise<{id:string}>,
-  searchParams:Promise<{added?:string,saved?:string,record?:string,history?:string,sharing?:string,note?:string,notesPage?:string,shelf?:string}>,
+  searchParams:Promise<{added?:string,saved?:string,record?:string,history?:string,sharing?:string,note?:string,notesPage?:string,shelfReturn?:string,shelf?:string}>,
 }) {
   const {id}=await params
-  const {added,saved,record,history,sharing,note,notesPage,shelf}= await searchParams
+  const {shelfReturn,added,saved,record,history,sharing,note,notesPage,shelf}= await searchParams
   const pageSize = 10
   const requestedPage = Number(history)
   const historyPage = Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage <= 10000000
@@ -41,7 +41,7 @@ export default async function Book({params,searchParams}: {
   const {data: notes, error: notesError} = await viewer.db.from('reading_notes').select('id,body')
     .eq('book_id', id).order('created_at', {ascending: false}).order('id', {ascending: false})
     .range(noteOffset, noteOffset + pageSize)
-  return <><Link className="back" href="/books">‹ 내 서재</Link><h1>{book.title}</h1><p>{book.author}</p>
+  return <><Link className="back" href={shelfReturn ? "/books?" + new URLSearchParams(shelfReturn) : "/books"}>‹ 내 서재</Link><h1>{book.title}</h1><p>{book.author}</p>
     <div className="reading-progress">
       <progress max={book.total_pages} value={book.current_page} aria-label="독서 진도"/>
       <span>{book.current_page} / {book.total_pages}쪽</span>
@@ -52,7 +52,7 @@ export default async function Book({params,searchParams}: {
     {(record==='edited'||record==='deleted')&&<p className="notice" role="status">
       {record==='edited'?'독서 기록을 수정했어요.':'독서 기록을 삭제했어요.'} <Link href="/stats">개인 통계 보기 〉</Link>
     </p>}
-    <div className="columns"><ReadingForm userId={viewer.userId} bookId={id} page={book.current_page} total={book.total_pages} request={randomUUID()} saved={saved} action={saveReading.bind(null,id)}/></div>
+    <div className="columns reading-workspace"><ReadingForm userId={viewer.userId} bookId={id} page={book.current_page} total={book.total_pages} request={randomUUID()} saved={saved} action={saveReading.bind(null,id)}/></div>
     {book.current_page < book.total_pages && <section className="card">
       <form action={setShelfStatus.bind(null, id)}>
         <label>서재 상태<select name="status" defaultValue={book.shelf_override ?? 'auto'}>

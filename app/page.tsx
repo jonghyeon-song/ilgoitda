@@ -79,7 +79,11 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
           </div>
           {item.note && <p className="home-feed-note">{item.note}</p>}
           <Link className="soft home-feed-link" prefetch={false} href={`/activity/${item.book_id}/${item.read_on}?feed=1`}>기록 {item.items}건 보기</Link>
-        </li>)}</ul> : <p>아직 피드에 올라온 활동이 없어요. <Link href="/people">사람 찾아보기</Link></p>}
+        </li>)}</ul> : <>
+          <p>아직 피드에 올라온 활동이 없어요.</p>
+          <Link className="secondary" href="/people">사람 찾아보기</Link>
+          <Link className="soft record-action" href={book ? '/books/'+book.id+'#reading-timer' : '/books'}>내 독서 기록하기</Link>
+        </>}
     </section>
   </div>
 }

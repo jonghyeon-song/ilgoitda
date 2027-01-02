@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 import {PGlite} from '@electric-sql/pglite'
-import {heatmapDates, readingLevel} from '../lib/reading-heatmap.ts'
+import {heatmapDates, readingLevel, heatmapEnd} from '../lib/reading-heatmap.ts'
 
 const migration = new URL('../supabase/migrations/202612270001_first_reading.sql', import.meta.url)
 const editMigration = new URL('../supabase/migrations/202612270002_edit_reading.sql', import.meta.url)
@@ -571,4 +571,12 @@ test('reading streaks share the heatmap days and recalculate after dates move or
 
   await identity(bob, 'bob@example.test')
   await check({current_days:0,longest_days:0,period_longest_days:0}, [])
+})
+
+test('day navigation keeps the selected date in the heatmap across month boundaries', () => {
+  const today = '2027-01-02'
+  assert.equal(heatmapEnd('2026-11-30', '2026-12-01', today), '2026-12-31')
+  assert.equal(heatmapEnd('2026-12-31', '2027-01-01', today), today)
+  assert.equal(heatmapEnd(today, '2024-02-01', today), '2024-02-29')
+  assert.equal(heatmapEnd(today, '2026-12-31', today), today)
 })
