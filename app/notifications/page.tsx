@@ -20,19 +20,22 @@ export default async function Notifications({searchParams}: {
   const reminders = (data ?? []) as Reminder[]
 
   return <>
-    <h1>알림함</h1>
-    <Link href="/notifications/settings" className="secondary">알림 설정</Link>
-    <section className="card">
+    <div className="page-heading"><h1>알림함</h1><Link href="/notifications/settings">알림 설정</Link></div>
+    <section>
       {readError === 'read' && <p className="error" role="alert">알림을 처리하지 못했어요.</p>}
       {Number(unread.data) > 0 && <form action={readReminder.bind(null, null, false, page)}>
         <button className="soft">모두 읽음</button>
       </form>}
       {reminders.length ? <ul className="book-list">{reminders.slice(0, pageSize).map(reminder => <li key={reminder.reminder_day}>
-        <h2>독서할 시간이에요</h2>
-        <p><time dateTime={reminder.reminder_day}>{reminder.reminder_day}</time> · {reminder.read_at ? '읽음' : '읽지 않음'}</p>
         <div className="notification-actions">
-          <form action={readReminder.bind(null, reminder.reminder_day, true, page)}>
-            <button className="primary">읽으러 가기</button>
+          <form className="notification-open" action={readReminder.bind(null, reminder.reminder_day, true, page)}>
+            <button>
+              <strong>독서할 시간이에요</strong>
+              <span><time dateTime={reminder.reminder_day}>{reminder.reminder_day}</time>
+                {!reminder.read_at && <strong className="unread-label">읽지 않음</strong>}
+              </span>
+              <span className="soft">읽으러 가기</span>
+            </button>
           </form>
           {!reminder.read_at && <form action={readReminder.bind(null, reminder.reminder_day, false, page)}>
             <button className="soft">읽음 표시</button>

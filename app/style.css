@@ -14,7 +14,7 @@ nav a{border-radius:9px;padding:8px 11px;font-size:14px}
 nav a[aria-current=page]{background:var(--wash)}
 .account .account-nickname{overflow:hidden;text-overflow:ellipsis;max-width:110px;white-space:nowrap}
 .main{max-width:1060px;margin:0 auto;padding:34px 22px 48px}
-.card{background:var(--paper);border:1px solid var(--edge);border-radius:17px;padding:22px;margin:12px 0}
+.card{background:var(--paper);border:1px solid var(--edge);border-radius:12px;padding:22px;margin:12px 0}
 .narrow{max-width:520px;margin:16px auto}
 .hero{padding:clamp(25px,7vw,78px);min-height:330px;display:grid;align-content:center;justify-items:start}
 .columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
@@ -79,21 +79,26 @@ label select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .heatmap-mobile{display:block}
 }
 
-.home-resume{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 12px #47332812}
-.home-resume div{min-width:0;overflow-wrap:anywhere}
+.home h1{font-size:28px}
+.home-resume{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.home-resume div{flex:1 1 235px;min-width:0;overflow-wrap:anywhere}
+.home-resume h2,.home-feed h3,.home-feed-note{font-family:"Noto Serif KR","AppleMyungjo",serif}
+.home-resume h2{font-size:clamp(23px,3vw,30px);margin:0 0 8px}
 .home-resume p{margin:0}
-.home-resume .primary{flex:none}
+.home-feed-link{padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.home-feed{margin-top:24px}
+.home-feed .book-list{margin:0}
+.home-feed li{padding:16px 0}
+.home-feed-byline,.home-feed-details{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:14px}
+.home-feed-details{margin-top:8px;font-variant-numeric:tabular-nums}
+.home-feed .home-feed-note{margin-top:8px;color:var(--ink)}
+.home-feed-link{display:inline-block;margin-top:4px}
 #reading-timer{scroll-margin-top:12px}
 
 .shelf-filters{flex-wrap:wrap}
 .shelf-search{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;margin:8px 0 16px}
 .shelf-search label{margin:0}
 .shelf-search label:first-of-type{flex:1 1 180px}
-.shelf-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
-.shelf-grid li{border:1px solid var(--edge);background:var(--base);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
-.shelf-grid p{font-size:13px;margin:4px 0}
-.shelf-grid progress{width:100%;accent-color:var(--accent)}
-@media(max-width:670px){.shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .notification-link{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
 .notification-count{border-radius:99px;padding:1px 5px;background:var(--accent);color:white;font-size:11px}
@@ -104,4 +109,55 @@ label select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .account .account-nickname{display:none}
   .account{gap:6px}
   .account button{padding-inline:7px}
+}
+
+/* Shared reading layouts */
+.page-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.page-heading h1{margin:0}
+form input:not([type=checkbox]),form textarea,form select{font-size:16px}
+.reading-progress{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-variant-numeric:tabular-nums}
+.reading-progress progress{width:104px;height:8px;accent-color:var(--accent)}
+.home-resume{background:var(--wash)}
+.home-stats-link{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.shelf-list{list-style:none;margin:0 0 24px;padding:0}
+.shelf-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.shelf-row span{font-size:14px;color:var(--muted);font-weight:400}
+.shelf-row>div>span{display:block}
+.shelf-meta{text-align:right;font-variant-numeric:tabular-nums}
+.stats-summary{margin-bottom:24px}
+.stats-metrics{grid-template-columns:repeat(4,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.content-section{padding:16px 0;border-top:1px solid var(--edge)}
+.date-lookup{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-bottom:8px}
+.date-lookup label{margin:0}
+.day-navigation{margin-bottom:8px}
+.day-navigation a{padding-inline:0;min-height:40px;display:flex;align-items:center}
+.notification-actions{align-items:center;flex-wrap:nowrap}
+.notification-open{flex:1;min-width:0}
+.notification-open button{width:100%;text-align:left;padding:8px 0;display:grid;gap:2px}
+.unread-label{margin-inline-start:8px;color:var(--accent)}
+@media(hover:hover){.shelf-row:hover,.notification-open button:hover{background:var(--wash)}}
+@media(max-width:740px){
+  .heatmap-mobile .heatmap-layout{display:block}
+  .heatmap-mobile .heatmap-weekdays,.heatmap-mobile .heatmap-grid{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:4px;max-width:360px}
+  .heatmap-mobile .heatmap-weekdays{text-align:center;margin-bottom:4px}
+  .heatmap-mobile .heatmap-cell{min-width:0;min-height:24px;display:grid;place-items:center;font-size:13px;font-weight:650}
+  .heatmap-mobile .heatmap-cell[data-level="3"],.heatmap-mobile .heatmap-cell[data-level="4"]{color:var(--paper)}
+}
+@media(max-width:670px){
+  .shelf-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .shelf-meta{text-align:left}
+  .stats-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.header-inner,.account{flex-wrap:wrap}
+.account{justify-content:flex-end}
+.main :is(h2,h3,p,dd){overflow-wrap:anywhere}
+.main :is(input,select,textarea){min-width:0;max-width:100%}
+.main :is(button,.primary,.secondary){min-height:42px}
+.main :is(a,button,input,select,textarea){scroll-margin-block:16px 88px}
+@media(max-width:670px){
+  .main h1{font-size:28px}
+  .main .metrics dd{font-size:22px}
+  .shelf-search label:first-of-type{flex-basis:100%}
+  .home-resume{position:static}
 }

@@ -44,27 +44,42 @@ export default async function Home({searchParams}: {searchParams:Promise<{error?
   if(bookError)throw new Error('서재를 불러오지 못했어요.')
   const book=(books as ContinueBook[] | null)?.[0]
   const feed = (activities ?? []) as FeedItem[]
-  return <><h1>{viewer.profile.nickname}님, 오늘도 읽어볼까요?</h1>
+  return <div className="home"><h1>독서 홈</h1>
     {book ? <section className="card home-resume" aria-label="내 책 이어 읽기">
-      <div><b>{book.title}</b><p>{book.author} · {book.current_page} / {book.total_pages}쪽</p></div>
+      <div>
+        <h2>{book.title}</h2>
+        <p>{book.author}</p>
+        <div className="reading-progress">
+          <progress max={book.total_pages} value={book.current_page} aria-label="독서 진도"/>
+          <span>{book.current_page} / {book.total_pages}쪽</span>
+        </div>
+      </div>
       <Link className="primary" prefetch={false} href={'/books/'+book.id+'#reading-timer'}>이어 읽기</Link>
     </section> : <section className="card">
       <h2>이어 읽을 책이 없어요.</h2>
       <Link className="primary" href="/books">내 서재 보기</Link>
       <Link className="soft record-action" href="/books#add">책 담기</Link>
     </section>}
-    <section className="card"><h2>내 독서 통계</h2><p>저장한 기록의 독서일, 시간과 읽은 쪽수를 확인해요.</p><Link className="secondary" href="/stats">통계 보기</Link></section>
-    <section className="card"><h2>독서 피드</h2>
+    <Link className="soft home-stats-link" href="/stats">내 독서 통계</Link>
+    <section className="home-feed"><h2>독서 피드</h2>
       {feedError ? <p role="alert">독서 피드를 불러오지 못했어요.</p>
         : feed.length ? <ul className="book-list">{feed.map(item => <li key={item.book_id + item.read_on}>
-          <p>{item.handle === viewer.profile?.handle ? item.nickname
-            : <Link prefetch={false} href={'/people/' + item.handle}>{item.nickname}</Link>} · {item.read_on}</p>
+          <div className="home-feed-byline">
+            {item.handle === viewer.profile?.handle ? <span>{item.nickname}</span>
+              : <Link prefetch={false} href={'/people/' + item.handle}>{item.nickname}</Link>}
+            <time dateTime={item.read_on}>{item.read_on}</time>
+          </div>
           <h3>{item.title}</h3>
-          <p>{item.author} · {duration(Number(item.seconds))} · {item.pages}쪽{item.completed && ' · 완독'}</p>
-          {item.end_page !== null && <p>{item.end_page} / {item.total_pages}쪽</p>}
-          {item.note && <p>{item.note}</p>}
-          <Link prefetch={false} href={`/activity/${item.book_id}/${item.read_on}?feed=1`}>기록 {item.items}건 보기 〉</Link>
-        </li>)}</ul> : <p>아직 피드에 올라온 활동이 없어요. <Link href="/people">사람 찾아보기 〉</Link></p>}
+          <p>{item.author}</p>
+          <div className="home-feed-details">
+            <span>{duration(Number(item.seconds))}</span>
+            <span>{item.pages}쪽 읽음</span>
+            {item.end_page !== null && <span>{item.end_page} / {item.total_pages}쪽</span>}
+            {item.completed && <span>완독</span>}
+          </div>
+          {item.note && <p className="home-feed-note">{item.note}</p>}
+          <Link className="soft home-feed-link" prefetch={false} href={`/activity/${item.book_id}/${item.read_on}?feed=1`}>기록 {item.items}건 보기</Link>
+        </li>)}</ul> : <p>아직 피드에 올라온 활동이 없어요. <Link href="/people">사람 찾아보기</Link></p>}
     </section>
-  </>
+  </div>
 }

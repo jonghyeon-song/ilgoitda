@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import Form from 'next/form'
+import {ShelfSearchInput} from './shelf-search-input'
 import {createBook} from '../actions'
 import {duration} from '@/lib/dates'
 import {session} from '@/lib/session'
@@ -36,31 +38,44 @@ export default async function Books({searchParams}: {
     status: key, q: query, sort: order === 'completed' && key !== 'completed' ? 'recent' : order,
   })
 
+  const resetSearch = '/books?' + new URLSearchParams({status: filter, sort: order})
+
   return <>
-    <h1>내 서재</h1>
-    <section className="card">
+    <div className="page-heading"><h1>내 서재</h1><Link className="primary" href="#add">책 직접 등록</Link></div>
+    <section className="shelf-content">
       <nav className="shelf-filters" aria-label="서재 상태">
         {(Object.entries(filters) as [Filter,string][]).map(([key,label]) =>
           <Link key={key} href={filterUrl(key)} aria-current={filter === key ? 'page' : undefined}>{label}</Link>)}
       </nav>
-      <form className="shelf-search" action="/books">
+      <Form className="shelf-search" action="/books" scroll={false}>
         <input type="hidden" name="status" value={filter}/>
-        <label>제목 또는 저자<input type="search" name="q" defaultValue={query} maxLength={120}/></label>
+        <label>제목 또는 저자<ShelfSearchInput query={query} resetUrl={resetSearch}/></label>
         <label>정렬<select name="sort" defaultValue={order} key={filter + order}>
           <option value="recent">최근 독서순</option><option value="added">최근 등록순</option>
           <option value="title">가나다순</option>
           {filter === 'completed' && <option value="completed">완독 날짜순</option>}
         </select></label>
-        <button className="secondary">적용</button>
-      </form>
-      {books.length ? <ul className="shelf-grid">{books.map(book => <li key={book.id}>
-        <Link href={'/books/'+book.id}>{book.title}</Link>
-        <p>{book.author}</p>
-        <p>{filters[book.shelf_status]} · {book.current_page} / {book.total_pages}쪽</p>
-        <progress max={book.total_pages} value={book.current_page} aria-label={book.title + ' 진도'}/>
-        <p>{book.last_read_on ? '최근 독서 ' + book.last_read_on : '독서 기록 없음'} · {duration(Number(book.seconds))}</p>
-        {book.completed_on && <p>완독 {book.completed_on}</p>}
-      </li>)}</ul> : <p>{shelf.length ? '선택한 조건에 맞는 책이 없어요.' : '아직 서재에 담은 책이 없어요.'}</p>}
+        <button className="secondary">검색</button>
+        {query && <Link className="soft" href={resetSearch} scroll={false}>검색 초기화</Link>}
+      </Form>
+      {books.length ? <ul className="shelf-list">{books.map(book => <li key={book.id}>
+        <Link className="shelf-row" href={'/books/'+book.id}>
+          <div><strong>{book.title}</strong><span>{book.author}</span></div>
+          <div><span>{filters[book.shelf_status]}</span>
+            <div className="reading-progress">
+              <progress max={book.total_pages} value={book.current_page} aria-label={book.title + ' 진도'}/>
+              <span>{book.current_page} / {book.total_pages}쪽</span>
+            </div>
+          </div>
+          <div className="shelf-meta">
+            <span>{book.last_read_on ? '최근 독서 ' + book.last_read_on : '독서 기록 없음'}</span>
+            <span>{duration(Number(book.seconds))}</span>
+            {book.completed_on && <span>완독 {book.completed_on}</span>}
+          </div>
+        </Link>
+      </li>)}</ul> : shelf.length
+        ? <p>선택한 조건에 맞는 책이 없어요. <Link href="/books">필터 초기화</Link></p>
+        : <p>아직 서재에 담은 책이 없어요. <Link href="#add">책 직접 등록</Link></p>}
     </section>
     <section id="add" className="card"><h2>책 직접 등록</h2><form action={createBook}>
       <label>책 제목<input name="title" required maxLength={120}/></label>
