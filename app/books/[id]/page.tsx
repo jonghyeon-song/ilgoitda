@@ -41,7 +41,7 @@ export default async function Book({params,searchParams}: {
   const {data: notes, error: notesError} = await viewer.db.from('reading_notes').select('id,body')
     .eq('book_id', id).order('created_at', {ascending: false}).order('id', {ascending: false})
     .range(noteOffset, noteOffset + pageSize)
-  return <><Link className="back" href={shelfReturn ? "/books?" + new URLSearchParams(shelfReturn) : "/books"}>‹ 내 서재</Link><h1>{book.title}</h1><p>{book.author}</p>
+  return <><Link className="back" href={shelfReturn ? "/books?" + new URLSearchParams(shelfReturn) : "/books"} scroll={!shelfReturn}>‹ 내 서재</Link><h1>{book.title}</h1><p>{book.author}</p>
     <div className="reading-progress">
       <progress max={book.total_pages} value={book.current_page} aria-label="독서 진도"/>
       <span>{book.current_page} / {book.total_pages}쪽</span>
